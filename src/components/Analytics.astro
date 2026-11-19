@@ -4,7 +4,7 @@
 // Как это устроено и как проверить: docs/how-to/analytics.md.
 //
 // Счётчик подключается после загрузки страницы и первый экран не задерживает.
-// Посетителю из Европы сначала показывается плашка: до ответа «Разрешить» Метрика не загружается совсем.
+// Тем, кого по настройке нужно спросить, внизу показывается тонкая строка: до ответа «Да» Метрика не загружается совсем.
 // В счётчик не уходят имя, текст сообщения и полная ссылка Telegram: только название цели,
 // язык, адрес страницы и место кнопки.
 import { site } from '../data/site';
@@ -30,19 +30,19 @@ const cfg = {
 const t = ru
   ? {
       label: 'Статистика посещений',
-      text: 'Можно посчитать ваш визит? Я использую Яндекс Метрику, чтобы понимать, какие страницы полезны. Она ставит cookie и записывает действия на странице.',
+      text: 'Можно посчитать ваш визит в Яндекс Метрике? Она ставит cookie.',
       more: 'Подробнее',
       moreHref: '/privacy/',
-      yes: 'Разрешить',
-      no: 'Не надо',
+      yes: 'Да',
+      no: 'Нет',
     }
   : {
       label: 'Visit statistics',
-      text: 'May I count your visit? I use Yandex Metrica to see which pages are useful. It sets cookies and records activity on the page.',
+      text: 'May I count your visit with Yandex Metrica? It sets cookies.',
       more: 'Details',
       moreHref: '/en/privacy/',
-      yes: 'Allow',
-      no: 'No, thanks',
+      yes: 'Yes',
+      no: 'No',
     };
 ---
 
@@ -60,42 +60,44 @@ const t = ru
 
 {enabled && (
   <style is:inline>
+    /* Тонкая строка внизу окна: одна строка на компьютере, две на телефоне. Страницу не перекрывает и не затемняет. */
     .stat-ask {
       position: fixed;
-      left: 16px;
-      right: 16px;
-      bottom: 16px;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 1000;
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 18px 20px;
-      background: #1c1c20;
-      color: #e8e4dc;
-      border: 1px solid #2a2a30;
-      border-radius: 12px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      padding: 8px 16px;
+      background: #151518;
+      color: #b9b5ad;
+      border-top: 1px solid #2a2a30;
       font-family: 'Jost', sans-serif;
       font-weight: 300;
-      font-size: 15px;
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.4;
     }
     .stat-ask[hidden] { display: none; }
-    .stat-ask-text { margin: 0 0 14px; }
+    .stat-ask-text { margin: 0; }
     .stat-ask-text a { color: #c9a96e; text-decoration: underline; text-underline-offset: 3px; }
-    .stat-ask-btns { display: flex; gap: 10px; }
+    .stat-ask-btns { display: flex; gap: 8px; }
+    /* Обе кнопки одного размера и веса: отказаться так же просто, как согласиться. */
     .stat-ask-btns button {
-      flex: 1 1 0;
-      padding: 10px 14px;
-      border-radius: 8px;
+      min-width: 56px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      border: 1px solid #8a8680;
+      background: transparent;
+      color: #e8e4dc;
       font: inherit;
       font-weight: 400;
       cursor: pointer;
     }
-    /* Обе кнопки одного размера и веса: отказаться так же просто, как согласиться. */
-    .stat-ask-yes { background: #c9a96e; color: #0e0e10; border: 1px solid #c9a96e; }
-    .stat-ask-yes:hover { background: #e8c98a; border-color: #e8c98a; }
-    .stat-ask-no { background: transparent; color: #e8e4dc; border: 1px solid #8a8680; }
-    .stat-ask-no:hover { border-color: #c9a96e; color: #c9a96e; }
+    .stat-ask-btns button:hover { border-color: #c9a96e; color: #c9a96e; }
     .stat-ask-btns button:focus-visible { outline: 2px solid #e8c98a; outline-offset: 2px; }
   </style>
 )}
@@ -222,6 +224,7 @@ const t = ru
         if (path === cfg.personalTelegram) {
           var text = '';
           try { text = decodeURIComponent((href.split('text=')[1] || '').split('&')[0]).toLowerCase(); } catch (e) {}
+          if (/супервиз|supervis/.test(text)) return 'contact_supervision';
           if (/бесплатн|free/.test(text)) return 'contact_free';
           if (/сесси|session/.test(text)) return 'contact_session';
           return 'contact_telegram';
@@ -242,7 +245,10 @@ const t = ru
       }
 
       var saved = stored();
-      var mustAsk = cfg.consent === 'all' || (cfg.consent === 'eu' && inEurope());
+      var mustAsk =
+        cfg.consent === 'all' ||
+        (cfg.consent === 'eu' && inEurope()) ||
+        (cfg.consent === 'en' && cfg.lang === 'en');
       if (saved === 'yes' || (!mustAsk && saved !== 'no')) start();
       else if (saved !== 'no') ask();
     })();
