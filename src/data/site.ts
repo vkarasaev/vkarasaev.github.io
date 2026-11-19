@@ -118,4 +118,20 @@ export const site = {
     { label: 'YouTube', url: 'https://www.youtube.com/@vkarasaev' },
     { label: '«Топ-топ» · Camino', url: 'https://dzen.ru/valera_toptop' },
   ],
+
+  // Измерение посещений и обращений (W08). Номер счётчика и коды подтверждения живут только здесь.
+  // Пока metrikaId равен 0, код Метрики и плашка согласия на страницы не попадают.
+  analytics: {
+    metrikaId: 0, // номер счётчика Яндекс Метрики
+    webvisor: true, // запись действий на странице (вебвизор)
+    // Кого спрашивать о согласии до загрузки счётчика:
+    // 'eu' - посетителей из Европы (по часовому поясу браузера), 'all' - всех, 'none' - никого.
+    consent: 'eu' as 'eu' | 'all' | 'none',
+    // Коды подтверждения сайта в кабинетах вебмастеров (значение content из метатега).
+    verification: {
+      yandex: '', // Яндекс Вебмастер
+      google: '', // Google Search Console
+      bing: '', // Bing Webmaster Tools
+    },
+  },
 };
