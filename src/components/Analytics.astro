@@ -49,7 +49,7 @@ const t = ru
 {enabled && (
   <div class="stat-ask" id="stat-ask" role="region" aria-label={t.label} hidden>
     <p class="stat-ask-text">
-      {t.text} <a href={t.moreHref}>{t.more}</a>
+      {t.text}{' '}<a href={t.moreHref}>{t.more}</a>
     </p>
     <div class="stat-ask-btns">
       <button type="button" class="stat-ask-yes" data-stat-answer="yes">{t.yes}</button>
