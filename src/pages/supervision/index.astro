@@ -6,11 +6,16 @@
 // Страница универсальная: и клиентские случаи, и развитие практики (два режима встречи).
 // Цена, длительность и сообщение Telegram берутся из site.ts.
 // Общий нижний блок скрыт: вместо него свой закрывающий блок «Обсудить супервизию».
+// Раздел 06 ведёт в профессиональную библиотеку /library/. Он появляется сам, когда страница
+// библиотеки есть в сборке (src/pages/library/), поэтому ветки можно выпускать в любом порядке
+// и ссылки в пустоту не будет. На превью до библиотеки: PUBLIC_PREVIEW_LIBRARY=1 npx astro dev.
 import Page from '../../layouts/Page.astro';
 import { site } from '../../data/site';
 
 const sv = site.supervision;
 const price = `${sv.priceRub} или ${sv.priceEur}`;
+const libraryPage = import.meta.glob('../library/*.{astro,md,mdx}');
+const showLibrary = Object.keys(libraryPage).length > 0 || import.meta.env.PUBLIC_PREVIEW_LIBRARY === '1';
 ---
 
 <Page
@@ -38,7 +43,7 @@ const price = `${sv.priceRub} или ${sv.priceEur}`;
         </div>
       </div>
       <div class="p-hero-photo">
-        <img src="/images/photo/supervision-hero.jpg" alt="Валерий Карасаев" width="896" height="1195" />
+        <img src="/images/photo/supervision-portrait.jpg" alt="Валерий Карасаев" width="1024" height="1280" fetchpriority="high" />
       </div>
     </div>
   </div>
@@ -239,6 +244,31 @@ const price = `${sv.priceRub} или ${sv.priceEur}`;
       </div>
     </section>
 
+    {showLibrary && (
+      <section class="sv-sec">
+        <div class="meta-line"><span class="meta-num">06</span><span class="meta-label">Профессиональная библиотека</span></div>
+        <div class="sv-two">
+          <div class="sv-text">
+            <p>
+              Собираю открытую библиотеку для коллег по теории и практике гештальт-терапии.
+              Мне важно структурировать сложную теорию и понимать, зачем она нужна в практике.
+              И хочется, чтобы эта работа не оставалась в столе.
+            </p>
+            <p>
+              По этим материалам можно заранее посмотреть, как я думаю и разбираю работу.
+              Со временем хочу опираться на них и в супервизии.
+            </p>
+          </div>
+          <a href="/library/" class="sv-lib">
+            <span class="sv-lib-tag">Открытый доступ</span>
+            <span class="sv-lib-title">Теория и практика гештальт-терапии</span>
+            <span class="sv-lib-txt">Тексты, схемы, конспекты и доклады: что я понял сам и какие вопросы остались. Для коллег, студентов гештальт-программ и тех, кому интересна психотерапия.</span>
+            <span class="sv-lib-go">Открыть библиотеку <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+    )}
+
     <div class="cta-final sv-final">
       <div class="cta-title">Обсудить супервизию</div>
       <p class="sv-terms">
@@ -295,6 +325,16 @@ const price = `${sv.priceRub} или ${sv.priceEur}`;
     .sv-facts .spec-row:first-child { padding-top: 0; }
     .sv-links { font-size: 14px; margin: 0; }
     .sv-links a, .sv-terms a { color: var(--gold); text-decoration: none; }
+
+    /* Переход в библиотеку: одна карточка-ссылка, плашка как в «С чем можно прийти»,
+       золотая рамка при наведении, потому что на неё можно нажать */
+    .sv-lib { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 28px 26px; text-decoration: none; transition: border-color .2s ease; }
+    .sv-lib:hover, .sv-lib:focus-visible { border-color: var(--gold); }
+    .sv-lib-tag { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
+    .sv-lib-title { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: var(--text); margin: 0 0 14px; }
+    .sv-lib-txt { font-size: 15px; line-height: 1.65; color: #c3bfb7; margin: 0 0 22px; }
+    .sv-lib-go { font-size: 14px; color: var(--gold); margin-top: auto; }
+    .sv-lib:hover .sv-lib-go { color: var(--gold2); }
 
     /* Закрывающий блок: стандартный блок сайта по центру, порядок «заголовок, текст, кнопки» */
     .sv-final { margin: 84px auto 0; padding: 40px 32px 36px; }
