@@ -1,0 +1,27 @@
+/* Профессиональная библиотека (/library/). Основа - система лендинга «Карьера» (direction.css, .d9):
+   те же сетка, пять кеглей и три формы. Здесь только то, чего на лендинге направления нет:
+   номер и счётчик материалов в строке раздела, подписи внутри раскрытия. Новых кеглей и цветов нет. */
+
+/* Строка раздела в раскрытии: номер подписью, название утверждением, счётчик подписью. */
+.lib .lib-sum { display: grid; grid-template-columns: 2.25em minmax(0, 1fr); column-gap: 12px; row-gap: 4px; align-items: baseline; }
+.lib .lib-num { letter-spacing: 0.04em; }
+.lib .lib-count { grid-column: 2; font-size: var(--t-meta); line-height: 1.4; color: var(--quiet); }
+
+/* Внутри раскрытия: вводный абзац, материалы, «О чём этот раздел». Отступ слева - под номер. */
+.lib .d9-acc-body { padding-left: calc(28px + 2.25em + 12px); }
+.lib .d9-acc-body > p:first-child { color: var(--ink); }
+.lib .lib-topics { display: grid; gap: var(--s1); }
+.lib .lib-topics .d9-rows > li { padding-block: 12px 14px; color: var(--body); }
+.lib .lib-topics .d9-rows > li::before { top: calc(12px + 0.8em); }
+.lib .lib-materials { margin-bottom: var(--s1); }
+
+.lib .lib-sources { gap: var(--s1); }
+.lib .lib-note { color: var(--quiet); font-size: var(--t-meta); }
+
+@media (max-width: 639px) {
+  .lib .d9-acc-body { padding-left: 20px; }
+  .lib .lib-sum { grid-template-columns: 2em minmax(0, 1fr); column-gap: 8px; }
+}
+
+/* Страница заканчивается светлой карточкой супервизии: общий блок сайта скрыт, хвост поля не нужен. */
+.lib .lib-last { padding-bottom: var(--s4); }
