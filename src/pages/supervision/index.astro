@@ -260,6 +260,7 @@ const showLibrary = Object.keys(libraryPage).length > 0 || import.meta.env.PUBLI
             </p>
           </div>
           <a href="/library/" class="sv-lib">
+            <img class="sv-lib-img" src="/images/library/library-hero.jpg" alt="" width="1536" height="1024" loading="lazy" />
             <span class="sv-lib-tag">Открытый доступ</span>
             <span class="sv-lib-title">Теория и практика гештальт-терапии</span>
             <span class="sv-lib-txt">Тексты, схемы, конспекты и доклады: что я понял сам и какие вопросы остались. Для коллег, студентов гештальт-программ и тех, кому интересна психотерапия.</span>
@@ -330,6 +331,8 @@ const showLibrary = Object.keys(libraryPage).length > 0 || import.meta.env.PUBLI
        золотая рамка при наведении, потому что на неё можно нажать */
     .sv-lib { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 28px 26px; text-decoration: none; transition: border-color .2s ease; }
     .sv-lib:hover, .sv-lib:focus-visible { border-color: var(--gold); }
+    /* Обложка карточки: тот же кадр, что на первом экране /library/, превью страницы, куда ведёт ссылка */
+    .sv-lib-img { display: block; width: calc(100% + 56px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 42%; margin: -28px -28px 24px; border-radius: var(--radius) var(--radius) 0 0; }
     .sv-lib-tag { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
     .sv-lib-title { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: var(--text); margin: 0 0 14px; }
     .sv-lib-txt { font-size: 15px; line-height: 1.65; color: #c3bfb7; margin: 0 0 22px; }
