@@ -46,7 +46,10 @@ const svTerms = [
 <Page title={L.meta.title} description={L.meta.description} wide={true} hideCta={true}>
   <article class="d9 lib">
     <header class="d9-hero">
-      <img class="d9-hero-photo" src={L.hero.photo.src} alt={L.hero.photo.alt} width="1536" height="1024" />
+      <picture>
+        <source media="(max-width: 899px)" srcset={L.hero.photo.srcMobile} width="900" height="782" />
+        <img class="d9-hero-photo" src={L.hero.photo.src} alt={L.hero.photo.alt} width="1536" height="1024" />
+      </picture>
       <div class="d9-hero-copy d9-rise">
         <p class="d9-meta">{L.hero.topic}</p>
         <h1 class="d9-display">
@@ -152,10 +155,7 @@ const svTerms = [
               </ul>
             )}
             {series && (
-              <div class="d9-series">
-                <a href={getBlogHref(series)} tabindex="-1" aria-hidden="true">
-                  {series.data.cover && <img src={series.data.cover} alt="" width="988" height="659" loading="lazy" />}
-                </a>
+              <div class="d9-series lib-series">
                 <div class="d9-series-text">
                   <p class="d9-meta">Цикл{parts.length > 0 && `, ${parts.length} ${plural(parts.length, ['статья', 'статьи', 'статей'])}`}</p>
                   <h3 class="d9-state"><a href={getBlogHref(series)} set:html={t(series.data.title.replace(/^Цикл\s+/, ''))} /></h3>
