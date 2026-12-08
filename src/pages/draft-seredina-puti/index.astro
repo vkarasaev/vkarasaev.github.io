@@ -295,10 +295,14 @@ const tx = (s: string) => (s.includes('<a ') ? s.replace(/ - /g, ' - ') : t(s))
      шесть плашек «Почему группа», календарь встреч, строки ведущих. Кегли и отступы - из шкалы .d9. */
 
   /* Первый экран: название и «Динамическая группа» курсивом золотом, как на карточках анонса. */
-  .mp-title em { display: block; margin-top: 0.22em; font-style: italic; font-weight: 400; font-size: 0.56em; line-height: 1.1; letter-spacing: 0; color: var(--gold2); }
+  .mp-title em { display: block; margin-top: 12px; font-style: italic; font-weight: 400; font-size: 0.56em; line-height: 1.1; letter-spacing: 0; color: var(--gold2); }
   .mp-sub span, .mp-sub em { display: block; }
-  .mp-sub em { margin-top: 4px; font-family: var(--serif); font-style: italic; font-size: var(--t-state); line-height: 1.32; color: var(--ink); }
+  .mp-sub em { margin-top: 12px; font-family: var(--serif); font-style: italic; font-size: var(--t-state); line-height: 1.32; color: var(--ink); }
+  /* Три группы строк по шкале: название, мысль, кнопка с ведущими. Внутри группы 12 и 20, между группами 32 (телефон) и 48. */
+  .mp-hero .d9-hero-copy { gap: 32px; }
+  .mp-hero .d9-hero-cta { gap: 20px; margin-top: 0; }
   @media (min-width: 900px) {
+    .mp-hero .d9-hero-copy { gap: 48px; }
     .mp-hero .d9-display { max-width: none; }
     /* Солнце кадра стоит посередине: сдвиг затемнения вправо открывает его рядом с текстом, а не под ним. */
     .mp-hero .d9-hero-photo { object-position: 30% 50%; }
