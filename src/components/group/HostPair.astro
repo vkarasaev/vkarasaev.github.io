@@ -1,0 +1,54 @@
+---
+// Два ведущих группы рядом: две равные колонки, у каждой портрет 1:1 рядом с именем, ниже текст и ссылки.
+// Стоит внутри .d9 (кегли и цвета лендинга). Данные: src/data/groups/<группа>.ts, поле hosts.
+import { t } from '../../data/groups/text';
+
+interface Host {
+  name: string;
+  role: string;
+  photo: { src: string; alt: string };
+  text: string[];
+  where: string;
+  links: string[][];
+}
+interface Props { hosts: Host[] }
+const { hosts } = Astro.props;
+---
+
+<div class="hp">
+  {hosts.map((h) => (
+    <article class="hp-host">
+      <header class="hp-head">
+        <img class="hp-photo" src={h.photo.src} alt={h.photo.alt} width="640" height="640" loading="lazy" />
+        <div class="hp-id">
+          <h3 class="d9-head">{h.name}</h3>
+          <p class="hp-role" set:html={t(h.role)} />
+        </div>
+      </header>
+      <div class="d9-prose hp-text">
+        {h.text.map((p) => <p set:html={t(p)} />)}
+      </div>
+      <p class="d9-links hp-links">
+        <span class="hp-where">{h.where}</span>
+        {h.links.map(([label, href]) => (
+          <a class="d9-link" href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{label}</a>
+        ))}
+      </p>
+    </article>
+  ))}
+</div>
+
+<style is:global>
+  .hp { display: grid; gap: var(--s4) 64px; }
+  .hp-host { display: grid; gap: var(--s3); align-content: start; }
+  .hp-head { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 24px; align-items: center; }
+  .hp-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); filter: saturate(0.9); }
+  .hp-id { display: grid; gap: 8px; }
+  .hp-role { font-size: var(--t-meta); line-height: 1.5; letter-spacing: 0.02em; color: var(--quiet); }
+  .hp-links { align-items: center; margin-top: calc(-1 * var(--s1)); }
+  .hp-where { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-meta); color: var(--quiet); }
+  @media (min-width: 960px) {
+    .hp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hp-head { grid-template-columns: 168px minmax(0, 1fr); }
+  }
+</style>

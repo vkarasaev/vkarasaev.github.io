@@ -1,0 +1,77 @@
+---
+// Версия 2 лендинга группы «Переходы середины пути» (08.12.2026). Черновой адрес, вырезается из сборки.
+// Замечание Валерия к версии 1: «очень разряженный и несобранный», аватарки ведущих на первом экране «стрёмно».
+// Первый экран как у принятой «Супервизии»: слева название, строки условий и кнопка, справа кадр на высоту окна.
+// Ведущие названы строкой условий, без аватарок. Тело страницы общее с версией 3: components/group/SeredinaBody.astro.
+// Тексты: src/data/groups/seredina-puti.ts (дословно из «Текстов для участника» 1.1).
+import Page from '../../layouts/Page.astro';
+import SeredinaBody from '../../components/group/SeredinaBody.astro';
+import * as g from '../../data/groups/seredina-puti';
+import { t } from '../../data/groups/text';
+import '../../styles/direction.css';
+---
+
+<Page
+  title="Переходы середины пути. Динамическая группа"
+  description="Онлайн-группа о кризисе середины жизни для мужчин и женщин. Ведут Ольга Калачева и Валерий Карасаев, гештальт-терапевты. Со 2 февраля 2027."
+  noindex={true}
+  wide={true}
+  hideCta={true}
+>
+  <article class="d9 mb">
+    <header class="m2-hero">
+      <div class="m2-hero-txt d9-rise">
+        <h1 class="d9-display m2-title">
+          {g.hero.title.map((line) => <span>{line}</span>)}
+          <em>{g.hero.kind}</em>
+        </h1>
+        <p class="m2-sub"><span set:html={t(g.hero.sub)} /> <em set:html={t(g.hero.subAccent)} /></p>
+        <dl class="m2-spec">
+          {g.spec.map(([k, v]) => (<div><dt>{k}</dt><dd set:html={t(v)} /></div>))}
+        </dl>
+        <a class="d9-btn m2-cta" href={g.tg.valeriy}>{g.hero.cta}</a>
+      </div>
+      <div class="m2-hero-photo">
+        <img src="/images/direction/midlife-hero.jpg" alt="Закат сквозь деревья у воды" width="1536" height="1024" />
+      </div>
+    </header>
+
+    <SeredinaBody />
+  </article>
+</Page>
+
+<style is:global>
+  /* Первый экран версии 2. Кегли, цвета и кнопка - из direction.css (.d9). */
+  .m2-hero { display: grid; gap: var(--s3); padding-bottom: var(--s4); border-bottom: 1px solid var(--rule); }
+  .m2-hero-txt { display: grid; gap: var(--s2); justify-items: start; align-content: center; }
+  .m2-title em { display: block; margin-top: 0.22em; font-style: italic; font-weight: 400; font-size: 0.56em; line-height: 1.15; letter-spacing: 0; color: var(--gold2); }
+  .m2-sub { color: var(--ink); max-width: 26em; }
+  .m2-sub span, .m2-sub em { display: block; }
+  .m2-sub em { margin-top: 4px; font-family: var(--serif); font-size: var(--t-state); line-height: 1.32; }
+  .m2-spec { width: 100%; border-top: 1px solid var(--rule); }
+  .m2-spec > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 10px 0 11px; border-bottom: 1px solid var(--rule); }
+  .m2-spec dt { font-size: var(--t-meta); letter-spacing: 0.02em; color: var(--quiet); }
+  .m2-spec dd { font-size: 1.125rem; line-height: 1.45; color: var(--ink); }
+  .m2-hero-photo { position: relative; order: -1; height: 240px; margin-top: var(--s2); border-radius: var(--radius); overflow: hidden; }
+  .m2-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 44%; filter: saturate(0.92); }
+  /* На телефоне кнопка идёт сразу за названием, чтобы стоять в первом экране; условия ниже неё. */
+  @media (max-width: 959px) {
+    .m2-cta { order: 3; }
+    .m2-spec { order: 4; }
+  }
+  @media (min-width: 960px) {
+    .m2-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; align-items: stretch; min-height: clamp(600px, calc(100dvh - 68px), 860px); padding-bottom: 0; }
+    .m2-hero-txt { padding-block: 48px 56px; gap: 24px; }
+    .m2-sub { margin-bottom: 4px; }
+    .m2-cta { margin-top: 8px; }
+    .m2-hero .d9-display { max-width: none; }
+    /* Кадр в правой колонке сетки, правый край на линии меню. Солнце посередине, край к тексту гаснет в фон. */
+    .m2-hero-photo { order: 0; height: auto; margin: 0; border-radius: 0; }
+    .m2-hero-photo img { object-position: 48% 50%; }
+    .m2-hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0e0e10 0%, rgba(14, 14, 16, 0) 22%), linear-gradient(180deg, rgba(14, 14, 16, 0) 78%, #0e0e10 100%); }
+  }
+  @media (max-width: 639px) {
+    .m2-cta { width: 100%; }
+    .m2-spec > div { grid-template-columns: 92px minmax(0, 1fr); }
+  }
+</style>
