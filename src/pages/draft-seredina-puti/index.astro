@@ -90,8 +90,8 @@ const hosts = [
     role: 'Психолог, гештальт-терапевт. Практика с 2014 года.',
     photo: { src: '/images/direction/midlife-valeriy.jpg', alt: 'Валерий Карасаев' },
     text: [
-      'До того как полностью уйти в практику - 17 лет руководил проектами в международном бизнесе. Больше 10 лет прожил в Европе. Специализируюсь на кризисах и переходах: выгорание, развод, потеря смысла, сложности в отношениях и карьере. Многое из этого прошёл сам. Коллеги говорят, что я «больше папа, чем мама». Не врут.',
-      'Участвовал в пятилетней динамической группе (400 часов групповой терапии), прошёл курс группового анализа в МИГА. Сейчас обучаюсь на 3 ступени МГИ.',
+      'До того как уйти в практику - 17 лет руководил проектами. Больше 10 лет прожил в Европе. Специализируюсь на кризисах и переходах: выгорание, развод, потеря смысла. Многое из этого прошёл сам. В группе со мной тепло и иронично.',
+      'Вёл тренинги и группы, прошёл курс группанализа и 5 лет динамической группы. Учусь на 3 ступени МГИ.',
     ],
     where: 'Онлайн и очно в Москве',
     links: [
@@ -100,14 +100,6 @@ const hosts = [
       ['Обо мне', '/about/'],
     ],
   },
-];
-
-const terms = [
-  ['Стоимость', '3500 ₽ за встречу. Оплата за каждую встречу отдельно, в день встречи до её начала.'],
-  ['Пропуски', 'За цикл можно пропустить 2 встречи. Все пропуски оплачиваются: место закреплено за вами на весь цикл.'],
-  ['Новый участник', 'Платит с первой своей встречи.'],
-  ['Опыт терапии', 'Не нужен.'],
-  ['Зачётка МГИ', 'Часы идут в зачётку МГИ. Заявки подаются Ольге Калачевой через сайт МГИ в конце группы, при условии соблюдения правил группы.'],
 ];
 
 const faq = [
@@ -128,7 +120,6 @@ const faq = [
 const startTerms = [
   ['Собеседование', '30 минут, бесплатно'],
   ['Старт', '2 февраля 2027'],
-  ['Присоединиться', 'до 2 марта'],
   ['Встреча', '3500 ₽'],
 ];
 
@@ -227,7 +218,7 @@ const tx = (s: string) => (s.includes('<a ') ? s.replace(/ - /g, ' - ') : t(s))
                 </li>
               ))}
             </ol>
-            <p class="mp-cal-note"><span class="mp-cal-dot" aria-hidden="true"></span>можно присоединиться</p>
+            <p class="mp-cal-note"><span class="mp-cal-dot" aria-hidden="true"></span>группа открыта</p>
           </div>
         </div>
       </div>
@@ -262,16 +253,7 @@ const tx = (s: string) => (s.includes('<a ') ? s.replace(/ - /g, ' - ') : t(s))
       ))}
     </section>
 
-    <section class="d9-sec" id="terms" aria-labelledby="terms-title">
-      <div class="d9-rail">
-        <h2 class="d9-head" id="terms-title">Условия</h2>
-        <dl class="d9-defs mp-terms">
-          {terms.map(([term, text]) => (<div><dt set:html={t(term)} /><dd set:html={t(text)} /></div>))}
-        </dl>
-      </div>
-    </section>
-
-    <section class="d9-sec d9-band" id="faq" aria-labelledby="faq-title">
+    <section class="d9-sec" id="faq" aria-labelledby="faq-title">
       <div class="d9-rail">
         <h2 class="d9-head" id="faq-title">Частые вопросы</h2>
         <div class="d9-acc">
@@ -287,7 +269,7 @@ const tx = (s: string) => (s.includes('<a ') ? s.replace(/ - /g, ' - ') : t(s))
       </div>
     </section>
 
-    <section class="d9-sec" id="start" aria-labelledby="start-title">
+    <section class="d9-sec d9-band" id="start" aria-labelledby="start-title">
       <div class="d9-start">
         <div class="d9-start-main">
           <h2 class="d9-head" id="start-title">Как записаться</h2>
@@ -362,10 +344,6 @@ const tx = (s: string) => (s.includes('<a ') ? s.replace(/ - /g, ' - ') : t(s))
     .mp-host-photo { max-width: 200px; }
   }
   @media (min-width: 960px) { #hosts { gap: 64px; } }
-
-  /* «Условия»: колонка терминов уже, чем в тезисах. */
-  @media (min-width: 760px) { .mp-terms > div { grid-template-columns: 200px minmax(0, 1fr); } }
-  .mp-terms dt { font-size: var(--t-state); }
 
   .mp .d9-acc-body a { color: var(--gold); text-decoration: underline; text-decoration-color: rgba(201, 169, 110, 0.5); text-underline-offset: 4px; }
   .mp .d9-acc-body a:hover { color: var(--gold2); }
