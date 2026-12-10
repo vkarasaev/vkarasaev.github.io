@@ -247,7 +247,7 @@ const showLibrary = Object.keys(libraryPage).length > 0 || import.meta.env.PUBLI
     {showLibrary && (
       <section class="sv-sec">
         <div class="meta-line"><span class="meta-num">06</span><span class="meta-label">Профессиональная библиотека</span></div>
-        <div class="sv-two">
+        <div class="sv-two sv-libgrid">
           <div class="sv-text">
             <p>
               Собираю открытую библиотеку для коллег по теории и практике гештальт-терапии.
@@ -258,14 +258,15 @@ const showLibrary = Object.keys(libraryPage).length > 0 || import.meta.env.PUBLI
               По этим материалам можно заранее посмотреть, как я думаю и разбираю работу.
               Со временем хочу опираться на них и в супервизии.
             </p>
+            <p>
+              Тексты, схемы, конспекты и доклады: что я понял сам и какие вопросы остались.
+              Для коллег, студентов гештальт-программ и тех, кому интересна психотерапия.
+            </p>
           </div>
-          <a href="/library/" class="sv-lib">
-            <img class="sv-lib-img" src="/images/library/library-hero.jpg" alt="" width="1536" height="1024" loading="lazy" />
-            <span class="sv-lib-tag">Открытый доступ</span>
-            <span class="sv-lib-title">Теория и практика гештальт-терапии</span>
-            <span class="sv-lib-txt">Тексты, схемы, конспекты и доклады: что я понял сам и какие вопросы остались. Для коллег, студентов гештальт-программ и тех, кому интересна психотерапия.</span>
-            <span class="sv-lib-go">Открыть библиотеку <span aria-hidden="true">→</span></span>
+          <a href="/library/" class="sv-lib" aria-label="Профессиональная библиотека">
+            <img src="/images/photo/supervision-library.jpg" alt="Книжные полки" width="1200" height="800" loading="lazy" />
           </a>
+          <p class="sv-links sv-lib-link"><a href="/library/">Открыть библиотеку →</a></p>
         </div>
       </section>
     )}
@@ -327,17 +328,13 @@ const showLibrary = Object.keys(libraryPage).length > 0 || import.meta.env.PUBLI
     .sv-links { font-size: 14px; margin: 0; }
     .sv-links a, .sv-terms a { color: var(--gold); text-decoration: none; }
 
-    /* Переход в библиотеку: одна карточка-ссылка, плашка как в «С чем можно прийти»,
-       золотая рамка при наведении, потому что на неё можно нажать */
-    .sv-lib { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 28px 26px; text-decoration: none; transition: border-color .2s ease; }
+    /* Библиотека: текст слева, справа кадр полок той же высоты, что текст, ссылка под кадром.
+       Как в разделах 03-05, правая колонка не выходит за текст. На кадр можно нажать,
+       поэтому золотая рамка при наведении. В одну колонку кадр 16:9 во всю ширину */
+    .sv-lib { position: relative; display: block; aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color .2s ease; }
     .sv-lib:hover, .sv-lib:focus-visible { border-color: var(--gold); }
-    /* Обложка карточки: тот же кадр, что на первом экране /library/, превью страницы, куда ведёт ссылка */
-    .sv-lib-img { display: block; width: calc(100% + 56px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 42%; margin: -28px -28px 24px; border-radius: var(--radius) var(--radius) 0 0; }
-    .sv-lib-tag { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
-    .sv-lib-title { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: var(--text); margin: 0 0 14px; }
-    .sv-lib-txt { font-size: 15px; line-height: 1.65; color: #c3bfb7; margin: 0 0 22px; }
-    .sv-lib-go { font-size: 14px; color: var(--gold); margin-top: auto; }
-    .sv-lib:hover .sv-lib-go { color: var(--gold2); }
+    .sv-lib img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+    .sv-lib-link { margin-top: -12px; }
 
     /* Закрывающий блок: стандартный блок сайта по центру, порядок «заголовок, текст, кнопки» */
     .sv-final { margin: 84px auto 0; padding: 40px 32px 36px; }
@@ -351,6 +348,11 @@ const showLibrary = Object.keys(libraryPage).length > 0 || import.meta.env.PUBLI
       .sv-sec { margin-top: 104px; }
       .sv-intro { margin-top: 76px; }
       .sv-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; }
+      /* Кадр растягивается на высоту текста (при 1100 и шире это ровно 3:2), ссылка строкой ниже */
+      .sv-libgrid { row-gap: 14px; }
+      .sv-libgrid .sv-text { grid-column: 1; grid-row: 1; }
+      .sv-libgrid .sv-lib { grid-column: 2; grid-row: 1; align-self: stretch; aspect-ratio: auto; }
+      .sv-libgrid .sv-lib-link { grid-column: 2; grid-row: 2; margin-top: 0; }
       /* Первый экран: больше места между текстом и фото, текст не упирается в края */
       .sv-hero .p-hero-in { gap: 84px; }
       .sv-hero .p-hero-txt { padding: 88px 0 80px; }
