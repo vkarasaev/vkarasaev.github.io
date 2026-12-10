@@ -1,0 +1,356 @@
+---
+// Лендинг группы «Переходы середины пути. Динамическая группа» (Ольга Калачева и Валерий Карасаев).
+// Собран на системе лендинга направления (src/styles/direction.css, классы .d9-*): одна сетка
+// «заголовок раздела слева, содержание справа», пять кеглей, полосы фона через раздел.
+// Тексты дословно из «Текстов для участника», ред. 1.1 (08.12.2026); слова не менять, правки - там.
+// Своё здесь только подписи полей (строка условий, «Стоимость», «Пропуски» и т.п.) и подписи кнопок.
+// Адрес /groups/seredina-puti/, принят Валерием 08.12.2026 (до этого черновик /draft-seredina-puti/).
+import Page from '../../layouts/Page.astro';
+import { typograf } from '../../utils/typograf';
+import '../../styles/direction.css';
+
+// Типограф сайта плюс число не отрывается от следующего слова («2 марта», «3 ступени»).
+const t = (s: string) => typograf(s).replace(/(\d) (?=[а-яё])/gi, '$1\u00a0');
+
+const tg = { valeriy: 'https://t.me/vkarasaev', olga: 'https://t.me/KalachevaOla' };
+// Запись: чат открывается с готовой фразой, человеку остаётся нажать «отправить».
+const signupText = encodeURIComponent('Здравствуйте! Хочу записаться на собеседование в группу «Переходы середины пути».');
+const signup = { valeriy: `${tg.valeriy}?text=${signupText}`, olga: `${tg.olga}?text=${signupText}` };
+
+const facts = [
+  ['2 февраля 2027', 'старт, 12 встреч'],
+  ['19:00-21:00', 'вторник через вторник, мск'],
+  ['3500 ₽', 'за встречу'],
+  ['Zoom', 'онлайн, до 10 участников'],
+];
+
+const forWhom = [
+  'Снаружи всё сложилось: работа, дом, семья. А радости и смысла нет.',
+  'Измена, развод или долгие отношения, где всё меньше места для себя.',
+  'Выгорание: всё держится на вас, а сил и радости нет.',
+  'Уволили или закрылось своё дело, и вместе с работой ушёл ответ, кто я.',
+  'Переезд в другую страну, и своих рядом нет.',
+];
+
+// «Что под ним лежит»: три части одного предложения из «О чём группа», слова без изменений.
+const underneath = [
+  ['Бессмысленность', 'зачем я делаю то, что делаю'],
+  ['Время и ограниченность', 'что-то уже не вернуть и не изменить'],
+  ['Состояние перехода', 'когда человек ни здесь, ни там'],
+];
+
+const whyGroup = [
+  ['Не проходить это в одиночку.', 'Рядом люди, которые сейчас примерно там же, и их не надо уговаривать понять.'],
+  ['Чужая история открывает свою.', 'Один рассказывает о своём, а у другого вдруг находятся слова для того, что он годами не мог назвать.'],
+  ['Свои реакции видно вживую.', 'Кто-то раздражает, перед кем-то хочется выглядеть лучше, рядом с кем-то вы замолкаете. Разбирать это можно сразу, пока горячо.'],
+  ['Узнать, каким вас видят другие.', 'Говорит не один человек, а несколько, и все по-разному: где вы живой, где прячетесь, где вас трудно услышать.'],
+  ['Увидеть, что выходов больше одного.', 'Выбираются из этого по-разному. Примеряя чужие пути, легче почувствовать свой.'],
+  ['Ваш опыт кому-то нужен.', 'Ваш вопрос, отклик, прожитое оказываются важны для другого. Это возвращает чувство, что вы чего-то стоите.'],
+];
+
+// Даты из «Как устроено». late: встреча с 20:00 до 22:00; open: можно присоединиться (до 2 марта).
+const dates = [
+  { d: '2', m: 'февраля', open: true },
+  { d: '16', m: 'февраля', open: true },
+  { d: '2', m: 'марта', open: true, late: true },
+  { d: '16', m: 'марта' },
+  { d: '30', m: 'марта' },
+  { d: '13', m: 'апреля' },
+  { d: '27', m: 'апреля' },
+  { d: '11', m: 'мая', late: true },
+  { d: '25', m: 'мая' },
+  { d: '8', m: 'июня' },
+  { d: '22', m: 'июня', late: true },
+  { d: '6', m: 'июля' },
+];
+
+const howRows = [
+  'Вторник через вторник, 19:00-21:00 по Москве, 2 часа без перерыва. 2 марта, 11 мая и 22 июня - с 20:00 до 22:00.',
+  'Онлайн, Zoom. До 10 участников.',
+  'Старт 2 февраля. С 16 марта группа закрыта.',
+  'Всё, что происходит на встречах, остаётся внутри группы.',
+  'Камера включена, вы в отдельной комнате и в наушниках, не за рулём и не на ходу.',
+];
+
+const hosts = [
+  {
+    name: 'Ольга Калачева',
+    role: 'Психолог, аккредитованный гештальт-терапевт. Практика с 2019 года.',
+    photo: { src: '/images/direction/midlife-olga.jpg', alt: 'Ольга Калачева' },
+    text: [
+      'Пришла в психологию из HR. Работаю с проживанием кризисов и утрат: потеря близких, работы, здоровья, смена места жительства, развод, измена. Ко мне часто приходят, когда нет сил, когда тупик в жизни и непонятно, куда идти.',
+      'Люблю и веду динамические терапевтические группы. Учусь на 3 ступени МГИ.',
+    ],
+    where: 'Москва и онлайн',
+    links: [
+      ['Telegram', tg.olga],
+      ['Instagram', 'https://www.instagram.com/o.kalacheva.psy/'],
+      ['Б17', 'https://www.b17.ru/o_kalacheva/'],
+    ],
+  },
+  {
+    name: 'Валерий Карасаев',
+    role: 'Психолог, гештальт-терапевт. Практика с 2014 года.',
+    photo: { src: '/images/direction/midlife-valeriy.jpg', alt: 'Валерий Карасаев' },
+    text: [
+      'До того как уйти в практику - 17 лет руководил проектами. Больше 10 лет прожил в Европе. Специализируюсь на кризисах и переходах: выгорание, развод, потеря смысла. Многое из этого прошёл сам. В группе со мной тепло и иронично.',
+      'Вёл тренинги и группы, прошёл курс группанализа и 5 лет динамической группы. Учусь на 3 ступени МГИ.',
+    ],
+    where: 'Онлайн и очно в Москве',
+    links: [
+      ['Telegram', tg.valeriy],
+      ['Instagram', 'https://www.instagram.com/karasaev.psy/'],
+      ['Обо мне', '/about/'],
+    ],
+  },
+];
+
+const faq = [
+  ['Что такое динамическая группа?', ['Терапевтическая группа без заданной программы: тем по расписанию и лекций нет. Работаем с тем, что происходит между людьми здесь и сейчас. Когда это нужно группе, ведущие предлагают упражнения, вопросы, эксперименты. Поочерёдных индивидуальных сессий в кругу нет.']],
+  ['Чем это отличается от индивидуальной терапии?', ['Быть с людьми мы учились среди людей, поэтому и меняется это среди людей. В кабинете терапевта вы рассказываете, как у вас с людьми. В группе это происходит здесь же, на глазах, и с этим сразу работают. Вы слышите, каким вас видят несколько человек, и видите, как с похожим справляются другие. И встреча в группе обычно стоит меньше индивидуальной сессии.']],
+  ['Я никогда не был в группе и в терапии. Мне можно?', ['Да, опыт терапии не нужен. На собеседовании расскажем, как устроена группа, и вместе поймём, подходит ли она вам сейчас.']],
+  ['Мне трудно говорить о себе при людях. Что, если я буду молчать?', ['Не обязательно каждую встречу выносить своё. Вы слушаете, как другой разбирается со своим, и у вас тоже что-то сдвигается. А когда захотите сказать, вас услышат несколько человек сразу. Всё, что происходит на встречах, остаётся внутри группы.']],
+  ['Почему онлайн и как это устроено?', ['Онлайн можно прийти из любого города и не ломать рабочую неделю. Встречи в Zoom. Правила простые: камера включена, вы в отдельной комнате и в наушниках, не за рулём и не на ходу.']],
+  ['Можно ли пропускать встречи?', ['За цикл можно пропустить 2 встречи. Все пропуски оплачиваются: место закреплено за вами на весь цикл.']],
+  ['Можно присоединиться не с первой встречи?', ['Да. Группа открыта для новых участников первые три встречи: 2 февраля, 16 февраля и 2 марта. Вы платите с первой своей встречи. С 16 марта состав постоянный.']],
+  ['Сколько стоит и как платить?', ['3500 ₽ за встречу. Оплата за каждую встречу отдельно, в день встречи до её начала, чек вы присылаете в чат группы. Кому из ведущих переводить оплату, скажем после набора.']],
+  ['Идут ли часы в зачётку МГИ?', ['Да. Заявки подаются Ольге Калачевой через сайт МГИ в конце группы, при условии соблюдения правил группы.']],
+  ['Почему ведут двое, мужчина и женщина?', ['Такая группа объёмнее: у вас две стороны, условно мама и папа, и всё, что с вами происходит, видно с мужской и женской стороны. Валерий прямой: задаёт неудобные вопросы и говорит, что думает. Ольга бережная: не торопит и даёт опору. Один ведущий подталкивает, другой даёт время.']],
+  ['Что будет на собеседовании и как записаться?', [`Напишите Валерию (<a href="${signup.valeriy}">@vkarasaev</a>) или Ольге (<a href="${signup.olga}">@KalachevaOla</a>) в Telegram. Собеседование длится 30 минут и бесплатно. Расскажем, как устроена группа, и вместе поймём, подходит ли она вам сейчас.`]],
+  ['Как понять, что группа мне подходит?', ['Подходит, если так дальше вы уже не хотите, немного сил есть, вам интересны другие люди и вы готовы приходить регулярно. Готовых ответов, как жить дальше, ведущие не дают: группа помогает найти свой. Если сейчас острый кризис и нужна большая поддержка, лучше начать с <a href="/therapy/">индивидуальной работы</a>. Об этом тоже поговорим на собеседовании.']],
+];
+
+const startTerms = [
+  ['Собеседование', '30 минут, бесплатно'],
+  ['Старт', '2 февраля 2027'],
+  ['Встреча', '3500 ₽'],
+];
+
+// typograf оборачивает слова с дефисом в span; внутри href это ломает ссылку, поэтому
+// для строк со ссылками типограф не применяется к разметке ссылки.
+const tx = (s: string) => (s.includes('<a ') ? s.replace(/ - /g, ' - ') : t(s));
+---
+
+<Page
+  title="Переходы середины пути. Динамическая группа"
+  description="Онлайн-группа о кризисе середины жизни для мужчин и женщин. Ведут Ольга Калачева и Валерий Карасаев, гештальт-терапевты. Со 2 февраля 2027."
+  wide={true}
+  hideCta={true}
+>
+  <article class="d9 mp">
+    <header class="d9-hero mp-hero">
+      <img class="d9-hero-photo" src="/images/direction/midlife-hero.jpg" alt="Закат сквозь деревья у воды" width="1536" height="1024" />
+      <div class="d9-hero-copy d9-rise">
+        <h1 class="d9-display mp-title"><span>Переходы</span> <span>середины пути</span> <em>Динамическая группа</em></h1>
+        <p class="d9-hero-sub mp-sub"><span set:html={t('Развод, увольнение, переезд, потеря смысла.')} /> <em set:html={t('В любом кризисе важно не быть одному.')} /></p>
+        <div class="d9-hero-cta">
+          <a class="d9-btn" href={signup.valeriy}>Записаться на собеседование</a>
+          <p class="d9-hero-who">Ведут Ольга Калачева и&nbsp;Валерий Карасаев</p>
+        </div>
+      </div>
+    </header>
+
+    <dl class="d9-facts" aria-label="Условия">
+      {facts.map(([value, label]) => (<div><dt set:html={t(value)} /><dd>{label}</dd></div>))}
+    </dl>
+
+    <section class="d9-sec d9-band" id="for-whom" aria-labelledby="for-whom-title">
+      <div class="d9-rail">
+        <h2 class="d9-head" id="for-whom-title">Для кого</h2>
+        <div class="d9-answer">
+          <p class="mp-ink" set:html={t('Для мужчин и женщин в кризисе середины жизни. Иногда его толкает событие: развод, увольнение, переезд, смерть близкого, а чаще несколько сразу. Иногда события нет: просто непонятно, куда дальше и зачем.')} />
+          <ul class="d9-rows d9-rows--state">
+            {forWhom.map((item) => <li set:html={`<p>${t(item)}</p>`} />)}
+          </ul>
+          <p class="mp-coda" set:html={t('Важен не возраст, а этот момент.')} />
+        </div>
+      </div>
+    </section>
+
+    <section class="d9-sec" id="about" aria-labelledby="about-title">
+      <div class="d9-rail">
+        <h2 class="d9-head" id="about-title">О чём группа</h2>
+        <div class="d9-answer">
+          <div class="d9-shot">
+            <img src="/images/direction/midlife-pond.jpg" alt="Золотой закат над лесным прудом" width="1536" height="1024" loading="lazy" style="object-position: 50% 46%" />
+          </div>
+          <p set:html={t('О кризисе и переходе в середине жизни. Что под ним лежит:')} />
+          <dl class="d9-defs">
+            {underneath.map(([term, text]) => (<div><dt set:html={t(term)} /><dd set:html={t(text)} /></div>))}
+          </dl>
+          <p class="mp-ink" set:html={t('Собираемся мы на эту тему, а работаем с тем, что происходит между людьми прямо на встрече: отношения, близость, уязвимость.')} />
+        </div>
+      </div>
+    </section>
+
+    <section class="d9-sec d9-band" id="why-group" aria-labelledby="why-group-title">
+      <div class="d9-rail">
+        <h2 class="d9-head" id="why-group-title">Почему группа</h2>
+        <div class="d9-answer">
+          <p class="mp-ink" set:html={t('Быть с людьми мы учились среди людей: в семье, в классе, во дворе. Поэтому и меняется это среди людей. В кабинете терапевта вы рассказываете, как у вас с людьми. В группе это происходит здесь же, на глазах, и с этим сразу работают.')} />
+          <ul class="mp-plates">
+            {whyGroup.map(([title, text]) => (
+              <li class="mp-plate">
+                <h3 class="d9-state" set:html={t(title)} />
+                <p set:html={t(text)} />
+              </li>
+            ))}
+          </ul>
+          <p set:html={t('И встреча в группе обычно стоит меньше индивидуальной сессии.')} />
+        </div>
+      </div>
+    </section>
+
+    <section class="d9-sec" id="how" aria-labelledby="how-title">
+      <div class="d9-rail">
+        <h2 class="d9-head" id="how-title">Как устроено</h2>
+        <div class="d9-answer">
+          <p class="mp-ink" set:html={t('Динамическая терапевтическая группа без заданной программы: тем по расписанию и лекций нет. Работаем с тем, что происходит между людьми здесь и сейчас. Когда это нужно группе, ведущие предлагают упражнения, вопросы, эксперименты. Поочерёдных индивидуальных сессий в кругу нет.')} />
+          <ul class="d9-rows mp-rows">
+            {howRows.map((row) => <li set:html={`<p>${t(row)}</p>`} />)}
+          </ul>
+          <div class="mp-cal-wrap">
+            <p class="d9-meta" set:html={t('12 встреч, со 2 февраля по 6 июля 2027')} />
+            <ol class="mp-cal">
+              {dates.map((x) => (
+                <li class:list={[{ 'is-open': x.open }]}>
+                  <span class="mp-cal-d">{x.d}</span>
+                  <span class="mp-cal-m">{x.m}</span>
+                  <span class="mp-cal-t">{x.late ? '20:00' : '19:00'}</span>
+                </li>
+              ))}
+            </ol>
+            <p class="mp-cal-note"><span class="mp-cal-dot" aria-hidden="true"></span>группа открыта</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="d9-sec d9-band" id="hosts" aria-labelledby="hosts-title">
+      <div class="d9-rail">
+        <h2 class="d9-head" id="hosts-title">Ведущие</h2>
+        <div class="d9-prose">
+          <p class="mp-ink" set:html={t('Группу ведут Ольга Калачева и Валерий Карасаев, психологи и гештальт-терапевты. Оба мы пришли в психологию из бизнеса, у каждого больше десяти лет своей терапии. При этом - мы разные: одна тема, два взгляда, мужской и женский. Ольга бережная и не торопит. Валерий прямой и с юмором, задаёт неудобные вопросы. В одной группе у человека есть и толчок, и время, чтобы его выдержать.')} />
+        </div>
+      </div>
+      {hosts.map((h) => (
+        <div class="d9-rail mp-host">
+          <img class="mp-host-photo" src={h.photo.src} alt={h.photo.alt} width="640" height="640" loading="lazy" />
+          <div class="d9-answer mp-host-text">
+            <div class="mp-host-head">
+              <h3 class="d9-head">{h.name}</h3>
+              <p class="mp-host-role" set:html={t(h.role)} />
+            </div>
+            <div class="d9-prose">
+              {h.text.map((p) => <p set:html={t(p)} />)}
+            </div>
+            <p class="d9-links">
+              <span class="mp-host-where">{h.where}</span>
+              {h.links.map(([label, href]) => (
+                <a class="d9-link" href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{label}</a>
+              ))}
+            </p>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="d9-sec" id="faq" aria-labelledby="faq-title">
+      <div class="d9-rail">
+        <h2 class="d9-head" id="faq-title">Частые вопросы</h2>
+        <div class="d9-acc">
+          {faq.map(([q, answer]) => (
+            <details class="d9-card">
+              <summary><h3 class="d9-state" set:html={t(q as string)} /></summary>
+              <div class="d9-acc-body">
+                {(answer as string[]).map((p) => <p set:html={tx(p)} />)}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="d9-sec d9-band" id="start" aria-labelledby="start-title">
+      <div class="d9-start">
+        <div class="d9-start-main">
+          <h2 class="d9-head" id="start-title">Как записаться</h2>
+          <p set:html={t('Запись через собеседование: 30 минут, бесплатно. Напишите, расскажем про формат и договоримся о короткой встрече. Вместе поймём, подходит ли вам группа сейчас.')} />
+          <div class="d9-start-actions">
+            <a class="d9-btn" href={signup.valeriy}>Написать Валерию</a>
+            <a class="d9-link" href={signup.olga}>Написать Ольге</a>
+          </div>
+        </div>
+        <div>
+          <dl class="d9-terms">
+            {startTerms.map(([key, value]) => (<div><dt>{key}</dt><dd set:html={t(value)} /></div>))}
+          </dl>
+          <p class="d9-terms-note">Telegram: @vkarasaev · @KalachevaOla</p>
+        </div>
+      </div>
+    </section>
+  </article>
+</Page>
+
+<style is:global>
+  /* Только то, чего нет в direction.css: заголовок группы с курсивной второй строкой (как на карточках анонса),
+     шесть плашек «Почему группа», календарь встреч, строки ведущих. Кегли и отступы - из шкалы .d9. */
+
+  /* Первый экран: название и «Динамическая группа» курсивом золотом, как на карточках анонса. */
+  .mp-title em { display: block; margin-top: 12px; font-style: italic; font-weight: 400; font-size: 0.56em; line-height: 1.1; letter-spacing: 0; color: var(--gold2); }
+  .mp-sub span, .mp-sub em { display: block; }
+  .mp-sub em { margin-top: 12px; font-family: var(--serif); font-style: italic; font-size: var(--t-state); line-height: 1.32; color: var(--ink); }
+  /* Три группы строк по шкале: название, мысль, кнопка с ведущими. Внутри группы 12 и 20, между группами 32 (телефон) и 48. */
+  .mp-hero .d9-hero-copy { gap: 32px; }
+  .mp-hero .d9-hero-cta { gap: 20px; margin-top: 0; }
+  @media (min-width: 900px) {
+    .mp-hero .d9-hero-copy { gap: 48px; }
+    .mp-hero .d9-display { max-width: none; }
+    /* Солнце кадра стоит посередине: сдвиг затемнения вправо открывает его рядом с текстом, а не под ним. */
+    .mp-hero .d9-hero-photo { object-position: 30% 50%; }
+    .mp-hero::after { background: linear-gradient(90deg, rgba(14, 14, 16, 0.92) 0%, rgba(14, 14, 16, 0.8) 32%, rgba(14, 14, 16, 0.3) 52%, rgba(14, 14, 16, 0) 66%); }
+  }
+  @media (max-width: 899px) {
+    .mp-hero .d9-hero-photo { object-position: 50% 42%; }
+  }
+
+
+  .mp-ink { color: var(--ink); }
+  .mp-coda { font-family: var(--serif); font-style: italic; font-size: var(--t-state); line-height: 1.32; color: var(--gold2); }
+
+  /* «Почему группа»: шесть плашек одного размера, две колонки, короткий золотой штрих. */
+  .mp-plates { list-style: none; display: grid; gap: var(--s1); }
+  .mp-plate { display: grid; gap: var(--s1); align-content: start; padding: 28px 28px 30px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .mp-plate::before { content: ''; width: 34px; height: 1px; margin-bottom: 6px; background: var(--gold); }
+  .mp-plate p { font-size: 1.125rem; line-height: 1.55; }
+  @media (min-width: 640px) { .mp-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; } }
+
+  /* «Как устроено»: двенадцать дат ячейками, как строка условий под первым экраном. */
+  .mp-cal-wrap { display: grid; gap: var(--s2); }
+  .mp-cal { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+  .mp-cal li { display: grid; gap: 2px; padding: 14px 16px 16px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .mp-cal-d { font-family: var(--serif); font-size: var(--t-state); line-height: 1.1; color: var(--ink); font-variant-numeric: lining-nums; }
+  .mp-cal-m { font-size: var(--t-meta); line-height: 1.4; color: var(--body); }
+  .mp-cal-t { font-size: var(--t-meta); line-height: 1.4; color: var(--quiet); }
+  .mp-cal li.is-open .mp-cal-d { color: var(--gold2); }
+  .mp-cal-note { display: flex; align-items: center; gap: 10px; font-size: var(--t-meta); line-height: 1.4; color: var(--quiet); }
+  .mp-cal-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold2); }
+  @media (min-width: 640px) { .mp-cal { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .mp-rows > li { font-size: var(--t-text); color: var(--body); }
+
+  /* «Ведущие»: строка на той же сетке, фото в левой колонке, текст в правой. */
+  #hosts { display: grid; gap: var(--s4); }
+  .mp-host-photo { display: block; width: 100%; max-width: 290px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
+  .mp-host-head { display: grid; gap: 6px; }
+  .mp-host-role { color: var(--quiet); }
+  .mp-host-where { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-meta); color: var(--quiet); }
+  .mp-host .d9-links { align-items: center; }
+  @media (max-width: 959px) {
+    .mp-host { gap: var(--s2); }
+    .mp-host-photo { max-width: 200px; }
+  }
+  @media (min-width: 960px) { #hosts { gap: 64px; } }
+
+  .mp .d9-acc-body a { color: var(--gold); text-decoration: underline; text-decoration-color: rgba(201, 169, 110, 0.5); text-underline-offset: 4px; }
+  .mp .d9-acc-body a:hover { color: var(--gold2); }
+</style>
