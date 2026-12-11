@@ -48,8 +48,8 @@ const statOn = Boolean(stat.metrikaId);
     )}
     {statOn && (
       <p>
-        {stat.consent === 'eu' && 'If you visit from Europe, the site asks for your permission first: Metrica is not loaded until you answer "Yes". '}
-        {(stat.consent === 'all' || stat.consent === 'en') && 'The site asks for your permission first: Metrica is not loaded until you answer "Yes". '}
+        {stat.consent === 'eu' && 'If you visit from Europe, the site asks for your permission first: Metrica is not loaded until you agree. '}
+        {(stat.consent === 'all' || stat.consent === 'en') && 'The site asks for your permission first: Metrica is not loaded until you agree. '}
         You can refuse or change your mind at any time: <a href="#" data-stat-reset>change my statistics choice</a>.
       </p>
     )}
