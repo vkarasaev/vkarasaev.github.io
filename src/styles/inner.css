@@ -374,3 +374,8 @@ h1.page-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-
   .site-header-in .nav { display: none; }
   .site-header-in .burger-box { margin-left: auto; }
 }
+/* Релиз 2026-12: восьмой пункт «Библиотека». Чтобы строка меню помещалась в шапку 1020px вместе с EN,
+   промежутки и разрядка чуть меньше. */
+.site-header-in .nav { gap: 14px; }
+.site-header-in .nav a { letter-spacing: 1.1px; }
+.site-header-in .lang-sw { padding-left: 12px !important; }

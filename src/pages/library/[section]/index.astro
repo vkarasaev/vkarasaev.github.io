@@ -1,0 +1,75 @@
+---
+// /library/<раздел>/ - раздел профессиональной библиотеки. Вёрстка - перенос одобренного макета (library.css).
+// Цикл: опубликованные статьи - ссылки с обложкой, остальные из плана - «готовится» с заглушкой
+// /images/library/<раздел>/soon-NN.jpg (выгружается генератором макета, export.html?k=ph).
+import { getCollection } from 'astro:content';
+import Page from '../../../layouts/Page.astro';
+import LibSupervision from '../../../components/library/LibSupervision.astro';
+import { library as L } from '../../../data/library';
+import { plural, typograf as t } from '../../../utils/typograf';
+import '../../../styles/library.css';
+
+export function getStaticPaths() {
+  return L.sections.map((s, i) => ({ params: { section: s.slug }, props: { index: i } }));
+}
+
+const { index } = Astro.props;
+const section = L.sections[index];
+const pad = (n: number) => String(n).padStart(2, '0');
+const num = pad(index + 1);
+const posts = await getCollection('library', ({ data }) => !data.draft && data.section === section.slug);
+const items = (section.plan ?? []).map((title, i) => {
+  const post = posts.find((p) => p.data.number === i + 1);
+  return { code: pad(i + 1), title: post ? post.data.title : title, post, soon: `/images/library/${section.slug}/soon-${pad(i + 1)}.jpg` };
+});
+---
+
+<Page title={`${section.title} · Профессиональная библиотека · Валерий Карасаев`} description={section.lead} wide={true} hideCta={true}>
+  <div class="lib">
+    <div class="l-rail">
+      <nav class="l-crumbs" aria-label="Путь"><a href="/library/">Библиотека</a><span>/</span>{section.title}</nav>
+      <div class="l-shead">
+        <div>
+          <div class="l-bignum" aria-hidden="true">{num}</div>
+          <h1 set:html={t(section.title)} />
+          <p class="l-lead" set:html={t(section.lead)} />
+        </div>
+        <div>
+          <p class="l-eyebrow">О чём этот раздел</p>
+          <ul class="l-topics">{section.topics.map((topic) => <li set:html={t(topic)} />)}</ul>
+        </div>
+      </div>
+    </div>
+
+    {items.length > 0 && (
+      <section class="l-sec l-band">
+        <div class="l-rail">
+          <p class="l-eyebrow">Цикл · {items.length} {plural(items.length, ['статья', 'статьи', 'статей'])}</p>
+          <h2 class="l-h2" style="margin-top:10px" set:html={t(section.series ?? section.title)} />
+          <p class="l-lead" style="margin-top:14px;max-width:720px">Статьи можно читать по порядку или по отдельности: каждая понятна без остальных.</p>
+          <ol class="l-route">
+            {items.map((item) => item.post ? (
+              <li>
+                <a href={`/library/${section.slug}/${item.post.id}/`}>
+                  <div class="l-th"><img src={item.post.data.cover} alt="" width="1536" height="1024" loading="lazy" /></div>
+                  <div><div class="num">{item.code}</div><h3 set:html={t(item.title)} /><p set:html={t(item.post.data.description)} /></div>
+                  <span class="go">Читать →</span>
+                </a>
+              </li>
+            ) : (
+              <li class="soon">
+                <div class="r">
+                  <div class="l-th"><img src={item.soon} alt="" width="768" height="512" loading="lazy" /></div>
+                  <div><div class="num">{item.code}</div><h3 set:html={t(item.title)} /></div>
+                  <span class="go">готовится</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )}
+
+    <LibSupervision />
+  </div>
+</Page>

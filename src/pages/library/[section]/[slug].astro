@@ -1,0 +1,130 @@
+---
+// /library/<раздел>/<статья>/ - статья профессиональной библиотеки. Компоновка - утверждённый макет (library.css).
+// Шапка-карточка (вопрос, цикл и место статьи в нём, понятия, опора, см. также), автор и время чтения.
+// Светлое поле - ограниченная карточка, обложка-плакат - её верх. Внутри, на стилях статей блога (inner.css):
+// «Коротко» - раздел в тексте статьи, содержание - список toc во фронтматере и маркер <!-- toc --> (как в блоге),
+// подпись автора; схемы с «Открыть крупно». Дальше: «Дальше в разделе», супервизия.
+// Номера: шифр «раздел·статья» стоит только на обложке; в тексте страницы - «статья N из M».
+// Решения Валерия от 10-11.12.2026.
+import { getCollection, render } from 'astro:content';
+import Page from '../../../layouts/Page.astro';
+import LibSupervision from '../../../components/library/LibSupervision.astro';
+import { library as L } from '../../../data/library';
+import { plural, typograf as t } from '../../../utils/typograf';
+import '../../../styles/library.css';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('library', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { section: post.data.section, slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const index = L.sections.findIndex((s) => s.slug === d.section);
+const section = L.sections[index];
+const pad = (n: number) => String(n).padStart(2, '0');
+const words = (post.body ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(3, Math.round(words / 170));
+const published = await getCollection('library', ({ data }) => !data.draft && data.section === d.section);
+const plan = section.plan ?? [];
+const around = [d.number - 1, d.number + 1].map((n, side) => {
+  if (n < 1 || n > plan.length) return null;
+  const p = published.find((x) => x.data.number === n);
+  return {
+    label: side ? 'Следующая' : 'Предыдущая',
+    n,
+    title: p ? p.data.title : plan[n - 1],
+    href: p ? `/library/${section.slug}/${p.id}/` : null,
+    img: p ? p.data.cover : `/images/library/${section.slug}/soon-${pad(n)}.jpg`,
+  };
+}).filter(Boolean);
+const see = d.see.filter((n) => n >= 1 && n <= plan.length).map((n) => {
+  const p = published.find((x) => x.data.number === n);
+  return { n, title: p ? p.data.title : plan[n - 1], href: p ? `/library/${section.slug}/${p.id}/` : null };
+});
+const AVATAR = '/images/library/author.jpg';
+---
+
+<Page title={`${d.title} · Валерий Карасаев`} description={d.description} ogImage={d.og} wide={true} hideCta={true}>
+  <div class="lib">
+    <header class="l-ahead">
+      <nav class="l-crumbs" aria-label="Путь"><a href="/library/">Библиотека</a><span>/</span><a href={`/library/${section.slug}/`}>{section.title}</a></nav>
+      <h1 set:html={t(d.title)} />
+      <dl class="l-catalog">
+        <dt>Вопрос</dt><dd class="q" set:html={t(d.question)} />
+        <dt>Цикл</dt><dd><a href={`/library/${section.slug}/`} set:html={t(section.series ?? section.title)} /> · статья {d.number}{plan.length > 0 && <> из {plan.length}</>}</dd>
+        <dt>Понятия</dt><dd set:html={t(d.concepts)} />
+        <dt>Опора</dt><dd set:html={t(d.support)} />
+        {see.length > 0 && <><dt>См. также</dt><dd><span class="see">{see.map((s) => <span>{s.href ? <a href={s.href} set:html={t(s.title)} /> : <Fragment set:html={t(s.title)} />}<i>статья {s.n}{!s.href && <> · готовится</>}</i></span>)}</span></dd></>}
+      </dl>
+      <div class="l-byline">
+        <a href="/about/"><img src={AVATAR} alt="Валерий Карасаев" width="64" height="64" /></a>
+        <div><a href="/about/"><b>Валерий Карасаев</b></a>{minutes} {plural(minutes, ['минута', 'минуты', 'минут'])} чтения</div>
+      </div>
+    </header>
+
+    <div class="l-reading reading-light">
+      <div class="l-acover"><div class="l-cv"><img src={d.cover} alt={`Сводная схема статьи «${d.title}»`} width="1536" height="1024" /></div><button class="l-acover-zoom" type="button">Открыть крупно</button></div>
+      <div class="l-prose prose">
+        <Content />
+      </div>
+      <footer class="article-signature" id="article-end">
+        <a href="/about/" class="article-signature-photo" aria-label="Об авторе">
+          <img src={AVATAR} alt="Валерий Карасаев" width="64" height="64" loading="lazy" decoding="async" />
+        </a>
+        <div class="article-signature-copy">
+          <a href="/about/" class="article-signature-name">Валерий Карасаев</a>
+          <div class="article-signature-meta">Психолог, гештальт-терапевт, супервизор</div>
+        </div>
+      </footer>
+    </div>
+
+    {around.length > 0 && (
+      <section class="l-sec l-band" style="border-top:0">
+        <div class="l-rail">
+          <p class="l-eyebrow">Дальше в разделе «{section.title}»</p>
+          <div class="l-next">
+            {around.map((n) => n && (n.href ? (
+              <a href={n.href}>
+                <div class="l-th"><img src={n.img} alt="" loading="lazy" /></div>
+                <div class="l-tx"><div class="l-meta">{n.label} · статья {n.n}</div><h4 set:html={t(n.title)} /></div>
+              </a>
+            ) : (
+              <div>
+                <div class="l-th"><img src={n.img} alt="" loading="lazy" /></div>
+                <div class="l-tx"><div class="l-meta">{n.label} · статья {n.n} · готовится</div><h4 set:html={t(n.title)} /></div>
+              </div>
+            )))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <LibSupervision />
+
+    <div class="l-lb" id="l-lb" role="dialog" aria-modal="true" aria-label="Схема крупно" aria-hidden="true"><button class="x" type="button" aria-label="Закрыть">×</button><div class="in"><img alt="" /></div></div>
+  </div>
+  <script>
+    const lb = document.getElementById('l-lb');
+    const big = lb?.querySelector('.in img') as HTMLImageElement | null;
+    let back: HTMLElement | null = null;
+    const close = () => { lb?.classList.remove('on'); lb?.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('l-lb-open'); back?.focus(); back = null; };
+    const open = (src: HTMLImageElement) => {
+      if (!lb || !big) return;
+      big.src = src.currentSrc || src.src; big.alt = src.alt;
+      back = document.activeElement as HTMLElement | null;
+      lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('l-lb-open');
+      lb.querySelector<HTMLElement>('.x')?.focus();
+    };
+    document.querySelectorAll<HTMLElement>('.l-fig, .l-acover').forEach((fig) => {
+      const img = fig.querySelector('img');
+      if (!img) return;
+      fig.querySelector('button')?.addEventListener('click', () => open(img));
+      img.addEventListener('click', () => open(img));
+    });
+    // Закрывают крестик, фон и Esc; касание самой схемы (её листают вбок) окно не закрывает.
+    lb?.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.in')) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  </script>
+</Page>
