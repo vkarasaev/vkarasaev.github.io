@@ -4,6 +4,7 @@
 import Base from './Base.astro';
 import Burger from '../components/Burger.astro';
 import { site } from '../data/site';
+import { navRu, type NavItem } from '../data/nav';
 import '../styles/main.css';
 import '../styles/inner.css';
 
@@ -19,26 +20,18 @@ export interface Props {
 }
 const { title, description, lang = 'ru', wide = false, ogImage, translation, noindex, hideCta = false } = Astro.props;
 const p = Astro.url.pathname;
-const isActive = (href: string) => (p === href || p.startsWith(href + '')) ? 'active' : '';
 const ru = lang === 'ru';
-const nav = ru
-  ? [
-      ['/therapy/', 'Терапия'],
-      ['/groups/', 'Группы'],
-      ['/supervision/', 'Супервизия'],
-      ['/library/', 'Библиотека'],
-      ['/about/', 'Обо мне'],
-      ['/credentials/', 'Образование'],
-      ['/blog/', 'Блог'],
-      ['/contact/', 'Контакты'],
-    ]
+// Русское меню - в src/data/nav.ts (общее со шапкой главной и бургером).
+const nav: NavItem[] = ru
+  ? navRu
   : [
-      ['/en/therapy/', 'Therapy'],
-      ['/en/groups/work-ambition/', 'Group'],
-      ['/en/credentials/', 'Credentials'],
-      ['/en/articles/', 'Articles'],
-      ['/en/contact/', 'Contact'],
+      { href: '/en/therapy/', label: 'Therapy' },
+      { href: '/en/groups/work-ambition/', label: 'Group' },
+      { href: '/en/credentials/', label: 'Credentials' },
+      { href: '/en/articles/', label: 'Articles' },
+      { href: '/en/contact/', label: 'Contact' },
     ];
+const isActive = (item: NavItem) => (p.startsWith(item.match ?? item.href) ? 'active' : '');
 ---
 
 <Base title={title} description={description} lang={lang} ogImage={ogImage} translation={translation} noindex={noindex}>
@@ -46,7 +39,7 @@ const nav = ru
     <div class="site-header-in">
       <a class="brand" href={ru ? '/' : '/en/'}>{ru ? 'Валерий Карасаев' : 'Valeriy Karasaev'}</a>
       <nav class="nav">
-        {nav.map(([href, label]) => <a href={href} class={isActive(href)}>{label}</a>)}
+        {nav.map((item) => <a href={item.href} class={isActive(item)}>{item.label}</a>)}
         <a href={translation ?? (ru ? '/en/' : '/')} class="lang-sw">{ru ? 'EN' : 'RU'}</a>
       </nav>
       <Burger lang={lang} />
