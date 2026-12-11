@@ -1,16 +1,22 @@
 ---
 // /supervision/ (релиз 2026-11): супервизия и развитие практики, страница для коллег.
 // Главная версия текста на Диске: «(A2-10) Сайт / 06 Слепок текстов / RU / Супервизия (supervision)».
-// Вёрстка: первый экран с фото (канон p-hero, как у «Терапии»), дальше все блоки
+// Вёрстка: первый экран - блок лендингов направлений (d9-hero, как у «Карьеры» и библиотеки), дальше все блоки
 // стоят на одной сетке шириной 1060px: плашки в три колонки, остальное в две.
 // Страница универсальная: и клиентские случаи, и развитие практики (два режима встречи).
 // Цена, длительность и сообщение Telegram берутся из site.ts.
 // Общий нижний блок скрыт: вместо него свой закрывающий блок «Обсудить супервизию».
+// Раздел 06 ведёт в профессиональную библиотеку /library/. Он появляется сам, когда страница
+// библиотеки есть в сборке (src/pages/library/), поэтому ветки можно выпускать в любом порядке
+// и ссылки в пустоту не будет. На превью до библиотеки: PUBLIC_PREVIEW_LIBRARY=1 npx astro dev.
 import Page from '../../layouts/Page.astro';
 import { site } from '../../data/site';
+import '../../styles/direction.css';
 
 const sv = site.supervision;
 const price = `${sv.priceRub} или ${sv.priceEur}`;
+const libraryPage = import.meta.glob('../library/*.{astro,md,mdx}');
+const showLibrary = Object.keys(libraryPage).length > 0 || import.meta.env.PUBLIC_PREVIEW_LIBRARY === '1';
 ---
 
 <Page
@@ -19,28 +25,31 @@ const price = `${sv.priceRub} или ${sv.priceEur}`;
   wide={true}
   hideCta={true}
 >
-  <div class="p-hero sv-hero" style="margin: 0 -20px;">
-    <div class="p-hero-in">
-      <div class="p-hero-txt">
-        <div class="kicker">Супервизия и развитие практики</div>
-        <h1>Какой я психолог и где мои клиенты?</h1>
-        <p class="lead" style="margin-bottom: 30px;">
-          Разбираю с коллегами клиентские случаи и то, как рассказывать о себе, набирать клиентов
-          и вести соцсети. Сам перешёл в практику после 17 лет в бизнесе.
+  <div class="d9 sv-top">
+    <header class="d9-hero sv-hero9">
+      <picture>
+        <source media="(min-width: 900px)" srcset="/images/photo/supervision-hero-wide.jpg" width="2240" height="1024" />
+        <img class="d9-hero-photo" src="/images/photo/supervision-portrait.jpg" alt="Валерий Карасаев" width="1024" height="1280" fetchpriority="high" />
+      </picture>
+      <div class="d9-hero-copy d9-rise">
+        <p class="d9-meta">Супервизия и развитие практики</p>
+        <h1 class="d9-display">Какой я психолог и&nbsp;где мои клиенты?</h1>
+        <p class="d9-hero-sub">
+          Разбираю с&nbsp;коллегами клиентские случаи и&nbsp;то, как рассказывать о&nbsp;себе, набирать клиентов
+          и&nbsp;вести соцсети. Сам перешёл в&nbsp;практику после 17&nbsp;лет в&nbsp;бизнесе.
         </p>
-        <div class="spec sv-spec" style="margin: 0 0 30px;">
-          <div class="spec-row"><span class="spec-key">Встреча</span><span class="spec-val">{site.session.durationShort} · один на один · онлайн</span></div>
-          <div class="spec-row"><span class="spec-key">Стоимость</span><span class="spec-val">{price}</span></div>
-          <div class="spec-row"><span class="spec-key">Первый шаг</span><span class="spec-val">написать вопрос в Telegram</span></div>
-        </div>
-        <div class="btn-group sv-btns" style="margin: 0;">
-          <a href={site.telegramSupervision} class="btn btn-primary">Написать вопрос в Telegram</a>
+        <div class="d9-hero-cta">
+          <a class="d9-btn" href={site.telegramSupervision}>Написать вопрос в Telegram</a>
+          <p class="d9-hero-who">Валерий Карасаев · психолог, гештальт-терапевт, супервизор</p>
         </div>
       </div>
-      <div class="p-hero-photo">
-        <img src="/images/photo/supervision-hero.jpg" alt="Валерий Карасаев" width="896" height="1195" />
-      </div>
-    </div>
+    </header>
+    <dl class="d9-facts" aria-label="Условия">
+      <div><dt>{site.session.durationShort}</dt><dd>один на один, онлайн</dd></div>
+      <div><dt>{price}</dt><dd>стоимость встречи</dd></div>
+      <div><dt>С 2014 года</dt><dd>веду практику</dd></div>
+      <div><dt>17 лет</dt><dd>в международном бизнесе</dd></div>
+    </dl>
   </div>
 
   <div class="sv">
@@ -239,6 +248,33 @@ const price = `${sv.priceRub} или ${sv.priceEur}`;
       </div>
     </section>
 
+    {showLibrary && (
+      <section class="sv-sec">
+        <div class="meta-line"><span class="meta-num">06</span><span class="meta-label">Профессиональная библиотека</span></div>
+        <div class="sv-two sv-libgrid">
+          <div class="sv-text">
+            <p>
+              Собираю открытую библиотеку для коллег по теории и практике гештальт-терапии.
+              Мне важно структурировать сложную теорию и понимать, зачем она нужна в практике.
+              И хочется, чтобы эта работа не оставалась в столе.
+            </p>
+            <p>
+              По этим материалам можно заранее посмотреть, как я думаю и разбираю работу.
+              Со временем хочу опираться на них и в супервизии.
+            </p>
+            <p>
+              Тексты, схемы, конспекты и доклады: что я понял сам и какие вопросы остались.
+              Для коллег, студентов гештальт-программ и тех, кому интересна психотерапия.
+            </p>
+          </div>
+          <a href="/library/" class="sv-lib" aria-label="Профессиональная библиотека">
+            <img src="/images/photo/supervision-library.jpg" alt="Книжные полки" width="1200" height="800" loading="lazy" />
+          </a>
+          <p class="sv-links sv-lib-link"><a href="/library/">Открыть библиотеку →</a></p>
+        </div>
+      </section>
+    )}
+
     <div class="cta-final sv-final">
       <div class="cta-title">Обсудить супервизию</div>
       <p class="sv-terms">
@@ -261,17 +297,23 @@ const price = `${sv.priceRub} или ${sv.priceEur}`;
     .sv .meta-line { max-width: none; margin: 0 0 34px; padding-bottom: 14px; }
     .sv-sec { margin-top: 72px; }
     .sv-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: start; }
-    .sv-intro { margin-top: 60px; }
+    .sv-intro { margin-top: 56px; }
     .sv-intro p, .sv-text p { font-size: 16.5px; line-height: 1.75; color: #d5d1c9; margin: 0 0 16px; }
     .sv-intro p:last-child, .sv-text p:last-child { margin-bottom: 0; }
     /* Строка текста выше своих букв на несколько пикселей: поднимаем текст, чтобы верх букв
        совпал с верхом соседнего блока */
     .sv-intro p, .sv-text p:first-child { margin-top: -6px; }
 
-    /* Первый экран: условия и кнопка в текстовой колонке, как у «Терапии» */
+    /* Первый экран - блок лендингов направлений (direction.css): фото во всю ширину и высоту экрана,
+       условия полосой под ним. На широком экране - горизонталь того же кадра 002-004 на широком холсте (supervision-hero-wide.jpg).
+       На телефоне - сам портрет сверху, текст под ним. */
+    .sv-top .d9-facts { width: min(1060px, 100%); margin: 0 auto; border-bottom: 0; }
+    .sv-hero9 picture { display: contents; }
+    .sv-hero9 picture source { display: none; }
     .sv-spec { max-width: none; }
     .sv-spec .spec-row { font-size: 14px; }
-    .sv-hero .p-hero-photo img { object-position: 50% 22%; }
+    /* номера разделов и шагов: цифры в рост прописных, иначе «01» читается как «oı» */
+    .sv .meta-num, .sv-n { font-variant-numeric: lining-nums; }
 
     /* Плашки: шесть штук одного размера */
     .sv-cards { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 18px; }
@@ -296,6 +338,14 @@ const price = `${sv.priceRub} или ${sv.priceEur}`;
     .sv-links { font-size: 14px; margin: 0; }
     .sv-links a, .sv-terms a { color: var(--gold); text-decoration: none; }
 
+    /* Библиотека: текст слева, справа кадр полок той же высоты, что текст, ссылка под кадром.
+       Как в разделах 03-05, правая колонка не выходит за текст. На кадр можно нажать,
+       поэтому золотая рамка при наведении. В одну колонку кадр 16:9 во всю ширину */
+    .sv-lib { position: relative; display: block; aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color .2s ease; }
+    .sv-lib:hover, .sv-lib:focus-visible { border-color: var(--gold); }
+    .sv-lib img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+    .sv-lib-link { margin-top: -12px; }
+
     /* Закрывающий блок: стандартный блок сайта по центру, порядок «заголовок, текст, кнопки» */
     .sv-final { margin: 84px auto 0; padding: 40px 32px 36px; }
     .sv-final .cta-title { margin-bottom: 16px; }
@@ -308,22 +358,35 @@ const price = `${sv.priceRub} или ${sv.priceEur}`;
       .sv-sec { margin-top: 104px; }
       .sv-intro { margin-top: 76px; }
       .sv-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; }
-      /* Первый экран: больше места между текстом и фото, текст не упирается в края */
-      .sv-hero .p-hero-in { gap: 84px; }
-      .sv-hero .p-hero-txt { padding: 88px 0 80px; }
-      .sv-hero h1 { margin: 20px 0 24px; }
+      /* Кадр растягивается на высоту текста (при 1100 и шире это ровно 3:2), ссылка строкой ниже */
+      .sv-libgrid { row-gap: 14px; }
+      .sv-libgrid .sv-text { grid-column: 1; grid-row: 1; }
+      .sv-libgrid .sv-lib { grid-column: 2; grid-row: 1; align-self: stretch; aspect-ratio: auto; }
+      .sv-libgrid .sv-lib-link { grid-column: 2; grid-row: 2; margin-top: 0; }
       .sv-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .sv-btns { flex-direction: row; }
       .sv-btns .btn { padding: 14px 26px; }
       .sv-final { margin-top: 116px; }
     }
-    @media (max-width: 959px) {
-      .sv-hero .p-hero-txt { padding: 40px 0 32px; }
-      .sv-hero h1 { font-size: 34px; margin: 14px 0 14px; }
-      .sv-hero .lead { font-size: 18.5px; line-height: 1.6; margin-bottom: 18px !important; }
-      .sv-hero .p-hero-photo { min-height: 0; height: 300px; margin: 0 20px 30px; border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; }
-      .sv-hero .p-hero-photo img { object-position: 50% 30%; }
-      .sv-hero .p-hero-photo::after { background: linear-gradient(180deg, transparent 65%, rgba(14,14,16,0.5) 100%); }
+    @media (min-width: 900px) {
+      .sv-hero9.d9-hero { min-height: clamp(520px, calc(100dvh - 68px - 112px), 1000px); }
+      .sv-hero9 .d9-hero-photo { object-position: 100% 30%; }
+      .sv-hero9.d9-hero::after { background: linear-gradient(90deg, rgba(14, 14, 16, 0.95) 0%, rgba(14, 14, 16, 0.9) 30%, rgba(14, 14, 16, 0.64) 44%, rgba(14, 14, 16, 0.2) 54%, rgba(14, 14, 16, 0) 62%); }
+      .sv-hero9.d9-hero .d9-display { max-width: 10.5em; }
+      .sv-hero9 .d9-hero-sub { max-width: 25em; }
+    }
+    @media (min-width: 900px) and (max-height: 760px) {
+      .sv-hero9 .d9-hero-copy { padding-block: 36px; gap: 18px; }
+    }
+    @media (max-width: 899px) {
+      .sv-hero9 { --ph: clamp(360px, 96vw, 560px); }
+      .sv-hero9 .d9-hero-photo { height: var(--ph); object-position: 50% 18%; }
+      .sv-hero9.d9-hero::after { background: linear-gradient(180deg, rgba(14, 14, 16, 0) calc(var(--ph) - 150px), rgba(14, 14, 16, 0.9) calc(var(--ph) - 40px), #0e0e10 var(--ph)); }
+      .sv-hero9 .d9-hero-copy { padding-top: calc(var(--ph) - 26px); gap: 18px; }
+    }
+    /* в одну колонку плашки по своей высоте: одинаковая высота оставляла пустые низы */
+    @media (max-width: 639px) {
+      .sv-cards { grid-auto-rows: auto; }
     }
   </style>
 </Page>
