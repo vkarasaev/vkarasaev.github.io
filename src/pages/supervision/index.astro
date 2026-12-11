@@ -369,7 +369,8 @@ const showLibrary = Object.keys(libraryPage).length > 0 || import.meta.env.PUBLI
       .sv-final { margin-top: 116px; }
     }
     @media (min-width: 900px) {
-      .sv-hero9.d9-hero { min-height: clamp(520px, calc(100dvh - 68px - 112px), 1000px); }
+      /* высота ограничена и шириной окна: на вертикальном планшете фото не растягивается под текст */
+      .sv-hero9.d9-hero { min-height: clamp(520px, min(calc(100dvh - 68px - 112px), 56vw), 1000px); }
       .sv-hero9 .d9-hero-photo { object-position: 100% 30%; }
       .sv-hero9.d9-hero::after { background: linear-gradient(90deg, rgba(14, 14, 16, 0.95) 0%, rgba(14, 14, 16, 0.9) 30%, rgba(14, 14, 16, 0.64) 44%, rgba(14, 14, 16, 0.2) 54%, rgba(14, 14, 16, 0) 62%); }
       .sv-hero9.d9-hero .d9-display { max-width: 10.5em; }
