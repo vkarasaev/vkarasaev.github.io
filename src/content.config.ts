@@ -25,4 +25,26 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+// Профессиональная библиотека (/library/<раздел>/<статья>/): отдельно от клиентского блога.
+// Описание полей и порядок выпуска: «(A2-05) Гештальт-подход / 06 Публичная библиотека / Оформление - варианты / Решения по оформлению» на Диске.
+const library = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/library' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    section: z.string(),
+    number: z.number().int().positive(),
+    question: z.string(),
+    concepts: z.string(),
+    support: z.string(),
+    // «См. также»: номера статей своего цикла; название берётся из плана раздела, опубликованная становится ссылкой
+    see: z.array(z.number().int().positive()).default([]),
+    toc: z.array(z.object({ heading: z.string(), label: z.string().optional() })).default([]),
+    cover: z.string(),
+    og: z.string(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, library };

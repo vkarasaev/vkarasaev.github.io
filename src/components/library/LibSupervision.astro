@@ -1,0 +1,31 @@
+---
+// Светлая карточка «Обсудить свою практику» в конце страниц библиотеки (как в макете).
+import { site } from '../../data/site';
+import { library as L } from '../../data/library';
+import { typograf as t } from '../../utils/typograf';
+
+const sv = site.supervision;
+const terms = [
+  ['Встреча', site.session.durationShort],
+  ['Формат', 'Один на один, онлайн'],
+  ['Стоимость', `${sv.priceRub} / ${sv.priceEur}`],
+];
+---
+
+<section class="l-sec" id="supervision">
+  <div class="l-rail">
+    <div class="l-cta">
+      <div>
+        <h2 set:html={t(L.supervision.title)} />
+        <p set:html={t(L.supervision.text)} />
+        <div class="l-cta-actions">
+          <a class="l-btn dark" href={site.telegramSupervision}>{L.supervision.cta}</a>
+          <a class="l-link" href="/supervision/">Подробнее о супервизии</a>
+        </div>
+      </div>
+      <dl class="l-terms">
+        {terms.map(([k, v]) => <div><dt>{k}</dt><dd set:html={t(v)} /></div>)}
+      </dl>
+    </div>
+  </div>
+</section>
