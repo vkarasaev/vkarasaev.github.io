@@ -1,0 +1,129 @@
+---
+// /library/ - профессиональная библиотека: вход для коллег и студентов гештальт-программ.
+// Компоновка - утверждённый макет (library.css), первый экран - блок лендингов направлений (direction.css).
+// Тексты - src/data/library.ts.
+// Статьи - коллекция src/content/library; адрес статьи /library/<раздел>/<статья>/.
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import LibSupervision from '../../components/library/LibSupervision.astro';
+import { library as L } from '../../data/library';
+import { plural, typograf as t } from '../../utils/typograf';
+import '../../styles/direction.css';
+import '../../styles/library.css';
+
+const posts = (await getCollection('library', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || L.sections.findIndex((s) => s.slug === a.data.section) - L.sections.findIndex((s) => s.slug === b.data.section));
+const pad = (n: number) => String(n).padStart(2, '0');
+const sectionIndex = (slug: string) => L.sections.findIndex((s) => s.slug === slug);
+const latest = posts.slice(0, 2);
+const sections = L.sections.map((s, i) => {
+  const plan = s.plan ?? [];
+  const thumbs = plan.slice(0, 6).map((_, n) => posts.find((p) => p.data.section === s.slug && p.data.number === n + 1));
+  const out = posts.filter((p) => p.data.section === s.slug).length;
+  return { ...s, num: pad(i + 1), planned: plan.length, out, thumbs };
+});
+---
+
+<Page title={L.meta.title} description={L.meta.description} wide={true} hideCta={true}>
+  <div class="d9 lib-top">
+    <header class="d9-hero lib-hero">
+      <picture>
+        <source media="(min-width: 900px)" srcset={L.hero.photo.wide} width="2240" height="1024" />
+        <img class="d9-hero-photo" src={L.hero.photo.src} alt={L.hero.photo.alt} width="1536" height="1024" />
+      </picture>
+      <div class="d9-hero-copy d9-rise">
+        <p class="d9-meta">{L.hero.topic}</p>
+        <h1 class="d9-display">{L.hero.headlineLines.map((line) => <><span set:html={t(line)} />{' '}</>)}</h1>
+        <p class="d9-hero-sub" set:html={t(L.hero.sub)} />
+        <div class="d9-hero-cta">
+          <a class="d9-btn" href="#sections">{L.hero.cta}</a>
+          <p class="d9-hero-who" set:html={t('Валерий Карасаев · психолог, гештальт-терапевт, супервизор')} />
+        </div>
+      </div>
+    </header>
+    <dl class="d9-facts" aria-label="Коротко о библиотеке">
+      {L.facts.map(([value, label]) => <div><dt set:html={t(value)} /><dd set:html={t(label)} /></div>)}
+    </dl>
+  </div>
+
+  <div class="lib">
+    {latest.length > 0 && (
+      <section class="l-sec l-band">
+        <div class="l-rail l-split">
+          <div>
+            <h2 class="l-h2" set:html={t(L.latestTitle)} />
+            <p class="l-meta" style="margin-top:14px" set:html={t(L.latestNote)} />
+          </div>
+          <div class="l-cards">
+            {latest.map((post) => (
+              <a class="l-card" href={`/library/${post.data.section}/${post.id}/`}>
+                <div class="l-cv"><img src={post.data.cover} alt="" width="1536" height="1024" loading="lazy" /></div>
+                <div class="l-tx">
+                  <div class="l-meta">{L.sections[sectionIndex(post.data.section)].title} · статья {post.data.number}</div>
+                  <h3 set:html={t(post.data.title)} />
+                  <p set:html={t(post.data.description)} />
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="l-sec" id="sections">
+      <div class="l-rail l-split">
+        <div><h2 class="l-h2" set:html={t(L.sectionsTitle)} /></div>
+        <div>
+          <p class="l-lead" set:html={t(L.sectionsIntro)} />
+          <ul class="l-secrows">
+            {sections.map((s) => (
+              <li>
+                <a href={`/library/${s.slug}/`}>
+                  <span class="n">{s.num}</span>
+                  <span>
+                    <span class="t" set:html={t(s.title)} />
+                    {s.planned > 0 && (
+                      <span class="l-thumbs" aria-hidden="true">
+                        {s.thumbs.map((p) => (p ? <img src={p.data.cover} alt="" width="54" height="36" loading="lazy" /> : <i />))}
+                      </span>
+                    )}
+                  </span>
+                  {s.planned > 0
+                    ? <span class="c">{s.out < s.planned ? <>{s.out} из {s.planned}</> : <>{s.planned} {plural(s.planned, ['статья', 'статьи', 'статей'])}</>} →</span>
+                    : <span class="c mu">пока описание раздела</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-sec l-band">
+      <div class="l-rail l-split">
+        <div><h2 class="l-h2" set:html={t(L.use.title)} /></div>
+        <div>
+          {L.use.paragraphs.map((p) => <p class="l-lead" set:html={t(p)} />)}
+          <dl class="l-kinds">
+            {L.use.kinds.map((k) => <><dt set:html={t(k.term)} /><dd set:html={t(k.text)} /></>)}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-sec" id="faq">
+      <div class="l-rail l-split">
+        <div><h2 class="l-h2" set:html={t(L.faq.title)} /></div>
+        <div class="l-faq">
+          {L.faq.items.map((item) => (
+            <details>
+              <summary set:html={t(item.q)} />
+              <p set:html={t(item.a)} />
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <LibSupervision />
+  </div>
+</Page>

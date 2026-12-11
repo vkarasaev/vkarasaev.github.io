@@ -1,59 +1,70 @@
 ---
 // /supervision/ (релиз 2026-11): супервизия и развитие практики, страница для коллег.
-// Главная версия текста на Диске: «(A2-10) Сайт / 07 Тексты сайта / RU / Супервизия (supervision)».
-// Вёрстка: первый экран с фото (канон p-hero, как у «Терапии»), дальше все блоки
+// Главная версия текста на Диске: «(A2-10) Сайт / 06 Слепок текстов / RU / Супервизия (supervision)».
+// Вёрстка: первый экран - блок лендингов направлений (d9-hero, как у «Карьеры» и библиотеки), дальше все блоки
 // стоят на одной сетке шириной 1060px: плашки в три колонки, остальное в две.
-// Порядок: развитие практики на виду, клиентская работа вторым планом (раскрывается).
+// Страница универсальная: и клиентские случаи, и развитие практики (два режима встречи).
 // Цена, длительность и сообщение Telegram берутся из site.ts.
-// Общий нижний блок скрыт: он про бесплатную встречу для клиентов терапии.
+// Общий нижний блок скрыт: вместо него свой закрывающий блок «Обсудить супервизию».
+// Раздел 06 ведёт в профессиональную библиотеку /library/. Он появляется сам, когда страница
+// библиотеки есть в сборке (src/pages/library/), поэтому ветки можно выпускать в любом порядке
+// и ссылки в пустоту не будет. На превью до библиотеки: PUBLIC_PREVIEW_LIBRARY=1 npx astro dev.
 import Page from '../../layouts/Page.astro';
 import { site } from '../../data/site';
+import '../../styles/direction.css';
 
 const sv = site.supervision;
 const price = `${sv.priceRub} или ${sv.priceEur}`;
+const libraryPage = import.meta.glob('../library/*.{astro,md,mdx}');
+const showLibrary = Object.keys(libraryPage).length > 0 || import.meta.env.PUBLIC_PREVIEW_LIBRARY === '1';
 ---
 
 <Page
   title="Супервизия и развитие практики для психологов · Валерий Карасаев"
-  description={`Супервизия для психологов: как рассказать о себе, набрать клиентов и вести соцсети. Разбор клиентской работы. Индивидуально, онлайн, ${sv.priceRub}.`}
+  description={`Супервизия для психологов: разбор клиентских случаев и развитие практики. Как рассказать о себе, набрать клиентов и вести соцсети. Индивидуально, онлайн, ${sv.priceRub}.`}
   wide={true}
   hideCta={true}
 >
-  <div class="p-hero sv-hero" style="margin: 0 -20px;">
-    <div class="p-hero-in">
-      <div class="p-hero-txt">
-        <div class="kicker">Супервизия и развитие практики</div>
-        <h1>Какой я психолог и где мои клиенты?</h1>
-        <p class="lead" style="margin-bottom: 22px;">
-          Разбираю с коллегами, как рассказывать о себе, набирать клиентов и вести соцсети.
-          Сам перешёл в практику после 17 лет в бизнесе.
+  <div class="d9 sv-top">
+    <header class="d9-hero sv-hero9">
+      <picture>
+        <source media="(min-width: 900px)" srcset="/images/photo/supervision-hero-wide.jpg" width="2240" height="1024" />
+        <img class="d9-hero-photo" src="/images/photo/supervision-portrait.jpg" alt="Валерий Карасаев" width="1024" height="1280" fetchpriority="high" />
+      </picture>
+      <div class="d9-hero-copy d9-rise">
+        <p class="d9-meta">Супервизия и развитие практики</p>
+        <h1 class="d9-display">Какой я психолог и&nbsp;где мои клиенты?</h1>
+        <p class="d9-hero-sub">
+          Разбираю с&nbsp;коллегами клиентские случаи и&nbsp;то, как рассказывать о&nbsp;себе, набирать клиентов
+          и&nbsp;вести соцсети. Сам перешёл в&nbsp;практику после 17&nbsp;лет в&nbsp;бизнесе.
         </p>
-        <div class="spec sv-spec" style="margin: 0 0 22px;">
-          <div class="spec-row"><span class="spec-key">Встреча</span><span class="spec-val">{site.session.durationShort} · один на один · онлайн</span></div>
-          <div class="spec-row"><span class="spec-key">Стоимость</span><span class="spec-val">{price}</span></div>
-          <div class="spec-row"><span class="spec-key">Первый шаг</span><span class="spec-val">написать вопрос в Telegram</span></div>
-        </div>
-        <div class="btn-group sv-btns" style="margin: 0;">
-          <a href={site.telegramSupervision} class="btn btn-primary">Написать вопрос в Telegram</a>
+        <div class="d9-hero-cta">
+          <a class="d9-btn" href={site.telegramSupervision}>Написать вопрос в Telegram</a>
+          <p class="d9-hero-who">Валерий Карасаев · психолог, гештальт-терапевт, супервизор</p>
         </div>
       </div>
-      <div class="p-hero-photo">
-        <img src="/images/photo/supervision-hero.jpg" alt="Валерий Карасаев" width="1200" height="800" />
-      </div>
-    </div>
+    </header>
+    <dl class="d9-facts" aria-label="Условия">
+      <div><dt>{site.session.durationShort}</dt><dd>один на один, онлайн</dd></div>
+      <div><dt>{price}</dt><dd>стоимость встречи</dd></div>
+      <div><dt>С 2014 года</dt><dd>веду практику</dd></div>
+      <div><dt>17 лет</dt><dd>в международном бизнесе</dd></div>
+    </dl>
   </div>
 
   <div class="sv">
     <div class="sv-two sv-intro">
       <p>
-        Я провожу индивидуальные онлайн-встречи для психологов, которые начинают или развивают
-        практику, часто после другой карьеры. Разбираем, какой вы психолог и что предлагаете,
-        как об этом рассказывать, откуда приходят клиенты и что делать с соцсетями.
+        Я провожу индивидуальную супервизию для психологов: и для тех, кто начинает практику,
+        и для опытных коллег. Разбираем клиентские случаи. И то, чему обычно не учат: какой вы
+        психолог и что предлагаете, как об этом рассказывать, откуда приходят клиенты
+        и что делать с соцсетями.
       </p>
       <p>
-        Я психолог, гештальт-терапевт и супервизор; продолжаю обучение супервизии в МГИ.
-        До этого 17 лет работал в международном бизнесе. Свою практику, сайт и канал выстраиваю
-        сам, поэтому говорю о том, что делаю. С клиентским случаем тоже можно прийти.
+        Я психолог, гештальт-терапевт и супервизор, в практике с 2014 года; учусь на третьей
+        ступени МГИ (супервизия и ведение групп). До этого 17 лет работал в международном бизнесе.
+        Свою практику, сайт и канал выстраиваю сам, поэтому говорю о том, что делаю.
+        Веду и супервизию учебных троек.
       </p>
     </div>
 
@@ -70,19 +81,19 @@ const price = `${sv.priceRub} или ${sv.priceEur}`;
         </div>
         <div class="sv-card">
           <h3>Не понимаю, что делать с соцсетями</h3>
-          <p>Площадок много, сил мало. Непонятно, где вести профиль, о чём писать и как часто, чтобы это было похоже на меня и приводило людей.</p>
-        </div>
-        <div class="sv-card">
-          <h3>Боюсь выходить в продвижение</h3>
-          <p>Хочу писать, вести блог или записывать видео, но всё время готовлюсь, сравниваю себя с коллегами и откладываю публикацию.</p>
+          <p>Площадок много, сил мало. Непонятно, где вести профиль и о чём писать. Или понятно, но страшно публиковать.</p>
         </div>
         <div class="sv-card">
           <h3>Не решаюсь поднять цену</h3>
           <p>Понимаю, что работаю дешевле, чем стоит. Но страшно, что клиенты уйдут, и непонятно, сколько моя работа стоит на самом деле.</p>
         </div>
         <div class="sv-card">
-          <h3>Хочу организовать работу</h3>
-          <p>Материалы обучения, клиентская работа, документы и продвижение живут отдельно. Всё делаю руками, и половина задуманного так и остаётся в заметках.</p>
+          <h3>Застрял в работе с клиентом</h3>
+          <p>Встречи идут, разговоров много, а работа будто стоит на месте. Трудно сказать, с чем мы сейчас работаем и чего хочет клиент.</p>
+        </div>
+        <div class="sv-card">
+          <h3>Клиент вызывает сильные чувства</h3>
+          <p>Хочется спасти, переубедить или впечатлить. Или отстраниться, спорить, поскорее закончить встречу. Думать свободно рядом с ним трудно.</p>
         </div>
       </div>
     </section>
@@ -131,37 +142,40 @@ const price = `${sv.priceRub} или ${sv.priceEur}`;
       <div class="sv-two">
         <div class="sv-text">
           <p>
-            Начинаем с вашего вопроса. Можно прийти с текстом о себе, профилем в соцсети, вопросом
-            о своём предложении или с процессом, который хочется наладить.
+            Начинаем с вашего вопроса. Можно прийти с клиентским случаем, текстом о себе,
+            профилем в соцсети, вопросом о цене или с решением, которое никак не даётся.
           </p>
           <p>
             На встрече разбираем, между встречами вы делаете сами. Можно прийти один раз
-            с конкретным вопросом. При регулярных встречах возвращаемся к выбранным действиям:
-            что получилось сделать, что изменилось, где понадобилась другая опора.
+            с конкретным вопросом. При регулярных встречах возвращаемся к тому, что получилось
+            сделать и что изменилось.
           </p>
         </div>
         <ol class="sv-steps">
-          <li><span class="sv-n">01</span><span>Смотрим, что уже есть и что вы пробовали.</span></li>
-          <li><span class="sv-n">02</span><span>Разбираем конкретный текст, профиль или процесс.</span></li>
-          <li><span class="sv-n">03</span><span>Разбираемся, чего не хватает.</span></li>
+          <li><span class="sv-n">01</span><span>Уточняем вопрос: что вы хотите понять или изменить.</span></li>
+          <li><span class="sv-n">02</span><span>Смотрим, что уже есть и что вы пробовали.</span></li>
+          <li><span class="sv-n">03</span><span>Разбираемся, чего не хватает и что мешает.</span></li>
           <li><span class="sv-n">04</span><span>Выбираем следующий шаг и то, по чему проверить результат.</span></li>
         </ol>
       </div>
     </section>
 
     <section class="sv-sec">
-      <div class="meta-line"><span class="meta-num">04</span><span class="meta-label">Если вопрос о клиентской работе</span></div>
+      <div class="meta-line"><span class="meta-num">04</span><span class="meta-label">Как я работаю с клиентскими случаями</span></div>
       <div class="sv-two">
         <div class="sv-text">
           <p>
-            Иногда после сессии остаётся больше вопросов, чем было до неё. Вы много делаете, а работа
-            будто стоит на месте. Берём один случай. Смотрим, с чем пришёл клиент, что происходит
-            между вами и где вы действуете по привычке.
+            Практику веду больше десяти лет. Мой фокус: кризисы и жизненные переходы. Это случаи
+            про работу и карьеру, власть и признание, самооценку, выгорание и восстановление
+            после него, развод и иммиграцию.
           </p>
           <p>
-            Ближе всего мне случаи про работу и карьеру, власть, признание, самооценку и большие
-            перемены в жизни. С этим я сам работаю как терапевт. С другим вопросом тоже напишите:
-            отвечу, возьмусь ли.
+            Специализации: клиническая работа в гештальт-терапии, нарциссизм и уязвимость,
+            травма и ПТСР.
+          </p>
+          <p>
+            Берём один случай. Смотрим, с чем пришёл клиент, что происходит между вами
+            и где вы действуете по привычке.
           </p>
         </div>
         <div class="faq sv-faq">
@@ -192,6 +206,13 @@ const price = `${sv.priceRub} или ${sv.priceEur}`;
               <p>Вы сохраняете собственную позицию и ответственность за работу с клиентом. На супервизии можно не соглашаться, уточнять основания и проверять, подходит ли предложенное понимание вашему опыту. О клиенте рассказываем без имени и узнаваемых деталей.</p>
             </div>
           </details>
+          <details>
+            <summary>Супервизия троек и зачёт часов</summary>
+            <div class="faq-body">
+              <p>Веду супервизию учебных троек: напишите состав и программу, условия обсудим.</p>
+              <p>Часы супервизии подписываю. Засчитает ли их ваша программа, решает она: я учусь на третьей ступени МГИ, поэтому уточните требования у руководителя своей программы.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -201,25 +222,24 @@ const price = `${sv.priceRub} или ${sv.priceEur}`;
       <div class="sv-two">
         <div class="sv-text">
           <p>
-            17 лет я работал в международном бизнесе, последние пять руководил коммерческим
-            проектным офисом Abbott на 30+ стран. Практику вёл параллельно с 2014 года,
-            в 2025-м ушёл в неё полностью. Каково после должности и статуса снова быть начинающим,
+            Я знаю практику с двух сторон. Как терапевт: веду клиентов с 2014 года. Как руководитель:
+            17 лет в международном бизнесе, последние пять руководил коммерческим проектным офисом
+            Abbott на 30+ стран. Каково после должности и статуса снова быть начинающим,
             я знаю по себе.
           </p>
           <p>
-            Сайт, канал в Telegram, профиль на B17, базы по клиентской работе и обучению я собираю
-            сам и сейчас. Поэтому показываю не схему из учебника, а то, что у меня работает
-            и что пока нет. К практике отношусь как к небольшому бизнесу, в котором качество работы
-            с людьми, развитие и повседневные процессы должны поддерживать друг друга.
+            Свою практику собираю сам: сайт, канал в Telegram, соцсети, профили на площадках,
+            откуда приходят клиенты. Поэтому показываю не схему из учебника, а то, что у меня
+            работает и что пока нет.
           </p>
         </div>
         <div>
           <div class="spec sv-spec sv-facts">
-            <div class="spec-row"><span class="spec-key">В бизнесе</span><span class="spec-val">17 лет, проектный офис Abbott</span></div>
-            <div class="spec-row"><span class="spec-key">В практике</span><span class="spec-val">с 2014 года, полностью с 2025-го</span></div>
+            <div class="spec-row"><span class="spec-key">В бизнесе</span><span class="spec-val">17 лет</span></div>
+            <div class="spec-row"><span class="spec-key">В практике</span><span class="spec-val">с 2014 года</span></div>
             <div class="spec-row"><span class="spec-key">Образование</span><span class="spec-val">магистр психологии, НИУ ВШЭ</span></div>
-            <div class="spec-row"><span class="spec-key">Гештальт</span><span class="spec-val">четыре года в МГИ</span></div>
-            <div class="spec-row"><span class="spec-key">Сейчас</span><span class="spec-val">третья ступень: супервизия и группы</span></div>
+            <div class="spec-row"><span class="spec-key">Гештальт</span><span class="spec-val">две ступени МГИ, три специализации</span></div>
+            <div class="spec-row"><span class="spec-key">Супервизия</span><span class="spec-val">учусь на третьей ступени МГИ</span></div>
           </div>
           <p class="sv-links">
             <a href="/about/">Обо мне</a> · <a href="/business/">Опыт в бизнесе</a> · <a href="/credentials/">Образование</a>
@@ -228,87 +248,146 @@ const price = `${sv.priceRub} или ${sv.priceEur}`;
       </div>
     </section>
 
-    <section class="sv-sec">
-      <div class="meta-line"><span class="meta-num">06</span><span class="meta-label">С чего начать</span></div>
-      <div class="sv-two">
-        <ol class="sv-steps">
-          <li><span class="sv-n">01</span><span>Напишите мне в Telegram пару строк: кто вы и какой у вас вопрос. Если вопрос о клиенте, без имени и узнаваемых деталей.</span></li>
-          <li><span class="sv-n">02</span><span>Я отвечу, подходит ли мне такой вопрос, и предложу время.</span></li>
-          <li><span class="sv-n">03</span><span>Встречаемся онлайн. Можно одну встречу, можно регулярно.</span></li>
-        </ol>
-        <div class="sv-close">
-          <div class="sv-close-title">Обсудить супервизию</div>
-          <p>
-            Встреча {site.session.durationShort}, {price}. Индивидуально, онлайн. Бесплатного знакомства нет:
-            вопрос можно задать в переписке. Отмена и перенос не позже чем за 24 часа; позже встреча
-            оплачивается. Остальное как в <a href="/principles/">договорённостях о работе</a>.
-          </p>
-          <div class="btn-group" style="margin: 0;">
-            <a href={site.telegramSupervision} class="btn btn-primary">Написать вопрос в Telegram</a>
-            <a href={'mailto:' + site.email} class="btn btn-outline">{site.email}</a>
+    {showLibrary && (
+      <section class="sv-sec">
+        <div class="meta-line"><span class="meta-num">06</span><span class="meta-label">Профессиональная библиотека</span></div>
+        <div class="sv-two sv-libgrid">
+          <div class="sv-text">
+            <p>
+              Собираю открытую библиотеку для коллег по теории и практике гештальт-терапии.
+              Мне важно структурировать сложную теорию и понимать, зачем она нужна в практике.
+              И хочется, чтобы эта работа не оставалась в столе.
+            </p>
+            <p>
+              По этим материалам можно заранее посмотреть, как я думаю и разбираю работу.
+              Со временем хочу опираться на них и в супервизии.
+            </p>
+            <p>
+              Тексты, схемы, конспекты и доклады: что я понял сам и какие вопросы остались.
+              Для коллег, студентов гештальт-программ и тех, кому интересна психотерапия.
+            </p>
           </div>
+          <a href="/library/" class="sv-lib" aria-label="Профессиональная библиотека">
+            <img src="/images/photo/supervision-library.jpg" alt="Книжные полки" width="1200" height="800" loading="lazy" />
+          </a>
+          <p class="sv-links sv-lib-link"><a href="/library/">Открыть библиотеку →</a></p>
         </div>
+      </section>
+    )}
+
+    <div class="cta-final sv-final">
+      <div class="cta-title">Обсудить супервизию</div>
+      <p class="sv-terms">
+        Напишите пару строк: кто вы и с чем хотите разобраться. Если вопрос о клиенте, без имени
+        и узнаваемых деталей. Встреча {site.session.durationShort}, {price}, индивидуально, онлайн.
+        Бесплатного знакомства нет: вопрос можно задать в переписке. Отмена и перенос не позже
+        чем за 24 часа, остальное как в <a href="/principles/">договорённостях о работе</a>.
+      </p>
+      <div class="btn-group" style="margin: 0;">
+        <a href={site.telegramSupervision} class="btn btn-primary">Написать вопрос в Telegram</a>
+        <a href={'mailto:' + site.email} class="btn btn-outline">{site.email}</a>
       </div>
-    </section>
+    </div>
   </div>
 
   <style>
-    /* Scoped: только страница супервизии. Одна сетка: контейнер 1060px, колонки с шагом 44px. */
+    /* Scoped: только страница супервизии. Одна сетка: контейнер 1060px, две равные колонки
+       с шагом 44px во всех разделах; содержимое колонок выровнено по верхней линии. */
     .sv { max-width: 1060px; margin: 0 auto; padding: 0 0 24px; }
-    .sv .meta-line { max-width: none; margin: 0 0 22px; }
-    .sv-sec { margin-top: 56px; }
-    .sv-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
-    .sv-intro { margin-top: 44px; }
-    .sv-intro p, .sv-text p { font-size: 16.5px; line-height: 1.75; color: #d5d1c9; margin: 0 0 14px; }
+    .sv .meta-line { max-width: none; margin: 0 0 34px; padding-bottom: 14px; }
+    .sv-sec { margin-top: 72px; }
+    .sv-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: start; }
+    .sv-intro { margin-top: 56px; }
+    .sv-intro p, .sv-text p { font-size: 16.5px; line-height: 1.75; color: #d5d1c9; margin: 0 0 16px; }
     .sv-intro p:last-child, .sv-text p:last-child { margin-bottom: 0; }
+    /* Строка текста выше своих букв на несколько пикселей: поднимаем текст, чтобы верх букв
+       совпал с верхом соседнего блока */
+    .sv-intro p, .sv-text p:first-child { margin-top: -6px; }
 
-    /* Первый экран: условия и кнопка в текстовой колонке, как у «Терапии» */
+    /* Первый экран - блок лендингов направлений (direction.css): фото во всю ширину и высоту экрана,
+       условия полосой под ним. На широком экране - горизонталь того же кадра 002-004 на широком холсте (supervision-hero-wide.jpg).
+       На телефоне - сам портрет сверху, текст под ним. */
+    .sv-top .d9-facts { width: min(1060px, 100%); margin: 0 auto; border-bottom: 0; }
+    .sv-hero9 picture { display: contents; }
+    .sv-hero9 picture source { display: none; }
     .sv-spec { max-width: none; }
     .sv-spec .spec-row { font-size: 14px; }
-    .sv-hero .p-hero-photo img { object-position: 58% 30%; }
+    /* номера разделов и шагов: цифры в рост прописных, иначе «01» читается как «oı» */
+    .sv .meta-num, .sv-n { font-variant-numeric: lining-nums; }
 
     /* Плашки: шесть штук одного размера */
-    .sv-cards { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 14px; }
-    .sv-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 20px 18px; }
-    .sv-card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 22px; line-height: 1.2; color: var(--text); margin: 0 0 8px; }
-    .sv-card p { font-size: 14.5px; line-height: 1.6; color: #c3bfb7; margin: 0; }
+    .sv-cards { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 18px; }
+    .sv-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 26px 24px; }
+    .sv-card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 22px; line-height: 1.2; color: var(--text); margin: 0 0 14px; }
+    .sv-card p { font-size: 14.5px; line-height: 1.65; color: #c3bfb7; margin: 0; }
 
     /* Раскрываемые блоки на ширину своей колонки */
     .sv-faq { max-width: none; margin: 0; }
+    .sv-faq details:last-child { margin-bottom: 0; }
     .sv-faq .faq-body p { margin: 0 0 10px; }
     .sv-faq .faq-body p:last-child { margin-bottom: 0; }
 
     /* Шаги с номерами */
     .sv-steps { list-style: none; margin: 0; padding: 0; }
     .sv-steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 16px; line-height: 1.6; color: #d5d1c9; }
-    .sv-steps li:first-child { padding-top: 0; }
+    .sv-steps li:first-child { padding-top: 0; margin-top: -4px; }
     .sv-n { font-family: 'Cormorant Garamond', serif; font-size: 20px; line-height: 1.3; color: var(--gold); }
 
     .sv-facts { margin: 0 0 14px; }
+    .sv-facts .spec-row:first-child { padding-top: 0; }
     .sv-links { font-size: 14px; margin: 0; }
-    .sv-links a, .sv-close a:not(.btn) { color: var(--gold); text-decoration: none; }
+    .sv-links a, .sv-terms a { color: var(--gold); text-decoration: none; }
 
-    /* Закрывающий блок */
-    .sv-close { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 24px; }
-    .sv-close-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--text); margin-bottom: 10px; }
-    .sv-close p { font-size: 15px; line-height: 1.7; color: #c3bfb7; margin: 0 0 18px; }
+    /* Библиотека: текст слева, справа кадр полок той же высоты, что текст, ссылка под кадром.
+       Как в разделах 03-05, правая колонка не выходит за текст. На кадр можно нажать,
+       поэтому золотая рамка при наведении. В одну колонку кадр 16:9 во всю ширину */
+    .sv-lib { position: relative; display: block; aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color .2s ease; }
+    .sv-lib:hover, .sv-lib:focus-visible { border-color: var(--gold); }
+    .sv-lib img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+    .sv-lib-link { margin-top: -12px; }
+
+    /* Закрывающий блок: стандартный блок сайта по центру, порядок «заголовок, текст, кнопки» */
+    .sv-final { margin: 84px auto 0; padding: 40px 32px 36px; }
+    .sv-final .cta-title { margin-bottom: 16px; }
+    .sv-terms { font-size: 15px; line-height: 1.7; color: #c3bfb7; margin: 0 0 28px; }
 
     @media (min-width: 640px) {
       .sv-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (min-width: 960px) {
-      .sv-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
+      .sv-sec { margin-top: 104px; }
+      .sv-intro { margin-top: 76px; }
+      .sv-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; }
+      /* Кадр растягивается на высоту текста (при 1100 и шире это ровно 3:2), ссылка строкой ниже */
+      .sv-libgrid { row-gap: 14px; }
+      .sv-libgrid .sv-text { grid-column: 1; grid-row: 1; }
+      .sv-libgrid .sv-lib { grid-column: 2; grid-row: 1; align-self: stretch; aspect-ratio: auto; }
+      .sv-libgrid .sv-lib-link { grid-column: 2; grid-row: 2; margin-top: 0; }
       .sv-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .sv-btns { flex-direction: row; }
       .sv-btns .btn { padding: 14px 26px; }
+      .sv-final { margin-top: 116px; }
     }
-    @media (max-width: 959px) {
-      .sv-hero .p-hero-txt { padding: 40px 0 32px; }
-      .sv-hero h1 { font-size: 34px; margin: 14px 0 14px; }
-      .sv-hero .lead { font-size: 18.5px; line-height: 1.6; margin-bottom: 18px !important; }
-      .sv-hero .p-hero-photo { min-height: 0; height: 260px; margin: 0 20px 30px; border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; }
-      .sv-hero .p-hero-photo::after { background: linear-gradient(180deg, transparent 65%, rgba(14,14,16,0.5) 100%); }
-      .sv-sec { margin-top: 44px; }
+    @media (min-width: 900px) {
+      /* высота ограничена и шириной окна: на вертикальном планшете фото не растягивается под текст */
+      .sv-hero9.d9-hero { min-height: clamp(520px, min(calc(100dvh - 68px - 112px), 56vw), 1000px); }
+      .sv-hero9 .d9-hero-photo { object-position: 100% 30%; }
+      .sv-hero9.d9-hero::after { background: linear-gradient(90deg, rgba(14, 14, 16, 0.95) 0%, rgba(14, 14, 16, 0.9) 30%, rgba(14, 14, 16, 0.64) 44%, rgba(14, 14, 16, 0.2) 54%, rgba(14, 14, 16, 0) 62%); }
+      .sv-hero9.d9-hero .d9-display { max-width: 10.5em; }
+      .sv-hero9 .d9-hero-sub { max-width: 25em; }
+    }
+    @media (min-width: 900px) and (max-height: 760px) {
+      .sv-hero9 .d9-hero-copy { padding-block: 36px; gap: 18px; }
+    }
+    @media (max-width: 899px) {
+      .sv-hero9 { --ph: clamp(360px, 96vw, 560px); }
+      .sv-hero9 .d9-hero-photo { height: var(--ph); object-position: 50% 18%; }
+      .sv-hero9.d9-hero::after { background: linear-gradient(180deg, rgba(14, 14, 16, 0) calc(var(--ph) - 150px), rgba(14, 14, 16, 0.9) calc(var(--ph) - 40px), #0e0e10 var(--ph)); }
+      .sv-hero9 .d9-hero-copy { padding-top: calc(var(--ph) - 26px); gap: 18px; }
+    }
+    /* в одну колонку плашки по своей высоте: одинаковая высота оставляла пустые низы */
+    @media (max-width: 639px) {
+      .sv-cards { grid-auto-rows: auto; }
     }
   </style>
 </Page>

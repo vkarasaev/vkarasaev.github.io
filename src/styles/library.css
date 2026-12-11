@@ -1,0 +1,260 @@
+/* Профессиональная библиотека: /library/, /library/<раздел>/, /library/<раздел>/<статья>/.
+   Компоновка и блоки - из утверждённого макета (решения Валерия 10.12.2026). К сайту приведено то, что на живом
+   сайте читалось чужим: сетка 1060 как у шапки, кегли не мельче сайтовых (текст 17-18, служебное 14),
+   первый экран - блок лендингов направлений (direction.css), текст статьи, «Коротко», содержание и подпись -
+   стили статей блога (inner.css: .reading-light .prose, .article-toc, .article-signature).
+   Классы с приставкой l- - только то, чего на сайте нет. */
+
+.lib { --bg: #0e0e10; --bg2: #151518; --sf: #1c1c20; --bd: #2a2a30; --gold: #c9a96e; --gold2: #e8c98a; --tx: #e8e4dc; --mu: #9a958c; --paper: #f5f3ef; --ink: #26262a; --acc: #8a6428;
+  width: 100vw; margin-left: calc(50% - 50vw); color: var(--tx); font: 400 17px/1.6 'Jost', system-ui, sans-serif; overflow-x: clip; }
+.lib *, .lib *::before, .lib *::after { box-sizing: border-box; min-width: 0; }
+.lib a { color: inherit; text-decoration: none; }
+.lib .nw { white-space: nowrap; }
+:where(.lib) img { display: block; max-width: 100%; height: auto; }
+:where(.lib) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin: 0; }
+.l-rail { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+.l-eyebrow { font: 500 14px/1.4 'Jost'; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.l-meta { font: 400 14px/1.45 'Jost'; letter-spacing: .04em; color: #a8a39a; }
+.l-crumbs { font: 400 14px/1.5 'Jost'; color: #a8a39a; padding: 22px 0 0; }
+.l-crumbs a { display: inline-block; padding: 11px 0; }
+.l-crumbs a { color: var(--gold); }
+.l-crumbs span { margin: 0 8px; color: #55524c; }
+
+/* общие блоки */
+.l-sec { padding: 80px 0; border-top: 1px solid var(--bd); }
+.l-band { background: var(--bg2); }
+.l-split { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; }
+.l-h2 { font: 500 34px/1.15 'Cormorant Garamond', serif; }
+.l-lead { font-size: 17px; line-height: 1.6; color: #d9d4cb; margin: 0 0 18px; }
+.l-btn { display: inline-block; background: var(--gold); color: #141414 !important; font: 500 14px/1.3 'Jost'; letter-spacing: .1em; text-transform: uppercase; padding: 19px 28px; border-radius: var(--radius, 12px); }
+.l-btn.dark { background: #141416; color: var(--tx) !important; }
+.l-link { color: var(--gold); border-bottom: 1px solid rgba(201, 169, 110, .4); }
+
+/* обложки и карточки */
+.l-cv { border-radius: var(--radius, 12px); overflow: hidden; background: #fff; box-shadow: 0 1px 0 rgba(255, 255, 255, .04); }
+.l-cv img { width: 100%; aspect-ratio: 3 / 2; }
+.l-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.l-card { display: block; background: var(--sf); border: 1px solid var(--bd); border-radius: var(--radius, 12px); overflow: hidden; transition: border-color .2s; }
+.l-card:hover { border-color: rgba(201, 169, 110, .5); }
+.l-card .l-cv { border-radius: 0; }
+.l-card .l-tx { padding: 20px 22px 24px; }
+.l-card h3 { font: 500 26px/1.18 'Cormorant Garamond', serif; margin: 8px 0 10px; }
+.l-card p { color: #c8c2b8; font-size: 17px; line-height: 1.5; text-wrap: balance; }
+
+/* лендинг */
+/* Первый экран - блок лендингов направлений как есть: фото во всю ширину и высоту экрана. Кадр 3×2 с крупным лицом
+   справа достроен влево размытым фоном (library-hero-wide.jpg), чтобы текст стоял на тёмном поле, а не на лице.
+   На телефоне - исходный кадр 3×2 сверху, текст под ним. */
+.lib-top .d9-facts { border-bottom: 0; }
+/* обёртка фото и её <source> не должны становиться строками сетки первого экрана: иначе текст съезжает вниз */
+.lib-hero picture { display: contents; }
+.lib-hero picture source { display: none; }
+@media (min-width: 900px) {
+  /* потолок высоты выше, чем у «Карьеры»: под первым экраном идёт полоса другого тона, она не должна выглядывать */
+  /* высота ограничена и шириной окна: на вертикальном планшете фото не растягивается под текст */
+  .lib-hero.d9-hero { min-height: clamp(520px, min(calc(100dvh - 68px - 112px), 56vw), 1000px); }
+  .lib-hero .d9-hero-photo { object-position: 74% 18%; }
+  /* затемнение тянется дальше, чем в «Карьере»: за текстом белая диагональ флага */
+  .lib-hero.d9-hero::after { background: linear-gradient(90deg, rgba(14, 14, 16, 0.95) 0%, rgba(14, 14, 16, 0.9) 30%, rgba(14, 14, 16, 0.66) 47%, rgba(14, 14, 16, 0.2) 62%, rgba(14, 14, 16, 0) 72%); }
+  .lib-hero.d9-hero .d9-display { max-width: 10em; }
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  .lib-hero .d9-hero-copy { padding-block: 36px; gap: 18px; }
+}
+@media (max-width: 899px) {
+  .lib-hero { --ph: clamp(340px, 62vw, 520px); }
+  .lib-hero .d9-hero-photo { height: var(--ph); object-position: 78% 0%; }
+  .lib-hero.d9-hero::after { background: linear-gradient(180deg, rgba(14, 14, 16, 0) calc(var(--ph) - 150px), rgba(14, 14, 16, 0.9) calc(var(--ph) - 40px), #0e0e10 var(--ph)); }
+  .lib-hero .d9-hero-copy { padding-top: calc(var(--ph) - 54px); gap: 18px; }
+}
+.l-secrows { list-style: none; padding: 0; border-top: 1px solid var(--bd); }
+.l-secrows li { border-bottom: 1px solid var(--bd); }
+.l-secrows a { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 17px 0; }
+.l-secrows .n { font: 400 15px 'Jost'; color: var(--gold); }
+.l-secrows .t { display: block; font: 500 24px/1.2 'Cormorant Garamond', serif; transition: color .2s; }
+.l-secrows a:hover .t { color: var(--gold2); }
+.l-secrows .c { font-size: 15px; color: var(--gold); white-space: nowrap; }
+.l-secrows .c.mu { color: #a8a39a; }
+.l-thumbs { display: flex; gap: 6px; margin-top: 10px; }
+.l-thumbs i, .l-thumbs img { display: block; width: 60px; aspect-ratio: 3 / 2; border-radius: 2px; background: #2a2a30; }
+.l-thumbs img { background: #fff; object-fit: cover; }
+.l-kinds { display: grid; grid-template-columns: 220px minmax(0, 1fr); border-top: 1px solid var(--bd); margin: 28px 0 0; }
+.l-kinds dt, .l-kinds dd { padding: 16px 0; border-bottom: 1px solid var(--bd); }
+.l-kinds dt { font: 500 22px/1.3 'Cormorant Garamond', serif; color: var(--gold); }
+.l-kinds dd { color: #cfc9bf; font-size: 17px; }
+.l-faq { border-top: 1px solid var(--bd); }
+.l-faq details { border-bottom: 1px solid var(--bd); }
+.l-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; cursor: pointer; list-style: none; font: 500 24px/1.2 'Cormorant Garamond', serif; }
+.l-faq summary::-webkit-details-marker { display: none; }
+.l-faq summary::after { content: '+'; flex: none; font: 300 26px/1 'Jost'; color: var(--gold); transition: transform .2s; }
+.l-faq details[open] summary::after { transform: rotate(45deg); }
+.l-faq summary:hover { color: var(--gold2); }
+.l-faq p { padding: 0 0 30px; margin-top: -4px; max-width: 680px; font-size: 17px; line-height: 1.65; color: #cfc9bf; }
+.l-faq p a { color: var(--gold); }
+.l-cta { background: var(--paper); color: var(--ink); border-radius: var(--radius, 12px); padding: 48px; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.l-cta h2 { font: 500 34px/1.15 'Cormorant Garamond', serif; margin: 0 0 14px; }
+.l-cta p { margin: 0 0 26px; font-size: 17px; line-height: 1.55; color: #35353a; text-wrap: pretty; }
+.l-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.l-cta .l-link { display: inline-block; padding: 13px 0 5px; color: #7d5a22; font-size: 16px; border-bottom-color: rgba(138, 100, 40, .4); }
+.l-terms div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid #ddd8cf; padding: 14px 0; font-size: 17px; align-items: baseline; }
+.l-terms dt { color: #625e57; font-size: 15px; }
+.l-terms dd { font-weight: 500; text-align: right; }
+
+#supervision.l-sec { padding-bottom: 20px; }
+
+/* раздел */
+.l-shead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; padding: 52px 0 88px; }
+.l-bignum { font: 400 128px/.82 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; color: var(--gold); }
+.l-shead h1 { font: 500 48px/1.08 'Cormorant Garamond', serif; margin: 40px 0 24px; text-wrap: balance; }
+.l-shead .l-eyebrow { margin-top: 12px; }
+.l-topics { list-style: none; margin: 14px 0 0; padding: 0; }
+.l-topics li { padding: 12px 0; border-bottom: 1px solid var(--bd); font-size: 17px; line-height: 1.45; color: #d4cfc6; }
+.l-route { list-style: none; margin: 28px 0 0; padding: 0; }
+.l-route li { border-top: 1px solid var(--bd); }
+.l-route a, .l-route .r { display: grid; grid-template-columns: 168px minmax(0, 1fr) auto; gap: 28px; align-items: center; padding: 22px 0; }
+.l-th { aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; background: #fff; }
+.l-th img { width: 100%; height: 100%; object-fit: cover; }
+.l-route .num { font: 400 15px 'Jost'; letter-spacing: .06em; font-variant-numeric: lining-nums; color: var(--gold); }
+.l-route h3 { text-wrap: balance; font: 500 25px/1.2 'Cormorant Garamond', serif; margin: 4px 0 6px; transition: color .2s; }
+.l-route a:hover h3 { color: var(--gold2); }
+.l-route p { font-size: 16px; line-height: 1.5; color: #c2bcb1; }
+.l-route .soon h3 { color: #9a958c; }
+.l-route .go { color: var(--gold); font-size: 15px; white-space: nowrap; }
+.l-route .soon .go { color: #8d887f; }
+
+/* статья: шапка-карточка. Стоит по сетке сайта (от логотипа до меню), строки карточки с воздухом. */
+.l-ahead { max-width: 1060px; margin: 0 auto; padding: 32px 20px 44px; }
+.l-ahead .l-crumbs { padding-top: 0; }
+.l-ahead h1 { font: 500 56px/1.05 'Cormorant Garamond', serif; margin: 18px 0 34px; max-width: 17em; text-wrap: balance; }
+.l-catalog { display: grid; grid-template-columns: 180px minmax(0, 1fr); border-top: 1px solid var(--bd); font-size: 17px; line-height: 1.55; }
+.l-catalog dt, .l-catalog dd { padding: 16px 0; border-bottom: 1px solid var(--bd); }
+.l-catalog dt { font: 500 14px/1.9 'Jost'; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.l-catalog dd { color: #d4cfc6; }
+.l-catalog dd a { color: var(--gold); border-bottom: 1px solid rgba(201, 169, 110, .35); }
+.l-catalog dd a:hover { color: var(--gold2); }
+.l-catalog dd.q { font: italic 400 27px/1.3 'Cormorant Garamond', serif; color: var(--tx); padding: 18px 120px 20px 0; text-wrap: pretty; }
+.l-catalog .see { display: grid; gap: 6px; }
+.l-catalog .see i { font-style: normal; font-size: 15px; color: #a8a39a; margin-left: 12px; white-space: nowrap; }
+.l-catalog dd a { display: inline-block; }
+.l-byline { display: flex; gap: 18px; align-items: center; margin-top: 30px; font-size: 16px; color: #bcb6ab; }
+.l-byline b { display: block; font: 500 23px/1.1 'Cormorant Garamond', serif; color: var(--tx); margin-bottom: 4px; }
+.l-byline a:hover b { color: var(--gold2); }
+.l-byline img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); }
+
+/* статья: светлое поле - ограниченная карточка по сетке сайта, как в статьях блога (не на всю ширину экрана).
+   Обложка-плакат - верх этой карточки. Типографика «Коротко», содержания и подписи - из inner.css; для длинного
+   профессионального текста строка шире и интерлиньяж свободнее, чем в блоге (как в утверждённом макете). */
+.lib .l-reading.reading-light { width: min(1020px, calc(100% - 40px)); margin: 0 auto 88px; padding: 0 0 72px; background: var(--paper); color: var(--ink); border-radius: var(--radius, 12px); overflow: hidden; }
+.l-acover { position: relative; }
+.l-acover .l-cv { border-radius: 0; border-bottom: 1px solid #e3ded4; box-shadow: none; }
+.l-acover img { cursor: zoom-in; }
+.l-acover-zoom { display: none; }
+.lib .l-prose.prose { max-width: 720px; margin: 0 auto; padding: 60px 20px 0; font-size: 18px; line-height: 1.7; letter-spacing: 0; counter-reset: lsec; }
+.lib .l-prose.prose p { margin: 0 0 1.15em; }
+.lib .l-prose.prose li { margin-bottom: .6em; }
+.lib .l-prose h2 { font: 600 32px/1.18 'Cormorant Garamond', serif; color: #141416; margin: 52px 0 18px; text-wrap: balance; }
+.lib .l-prose h3 { font: 600 24px/1.25 'Cormorant Garamond', serif; letter-spacing: 0; text-transform: none; color: #7a5a24; margin: 40px 0 12px; text-wrap: balance; }
+/* Разделы после содержания пронумерованы теми же числами, что в содержании, и отбиты линейкой. */
+.lib .l-prose .article-toc ~ h2 { counter-increment: lsec; position: relative; margin-top: 64px; padding-top: 34px; border-top: 1px solid rgba(38, 38, 42, .16); }
+.lib .l-prose .article-toc ~ h2::before { content: counter(lsec); position: absolute; right: calc(100% + 24px); top: 34px; font-weight: 400; font-variant-numeric: lining-nums; color: #a5803f; }
+.lib .l-prose .article-toc + h2 { margin-top: 48px; padding-top: 0; border-top: 0; }
+.lib .l-prose .article-toc + h2::before { top: 0; }
+.lib .l-reading .article-toc { margin: 36px 0 0; }
+.lib .l-reading .article-toc summary { font-size: 14px; padding: 18px 0; }
+.lib .l-reading .article-toc-count { font-size: 14px; color: #68635c; }
+.lib .l-reading .article-toc li { font-size: 16px; line-height: 1.45; margin-bottom: 2px; }
+.lib .l-reading .article-toc li a { display: block; padding: 6px 0; }
+/* условная сцена (пример из практики) - вынос на тонированной подложке; слова автора не меняются */
+.lib .l-prose .l-case { margin: 30px 0 32px; padding: 22px 26px; background: rgba(176, 141, 79, .1); border-radius: 8px; font-size: 17px; line-height: 1.65; }
+.lib .l-prose .l-case p:last-child { margin-bottom: 0; }
+.lib .l-reading .article-signature { max-width: 720px; padding: 0 20px; margin-top: 56px; }
+.lib .l-reading .article-signature-photo img { width: 64px; height: 64px; }
+.lib .l-reading .article-signature-name { color: #252529; font-size: 22px; }
+.lib .l-reading .article-signature-name:hover { color: #8a6428; }
+.lib .l-reading .article-signature-meta { font-size: 14px; }
+
+/* схемы в тексте: по ширине колонки текста, чтобы надписи схемы были соразмерны тексту */
+.lib .l-prose .l-fig { margin: 40px 0 44px; background: #fff; border: 1px solid #e3ded4; border-radius: 8px; padding: 24px 20px 16px; }
+.lib .l-prose .l-fig img { width: 100%; cursor: zoom-in; border-radius: 0; }
+.l-fig figcaption { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-top: 16px; border-top: 1px solid #ece7dd; padding-top: 14px; font: 400 15px/1.45 'Jost'; color: #55514a; }
+.l-fig button, .l-acover-zoom { flex: none; background: none; border: 1px solid #cfc7b8; border-radius: 8px; font: 500 13px 'Jost'; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); min-height: 44px; padding: 10px 16px; cursor: pointer; }
+.l-fig button:hover { border-color: var(--acc); }
+.l-lb { position: fixed; inset: 0; background: rgba(10, 10, 12, .94); display: none; align-items: center; justify-content: center; padding: 64px 24px 24px; z-index: 50; cursor: zoom-out; }
+.l-lb.on { display: flex; }
+.l-lb .in { background: #fff; border-radius: 8px; padding: 24px; max-width: 1160px; max-height: 100%; overflow: auto; cursor: default; }
+.l-lb .in img { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100dvh - 136px); margin: 0 auto; }
+.l-lb .x { position: fixed; top: 10px; right: 14px; width: 44px; height: 44px; color: #fff; font: 300 34px/1 'Jost'; background: none; border: 0; cursor: pointer; }
+html.l-lb-open { overflow: hidden; }
+
+/* дальше в разделе */
+.l-next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+.l-next > * { display: block; background: var(--sf); border: 1px solid var(--bd); border-radius: var(--radius, 12px); overflow: hidden; }
+.l-next a:hover { border-color: rgba(201, 169, 110, .5); }
+.l-next .l-th { border-radius: 0; }
+.l-next .l-tx { padding: 18px 20px 22px; }
+.l-next h4 { font: 500 24px/1.2 'Cormorant Garamond', serif; margin: 6px 0 0; }
+
+@media (max-width: 900px) {
+  .l-split { grid-template-columns: 1fr; gap: 20px; }
+  .l-cta { grid-template-columns: 1fr; padding: 32px 24px; gap: 20px; }
+  .l-shead { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 900px) {
+  .l-ahead h1 { font-size: 46px; }
+  .l-catalog dd.q { padding-right: 0; }
+}
+@media (max-width: 1000px) {
+  /* номер раздела встаёт в строку заголовка: полей по бокам уже нет */
+  .lib .l-prose .article-toc ~ h2::before { position: static; content: counter(lsec) '. '; }
+}
+@media (max-width: 760px) {
+  .lib .l-reading.reading-light { width: 100%; border-radius: 0; margin-bottom: 0; }
+}
+@media (max-width: 600px) {
+  .l-sec { padding: 56px 0; }
+  .l-h2 { font-size: 30px; }
+  .l-cards { grid-template-columns: 1fr; gap: 20px; }
+  .l-card h3 { font-size: 24px; }
+  .l-secrows .t { font-size: 22px; }
+  .l-secrows a { grid-template-columns: 34px minmax(0, 1fr); }
+  .l-secrows .c { grid-column: 2; }
+  .l-thumbs i, .l-thumbs img { width: 42px; }
+  .l-kinds { grid-template-columns: 1fr; }
+  .l-kinds dt { border-bottom: 0; padding-bottom: 2px; }
+  .l-kinds dd { padding-top: 4px; }
+  .l-faq summary { font-size: 22px; padding: 20px 0; }
+  .l-faq p { padding-bottom: 24px; }
+  .l-bignum { font-size: 88px; }
+  .l-shead { padding: 32px 0 56px; }
+  .l-shead h1 { font-size: 36px; margin-top: 26px; }
+  .l-route a, .l-route .r { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .l-route h3 { font-size: 21px; }
+  .l-route p { display: none; }
+  .l-ahead { padding: 24px 20px 36px; }
+  .l-ahead h1 { font-size: 36px; margin: 14px 0 28px; }
+  .l-catalog { grid-template-columns: 1fr; }
+  .l-catalog dt { border-bottom: 0; padding: 16px 0 0; }
+  .l-catalog dd { padding: 4px 0 16px; }
+  .l-catalog dd.q { font-size: 23px; padding: 4px 0 18px; }
+  .l-catalog dd.q { padding-right: 0; }
+  .l-byline { margin-top: 26px; }
+  .lib .l-prose.prose { padding-top: 36px; font-size: 17px; line-height: 1.62; }
+  .lib .l-prose h2 { font-size: 27px; margin-top: 40px; }
+  .lib .l-prose .article-toc ~ h2 { margin-top: 44px; padding-top: 26px; }
+  .lib .l-prose .article-toc + h2 { margin-top: 36px; padding-top: 0; }
+  .lib .l-prose h3 { font-size: 22px; margin-top: 32px; }
+  .lib .l-prose .l-case { margin: 24px -6px 26px; padding: 18px 18px; font-size: 16.5px; }
+  .lib .l-prose .l-fig { margin: 30px -8px 32px; padding: 16px 12px 12px; }
+  .l-fig figcaption { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .l-acover-zoom { display: block; margin: 14px auto 0; }
+  .lib .l-reading .article-signature { margin-top: 44px; }
+  .l-next { grid-template-columns: 1fr; }
+  .l-next h4 { font-size: 22px; }
+  .l-cta h2 { font-size: 30px; }
+  /* схема 3:2 встаёт по высоте экрана и листается вбок */
+  .l-lb { padding: 60px 0 0; align-items: stretch; }
+  .l-lb .in { border-radius: 0; padding: 12px; width: 100%; max-width: none; display: flex; align-items: center; overflow-x: auto; overflow-y: hidden; }
+  .l-lb .in img { flex: none; width: auto; max-width: none; height: min(calc(100dvh - 96px), 150vw); max-height: none; margin: 0; aspect-ratio: 3 / 2; }
+  .l-route .go { display: block; grid-column: 2; margin-top: -6px; }
+  .l-cta-actions .l-btn { flex: 1 1 100%; text-align: center; }
+}
