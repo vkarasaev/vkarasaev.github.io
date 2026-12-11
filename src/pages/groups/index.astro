@@ -1,12 +1,14 @@
 ---
 // /groups/ (правка 9): хаб терапевтических групп.
+// 08.12.2026: запись идёт в «Переходы середины пути»; «Вернуться в контакт» и «Work, People, Ambition» в разделе «Набор закрыт».
 import Page from '../../layouts/Page.astro';
 import { site } from '../../data/site';
+const seredina = '/groups/seredina-puti/';
 ---
 
 <Page
   title="Терапевтические группы · Валерий Карасаев"
-  description="Группы Валерия Карасаева: «Вернуться в контакт» (онлайн, на русском) и «Work, People, Ambition» (онлайн, на английском, с Ириной Баан)."
+  description="Группы Валерия Карасаева: «Переходы середины пути» (онлайн, на русском, с Ольгой Калачевой) и «Work, People, Ambition» (онлайн, на английском, с Ириной Баан)."
   hideCta={true}
 >
   <div class="page-head">
@@ -20,9 +22,19 @@ import { site } from '../../data/site';
 
   <div class="meta-line"><span class="meta-num">01</span><span class="meta-label">Идёт запись</span></div>
   <div class="grid-2">
+    <a class="post-card" href={seredina}>
+      <img src="/images/direction/midlife-hero.jpg" alt="Закат сквозь деревья у воды" style="width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 8px; margin-bottom: 12px;" />
+      <div class="post-date">На русском · онлайн · старт 2 февраля 2027 · с Ольгой Калачевой</div>
+      <div class="post-title">Переходы середины пути</div>
+      <div class="post-desc">Развод, увольнение, переезд, потеря смысла. В любом кризисе важно не быть одному. 12 встреч, до 10 участников, запись через собеседование.</div>
+    </a>
+  </div>
+
+  <div class="meta-line" style="margin-top: 44px;"><span class="meta-num">02</span><span class="meta-label">Набор закрыт</span></div>
+  <div class="grid-2">
     <a class="post-card" href="/groups/vernutsya-v-kontakt/">
       <img src="/images/photo/group-vernutsya-v-kontakt.jpg" alt="Рабочее место ведущего онлайн-группы" style="width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 8px; margin-bottom: 12px;" />
-      <div class="post-date">На русском · онлайн · старт {site.groups.vernutsya.startIn}</div>
+      <div class="post-date">На русском · онлайн · набор закрыт</div>
       <div class="post-title">Вернуться в контакт</div>
       <div class="post-desc">12 встреч о стыде, агрессии, близости, выгорании и живости. 10 участников, запись через собеседование.</div>
     </a>
