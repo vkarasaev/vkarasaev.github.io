@@ -1,12 +1,13 @@
 ---
 // Измерение посещений и обращений (W08): Яндекс Метрика, цели на кнопки связи, плашка согласия.
 // Настройки (номер счётчика, вебвизор, кого спрашивать) - в src/data/site.ts, блок analytics.
-// Как это устроено и как проверить: docs/how-to/analytics.md.
+// Как это устроено и как проверить: документация проекта на Диске, «(A2-10) Сайт / 04 Интеграции / Метрика - как устроено».
 //
 // Счётчик подключается после загрузки страницы и первый экран не задерживает.
 // Тем, кого по настройке нужно спросить, внизу показывается тонкая строка: до ответа «Да» Метрика не загружается совсем.
-// В счётчик не уходят имя, текст сообщения и полная ссылка Telegram: только название цели,
-// язык, адрес страницы и место кнопки.
+// В цели уходят только название цели, язык, адрес страницы и место кнопки. Имя и текст сообщения
+// посетителя в счётчик не попадают: он пишет их уже в мессенджере. Адрес нажатой внешней ссылки
+// Метрика записывает сама (trackLinks), вместе с готовой фразой кнопки: это шаблон сайта, один для всех.
 import { site } from '../data/site';
 
 interface Props {
@@ -30,19 +31,19 @@ const cfg = {
 const t = ru
   ? {
       label: 'Статистика посещений',
-      text: 'Можно посчитать ваш визит в Яндекс Метрике? Она ставит cookie.',
+      text: 'На сайте используются куки для статистики посещений.',
       more: 'Подробнее',
       moreHref: '/privacy/',
-      yes: 'Да',
-      no: 'Нет',
+      yes: 'Хорошо',
+      no: 'Не надо',
     }
   : {
       label: 'Visit statistics',
-      text: 'May I count your visit with Yandex Metrica? It sets cookies.',
+      text: 'This site uses cookies for visit statistics.',
       more: 'Details',
       moreHref: '/en/privacy/',
-      yes: 'Yes',
-      no: 'No',
+      yes: 'OK',
+      no: 'No, thanks',
     };
 ---
 
@@ -175,6 +176,14 @@ const t = ru
             });
           }
         });
+        // Метрика пишет свои записи ещё и в хранилище браузера: при отказе убираем и их.
+        [window.localStorage, window.sessionStorage].forEach(function (st) {
+          try {
+            Object.keys(st).forEach(function (k) {
+              if (/^_ym/.test(k) || k === 'zz') st.removeItem(k);
+            });
+          } catch (e) {}
+        });
       }
 
       var box = document.getElementById('stat-ask');
@@ -221,16 +230,21 @@ const t = ru
         if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\//.test(h)) return 'contact_whatsapp';
         var bare = h.replace(/^https?:\/\/(www\.)?/, '');
         var path = bare.split(/[?#]/)[0].replace(/\/$/, '');
+        var text = '';
+        try { text = decodeURIComponent((href.split('text=')[1] || '').split('&')[0]).toLowerCase(); } catch (e) {}
+        // Запись в группу: и к Валерию, и к соведущей (ссылка Telegram с фразой о группе)
+        if (path.indexOf('t.me/') === 0 && /групп|group/.test(text)) return 'contact_group';
         if (path === cfg.personalTelegram) {
-          var text = '';
-          try { text = decodeURIComponent((href.split('text=')[1] || '').split('&')[0]).toLowerCase(); } catch (e) {}
           if (/супервиз|supervis/.test(text)) return 'contact_supervision';
           if (/бесплатн|free/.test(text)) return 'contact_free';
           if (/сесси|session/.test(text)) return 'contact_session';
           return 'contact_telegram';
         }
         // Публичные каналы и соцсети считаются отдельно от личных обращений
-        if (cfg.channels.indexOf(path) !== -1) return 'channel_click';
+        // (сам канал или отдельный пост в нём)
+        for (var i = 0; i < cfg.channels.length; i++) {
+          if (path === cfg.channels[i] || path.indexOf(cfg.channels[i] + '/') === 0) return 'channel_click';
+        }
         return '';
       }
 
