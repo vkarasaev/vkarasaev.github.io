@@ -6,7 +6,7 @@
 import { getCollection } from 'astro:content';
 import Page from '../../layouts/Page.astro';
 import LibSupervision from '../../components/library/LibSupervision.astro';
-import { library as L } from '../../data/library';
+import { library as L, libraryCycle } from '../../data/library';
 import { plural, typograf as t } from '../../utils/typograf';
 import '../../styles/direction.css';
 import '../../styles/library.css';
@@ -16,10 +16,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const sectionIndex = (slug: string) => L.sections.findIndex((s) => s.slug === slug);
 const latest = posts.slice(0, 2);
 const sections = L.sections.map((s, i) => {
-  const plan = s.plan ?? [];
-  const thumbs = plan.slice(0, 6).map((_, n) => posts.find((p) => p.data.section === s.slug && p.data.number === n + 1));
+  // У раздела из частей считаются статьи всех частей, у которых уже есть план цикла.
+  const plan = s.parts
+    ? s.parts.flatMap((part, i) => (part.plan ?? []).map((_, n) => ({ part: i + 1, number: n + 1 })))
+    : (s.plan ?? []).map((_, n) => ({ part: undefined, number: n + 1 }));
+  const thumbs = plan.slice(0, 6).map((x) => posts.find((p) => p.data.section === s.slug && p.data.number === x.number && p.data.part === x.part));
   const out = posts.filter((p) => p.data.section === s.slug).length;
-  return { ...s, num: pad(i + 1), planned: plan.length, out, thumbs };
+  return { ...s, num: pad(i + 1), planned: plan.length, out, thumbs, byParts: !!s.parts };
 });
 ---
 
@@ -58,7 +61,7 @@ const sections = L.sections.map((s, i) => {
               <a class="l-card" href={`/library/${post.data.section}/${post.id}/`}>
                 <div class="l-cv"><img src={post.data.cover} alt="" width="1536" height="1024" loading="lazy" /></div>
                 <div class="l-tx">
-                  <div class="l-meta">{L.sections[sectionIndex(post.data.section)].title} · статья {post.data.number}</div>
+                  <div class="l-meta">{libraryCycle(L.sections[sectionIndex(post.data.section)], post.data.part).title} · статья {post.data.number}</div>
                   <h3 set:html={t(post.data.title)} />
                   <p set:html={t(post.data.description)} />
                 </div>
@@ -87,7 +90,9 @@ const sections = L.sections.map((s, i) => {
                       </span>
                     )}
                   </span>
-                  {s.planned > 0
+                  {s.byParts && s.out > 0
+                    ? <span class="c">{s.out} {plural(s.out, ['статья', 'статьи', 'статей'])} →</span>
+                    : s.planned > 0
                     ? <span class="c">{s.out < s.planned ? <>{s.out} из {s.planned}</> : <>{s.planned} {plural(s.planned, ['статья', 'статьи', 'статей'])}</>} →</span>
                     : <span class="c mu">пока описание раздела</span>}
                 </a>

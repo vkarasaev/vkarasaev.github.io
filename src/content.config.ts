@@ -34,6 +34,8 @@ const library = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     section: z.string(),
+    // номер части раздела (с единицы), если раздел разбит на части; number тогда считается внутри части
+    part: z.number().int().positive().optional(),
     number: z.number().int().positive(),
     question: z.string(),
     concepts: z.string(),
