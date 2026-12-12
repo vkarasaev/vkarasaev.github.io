@@ -131,7 +131,7 @@ export const site = {
     // Коды подтверждения сайта в кабинетах вебмастеров (значение content из метатега).
     verification: {
       yandex: '07f41a12fca6b971', // Яндекс Вебмастер
-      google: '', // Google Search Console
+      google: 'yWjUu4nsrwLZRguLCZaJ-6s0CGg1KVq6SUNqS27xnmM', // Google Search Console
       bing: '', // Bing Webmaster Tools
     },
   },
