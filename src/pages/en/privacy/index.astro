@@ -3,6 +3,10 @@
 // ДРАФТ - юридическую формулировку при необходимости сверить со специалистом.
 import Page from '../../../layouts/Page.astro';
 import { site } from '../../../data/site';
+
+// The statistics text is shown only when the counter is on (site.analytics.metrikaId).
+const stat = site.analytics;
+const statOn = Boolean(stat.metrikaId);
 ---
 
 <Page
@@ -15,17 +19,40 @@ import { site } from '../../../data/site';
   <div class="page-head">
     <div class="kicker">Privacy</div>
     <h1 class="page-title">What happens to your data</h1>
-    <p class="lead">In short: this site collects almost nothing about you. And what you tell me personally is protected by professional ethics.</p>
+    <p class="lead">
+      {statOn
+        ? 'In short: this site collects visit statistics only, with no names or contact details.'
+        : 'In short: this site collects almost nothing about you.'}
+      {' '}And what you tell me personally is protected by professional ethics.
+    </p>
   </div>
 
   <div class="meta-line"><span class="meta-num">01</span><span class="meta-label">The website</span></div>
   <div class="prose">
     <p>
-      karasaev.com is a static website. It doesn't use cookies, doesn't show ads and contains
+      karasaev.com is a static website. It {!statOn && "doesn't use cookies, "}doesn't show ads and contains
       no social media trackers. Forms on the site don't collect data: all communication goes
-      directly through Telegram or email. Fonts are served from this site, with no requests to
+      directly through Telegram, WhatsApp or email. Fonts are served from this site, with no requests to
       Google's servers.
     </p>
+    {statOn && (
+      <p>
+        To understand where visitors come from and which pages are useful, I use Yandex Metrica.
+        It sets cookies and collects information about your visit: the site you came from, the pages
+        you opened, your device, your country and city (derived from your IP address), and whether you
+        clicked a contact button.
+        {stat.webvisor && ' Session replay (Webvisor) is on: it records scrolling, mouse movement and clicks on the page, so I can see where the site is awkward to use.'}
+        {' '}Your name, contact details and the text of your messages never reach Metrica. The data is processed
+        by Yandex LLC (Russia) under its <a href="https://yandex.com/legal/confidential/" target="_blank" rel="noopener">privacy policy</a>.
+      </p>
+    )}
+    {statOn && (
+      <p>
+        {stat.consent === 'eu' && 'If you visit from Europe, the site asks for your permission first: Metrica is not loaded until you agree. '}
+        {(stat.consent === 'all' || stat.consent === 'en') && 'The site asks for your permission first: Metrica is not loaded until you agree. '}
+        You can refuse or change your mind at any time: <a href="#" data-stat-reset>change my statistics choice</a>.
+      </p>
+    )}
   </div>
 
   <div class="meta-line"><span class="meta-num">02</span><span class="meta-label">Booking and correspondence</span></div>
