@@ -1,0 +1,270 @@
+---
+// Измерение посещений и обращений (W08): Яндекс Метрика, цели на кнопки связи, плашка согласия.
+// Настройки (номер счётчика, вебвизор, кого спрашивать) - в src/data/site.ts, блок analytics.
+// Как это устроено и как проверить: документация проекта на Диске, «(A2-10) Сайт / 04 Интеграции / Метрика - как устроено».
+//
+// Счётчик подключается после загрузки страницы и первый экран не задерживает.
+// Тем, кого по настройке нужно спросить, внизу показывается тонкая строка: до ответа «Да» Метрика не загружается совсем.
+// В цели уходят только название цели, язык, адрес страницы и место кнопки. Имя и текст сообщения
+// посетителя в счётчик не попадают: он пишет их уже в мессенджере. Адрес нажатой внешней ссылки
+// Метрика записывает сама (trackLinks), вместе с готовой фразой кнопки: это шаблон сайта, один для всех.
+import { site } from '../data/site';
+
+interface Props {
+  lang?: 'ru' | 'en';
+}
+const { lang = 'ru' } = Astro.props;
+const ru = lang === 'ru';
+const a = site.analytics;
+const enabled = Boolean(a.metrikaId);
+
+const cfg = {
+  id: a.metrikaId,
+  webvisor: a.webvisor,
+  consent: a.consent,
+  lang,
+  hosts: [new URL(site.domain).hostname, 'www.' + new URL(site.domain).hostname],
+  personalTelegram: site.telegram.replace(/^https?:\/\//, '').toLowerCase(), // t.me/vkarasaev
+  channels: [...site.socials, ...site.channels].map((c) => c.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').toLowerCase()),
+};
+
+const t = ru
+  ? {
+      label: 'Статистика посещений',
+      text: 'На сайте используются куки для статистики посещений.',
+      more: 'Подробнее',
+      moreHref: '/privacy/',
+      yes: 'Хорошо',
+      no: 'Не надо',
+    }
+  : {
+      label: 'Visit statistics',
+      text: 'This site uses cookies for visit statistics.',
+      more: 'Details',
+      moreHref: '/en/privacy/',
+      yes: 'OK',
+      no: 'No, thanks',
+    };
+---
+
+{enabled && (
+  <div class="stat-ask" id="stat-ask" role="region" aria-label={t.label} hidden>
+    <p class="stat-ask-text">
+      {t.text}{' '}<a href={t.moreHref}>{t.more}</a>
+    </p>
+    <div class="stat-ask-btns">
+      <button type="button" class="stat-ask-yes" data-stat-answer="yes">{t.yes}</button>
+      <button type="button" class="stat-ask-no" data-stat-answer="no">{t.no}</button>
+    </div>
+  </div>
+)}
+
+{enabled && (
+  <style is:inline>
+    /* Тонкая строка внизу окна: одна строка на компьютере, две на телефоне. Страницу не перекрывает и не затемняет. */
+    .stat-ask {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      padding: 8px 16px;
+      background: #151518;
+      color: #b9b5ad;
+      border-top: 1px solid #2a2a30;
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .stat-ask[hidden] { display: none; }
+    .stat-ask-text { margin: 0; }
+    .stat-ask-text a { color: #c9a96e; text-decoration: underline; text-underline-offset: 3px; }
+    .stat-ask-btns { display: flex; gap: 8px; }
+    /* Обе кнопки одного размера и веса: отказаться так же просто, как согласиться. */
+    .stat-ask-btns button {
+      min-width: 56px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      border: 1px solid #8a8680;
+      background: transparent;
+      color: #e8e4dc;
+      font: inherit;
+      font-weight: 400;
+      cursor: pointer;
+    }
+    .stat-ask-btns button:hover { border-color: #c9a96e; color: #c9a96e; }
+    .stat-ask-btns button:focus-visible { outline: 2px solid #e8c98a; outline-offset: 2px; }
+  </style>
+)}
+
+{enabled && (
+  <script is:inline define:vars={{ cfg }}>
+    (function () {
+      var KEY = 'kc-stat-consent';
+      var live = cfg.hosts.indexOf(location.hostname) !== -1 || /[?&]metrika=live(&|$)/.test(location.search);
+      var started = false;
+
+      function stored() {
+        try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      }
+      function store(v) {
+        try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {}
+      }
+
+      // Европа определяется по часовому поясу браузера. Не знаем пояс - спрашиваем.
+      function inEurope() {
+        var tz = '';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+        if (!tz || /^(UTC|GMT|Etc\/)/.test(tz)) return true;
+        if (/^Europe\//.test(tz)) {
+          return !/^Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Simferopol|Minsk)$/.test(tz);
+        }
+        return /^(Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Asia\/(Nicosia|Famagusta)|Arctic\/Longyearbyen)$/.test(tz);
+      }
+
+      function start() {
+        if (started) return;
+        started = true;
+        if (!live) {
+          // Локальная сборка и превью: в Метрику ничего не уходит, вызовы видны в консоли и в window.__ymTest.
+          window.__ymTest = [];
+          window.ym = function () {
+            var args = Array.prototype.slice.call(arguments);
+            window.__ymTest.push(args);
+            console.log('[metrika:test]', JSON.stringify(args));
+          };
+          window.ym(cfg.id, 'init', { webvisor: cfg.webvisor });
+          return;
+        }
+        // Очередь вызовов: клики до загрузки tag.js не теряются.
+        window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+        window.ym.l = 1 * new Date();
+        window.ym(cfg.id, 'init', {
+          clickmap: true,
+          trackLinks: true,
+          accurateTrackBounce: true,
+          webvisor: cfg.webvisor,
+        });
+        // Сам скрипт Метрики подгружается после загрузки страницы, в свободное время браузера.
+        function inject() {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://mc.yandex.ru/metrika/tag.js';
+          document.head.appendChild(s);
+        }
+        function later() {
+          if ('requestIdleCallback' in window) requestIdleCallback(inject, { timeout: 2000 });
+          else setTimeout(inject, 300);
+        }
+        if (document.readyState === 'complete') later();
+        else window.addEventListener('load', later, { once: true });
+      }
+
+      function forgetCookies() {
+        var host = location.hostname.replace(/^www\./, '');
+        document.cookie.split(';').forEach(function (c) {
+          var name = c.split('=')[0].trim();
+          if (/^_ym/.test(name)) {
+            ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+              document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+            });
+          }
+        });
+        // Метрика пишет свои записи ещё и в хранилище браузера: при отказе убираем и их.
+        [window.localStorage, window.sessionStorage].forEach(function (st) {
+          try {
+            Object.keys(st).forEach(function (k) {
+              if (/^_ym/.test(k) || k === 'zz') st.removeItem(k);
+            });
+          } catch (e) {}
+        });
+      }
+
+      var box = document.getElementById('stat-ask');
+      function ask() { if (box) box.hidden = false; }
+
+      document.addEventListener('click', function (e) {
+        var el = e.target && e.target.closest ? e.target : null;
+        if (!el) return;
+
+        // Ответ на плашке
+        var ans = el.closest('[data-stat-answer]');
+        if (ans) {
+          var v = ans.getAttribute('data-stat-answer');
+          store(v);
+          if (box) box.hidden = true;
+          if (v === 'yes') start();
+          else if (started) { forgetCookies(); location.reload(); }
+          return;
+        }
+        // «Изменить решение» на странице конфиденциальности
+        if (el.closest('[data-stat-reset]')) {
+          e.preventDefault();
+          ask();
+          return;
+        }
+
+        // Цели: клики по ссылкам связи
+        if (!started || typeof window.ym !== 'function') return;
+        var link = el.closest('a[href]');
+        if (!link) return;
+        var goal = goalFor(link.getAttribute('href') || '');
+        if (!goal) return;
+        window.ym(cfg.id, 'reachGoal', goal, {
+          lang: cfg.lang,
+          page: location.pathname,
+          place: placeOf(link),
+        });
+      });
+
+      function goalFor(href) {
+        var h = href.toLowerCase();
+        if (h.indexOf('mailto:') === 0) return 'contact_email';
+        if (h.indexOf('tel:') === 0) return 'contact_phone';
+        if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\//.test(h)) return 'contact_whatsapp';
+        var bare = h.replace(/^https?:\/\/(www\.)?/, '');
+        var path = bare.split(/[?#]/)[0].replace(/\/$/, '');
+        var text = '';
+        try { text = decodeURIComponent((href.split('text=')[1] || '').split('&')[0]).toLowerCase(); } catch (e) {}
+        // Запись в группу: и к Валерию, и к соведущей (ссылка Telegram с фразой о группе)
+        if (path.indexOf('t.me/') === 0 && /групп|group/.test(text)) return 'contact_group';
+        if (path === cfg.personalTelegram) {
+          if (/супервиз|supervis/.test(text)) return 'contact_supervision';
+          if (/бесплатн|free/.test(text)) return 'contact_free';
+          if (/сесси|session/.test(text)) return 'contact_session';
+          return 'contact_telegram';
+        }
+        // Публичные каналы и соцсети считаются отдельно от личных обращений
+        // (сам канал или отдельный пост в нём)
+        for (var i = 0; i < cfg.channels.length; i++) {
+          if (path === cfg.channels[i] || path.indexOf(cfg.channels[i] + '/') === 0) return 'channel_click';
+        }
+        return '';
+      }
+
+      function placeOf(link) {
+        var marked = link.closest('[data-place]');
+        if (marked) return marked.getAttribute('data-place');
+        if (link.closest('footer')) return 'footer';
+        if (link.closest('header')) return 'header';
+        if (link.closest('.cta-final')) return 'cta_final';
+        if (link.closest('.hero')) return 'hero';
+        return 'page';
+      }
+
+      var saved = stored();
+      var mustAsk =
+        cfg.consent === 'all' ||
+        (cfg.consent === 'eu' && inEurope()) ||
+        (cfg.consent === 'en' && cfg.lang === 'en');
+      if (saved === 'yes' || (!mustAsk && saved !== 'no')) start();
+      else if (saved !== 'no') ask();
+    })();
+  </script>
+)}

@@ -115,12 +115,27 @@
 .l-th { aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; background: #fff; }
 .l-th img { width: 100%; height: 100%; object-fit: cover; }
 .l-route .num { font: 400 15px 'Jost'; letter-spacing: .06em; font-variant-numeric: lining-nums; color: var(--gold); }
-.l-route h3 { text-wrap: balance; font: 500 25px/1.2 'Cormorant Garamond', serif; margin: 4px 0 6px; transition: color .2s; }
-.l-route a:hover h3 { color: var(--gold2); }
+.l-route h3, .l-route h4 { text-wrap: balance; font: 500 25px/1.2 'Cormorant Garamond', serif; margin: 4px 0 6px; transition: color .2s; }
+.l-route a:hover h3, .l-route a:hover h4 { color: var(--gold2); }
 .l-route p { font-size: 16px; line-height: 1.5; color: #c2bcb1; }
-.l-route .soon h3 { color: #9a958c; }
+.l-route .soon h3, .l-route .soon h4 { color: #9a958c; }
 .l-route .go { color: var(--gold); font-size: 15px; white-space: nowrap; }
 .l-route .soon .go { color: #8d887f; }
+/* раздел из частей: карта частей; часть с вышедшими статьями раскрыта списком */
+.l-parts { list-style: none; margin: 36px 0 0; padding: 0; }
+.l-parts > li { border-top: 1px solid var(--bd); padding: 28px 0 30px; scroll-margin-top: 96px; }
+.l-part-head { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 28px; align-items: baseline; }
+.l-part-head .rn { font: 400 34px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; color: var(--gold); }
+.l-part-head h3 { font: 500 28px/1.15 'Cormorant Garamond', serif; text-wrap: balance; }
+.l-part-head .st { font-size: 15px; white-space: nowrap; color: var(--gold); }
+/* часть, в которой ещё ничего не вышло, тише раскрытой */
+.l-parts > li:not(.open) .rn { color: #8a7650; }
+.l-parts > li:not(.open) h3 { color: #cfc9bf; }
+.l-part-topics { margin: 10px 0 0 100px; max-width: 720px; font-size: 16px; line-height: 1.55; color: #a9a39a; }
+.l-parts .l-route { margin: 18px 0 0 100px; }
+/* название статьи внутри части заметно меньше названия части */
+.l-parts .l-route h4 { font-size: 22px; }
+.l-parts .l-route li:last-child a, .l-parts .l-route li:last-child .r { padding-bottom: 6px; }
 
 /* статья: шапка-карточка. Стоит по сетке сайта (от логотипа до меню), строки карточки с воздухом. */
 .l-ahead { max-width: 1060px; margin: 0 auto; padding: 32px 20px 44px; }
@@ -228,7 +243,7 @@ html.l-lb-open { overflow: hidden; }
   .l-shead { padding: 32px 0 56px; }
   .l-shead h1 { font-size: 36px; margin-top: 26px; }
   .l-route a, .l-route .r { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: start; }
-  .l-route h3 { font-size: 21px; }
+  .l-route h3, .l-route h4 { font-size: 21px; }
   .l-route p { display: none; }
   .l-ahead { padding: 24px 20px 36px; }
   .l-ahead h1 { font-size: 36px; margin: 14px 0 28px; }
@@ -254,7 +269,14 @@ html.l-lb-open { overflow: hidden; }
   /* схема 3:2 встаёт по высоте экрана и листается вбок */
   .l-lb { padding: 60px 0 0; align-items: stretch; }
   .l-lb .in { border-radius: 0; padding: 12px; width: 100%; max-width: none; display: flex; align-items: center; overflow-x: auto; overflow-y: hidden; }
-  .l-lb .in img { flex: none; width: auto; max-width: none; height: min(calc(100dvh - 96px), 150vw); max-height: none; margin: 0; aspect-ratio: 3 / 2; }
+  /* ширина задана, высота из пропорций самой картинки: и обложка 3:2, и широкая схема в тексте открываются без искажения */
+  .l-lb .in img { flex: none; width: min(1360px, 230vw); max-width: none; height: auto; max-height: calc(100dvh - 96px); object-fit: contain; margin: 0; }
   .l-route .go { display: block; grid-column: 2; margin-top: -6px; }
+  .l-part-head { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+  .l-part-head .rn { font-size: 26px; }
+  .l-part-head h3 { font-size: 23px; }
+  .l-part-head .st { grid-column: 2; }
+  .l-parts .l-route { margin-left: 0; }
+  .l-part-topics { margin: 10px 0 0 52px; }
   .l-cta-actions .l-btn { flex: 1 1 100%; text-align: center; }
 }
