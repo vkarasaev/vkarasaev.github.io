@@ -368,14 +368,14 @@ h1.page-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-
   .site-footer-in { flex-direction: column; align-items: center; text-align: center; gap: 10px; }
 }
 
-/* Релиз 2026-11: в меню семь пунктов (добавилась «Супервизия»). На ширине 760-1019px
-   они не помещаются в строку, поэтому меню уходит в бургер раньше. */
-@media (max-width: 1019px) {
+/* Меню 12.12.2026: в строке шесть пунктов для клиента (src/data/nav.ts). Им вместе с именем, EN
+   и бургером нужно около 860px, поэтому на окне уже 900px строка прячется и остаётся бургер. */
+@media (max-width: 899px) {
   .site-header-in .nav { display: none; }
   .site-header-in .burger-box { margin-left: auto; }
 }
-/* Релиз 2026-12: восьмой пункт «Библиотека». Чтобы строка меню помещалась в шапку 1020px вместе с EN,
-   промежутки и разрядка чуть меньше. */
-.site-header-in .nav { gap: 14px; }
-.site-header-in .nav a { letter-spacing: 1.1px; }
-.site-header-in .lang-sw { padding-left: 12px !important; }
+/* Бургер с группами выше прежнего списка: пункты и разделители чуть плотнее,
+   а на низком экране меню прокручивается внутри себя и не уходит под край. */
+.burger-menu { max-height: calc(100vh - 84px); max-height: calc(100dvh - 84px); overflow-y: auto; }
+.burger-menu a { padding: 10px 14px; }
+.burger-menu .bm-sep { margin: 5px 6px; }
