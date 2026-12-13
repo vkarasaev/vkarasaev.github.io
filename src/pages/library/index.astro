@@ -95,7 +95,7 @@ const sections = L.sections.map((s, i) => {
                   {s.byParts && s.out > 0
                     ? <span class="c">{s.out} {plural(s.out, ['статья', 'статьи', 'статей'])} →</span>
                     : s.planned > 0
-                    ? <span class="c">{s.out < s.planned ? <>{s.out} из {s.planned}</> : <>{s.planned} {plural(s.planned, ['статья', 'статьи', 'статей'])}</>} →</span>
+                    ? <span class="c">{s.out < s.planned ? <>{s.out} из {s.planned}</> : `${s.planned} ${plural(s.planned, ['статья', 'статьи', 'статей'])}`} →</span>
                     : <span class="c mu">пока описание раздела</span>}
                 </a>
               </li>
