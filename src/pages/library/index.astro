@@ -11,7 +11,9 @@ import { plural, typograf as t } from '../../utils/typograf';
 import '../../styles/direction.css';
 import '../../styles/library.css';
 
-const posts = (await getCollection('library', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || L.sections.findIndex((s) => s.slug === a.data.section) - L.sections.findIndex((s) => s.slug === b.data.section));
+const posts = (await getCollection('library', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || L.sections.findIndex((s) => s.slug === a.data.section) - L.sections.findIndex((s) => s.slug === b.data.section)
+  // При равной дате и одном разделе: по порядку цикла (часть, затем номер), иначе пара в «Новом» зависела от сборки.
+  || (a.data.part ?? 0) - (b.data.part ?? 0) || a.data.number - b.data.number);
 const pad = (n: number) => String(n).padStart(2, '0');
 const sectionIndex = (slug: string) => L.sections.findIndex((s) => s.slug === slug);
 const latest = posts.slice(0, 2);
