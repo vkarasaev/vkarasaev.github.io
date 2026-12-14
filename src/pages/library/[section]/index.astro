@@ -2,10 +2,12 @@
 // /library/<раздел>/ - раздел профессиональной библиотеки. Вёрстка - перенос одобренного макета (library.css).
 // Цикл: опубликованные статьи - ссылки с обложкой, остальные из плана - «готовится» с заглушкой
 // /images/library/<раздел>/soon-NN.jpg (выгружается генератором макета, export.html?k=ph).
+// Раздел из частей (parts): карта частей; часть с вышедшими статьями раскрыта списком, остальные - название и строка тем.
 import { getCollection } from 'astro:content';
 import Page from '../../../layouts/Page.astro';
 import LibSupervision from '../../../components/library/LibSupervision.astro';
-import { library as L } from '../../../data/library';
+import LibRoute from '../../../components/library/LibRoute.astro';
+import { library as L, libraryCycle } from '../../../data/library';
 import { plural, typograf as t } from '../../../utils/typograf';
 import '../../../styles/library.css';
 
@@ -18,9 +20,19 @@ const section = L.sections[index];
 const pad = (n: number) => String(n).padStart(2, '0');
 const num = pad(index + 1);
 const posts = await getCollection('library', ({ data }) => !data.draft && data.section === section.slug);
-const items = (section.plan ?? []).map((title, i) => {
-  const post = posts.find((p) => p.data.number === i + 1);
-  return { code: pad(i + 1), title: post ? post.data.title : title, post, soon: `/images/library/${section.slug}/soon-${pad(i + 1)}.jpg` };
+const cycle = (part?: number) => {
+  const c = libraryCycle(section, part);
+  return c.plan.map((title, i) => {
+    const post = posts.find((p) => p.data.number === i + 1 && (part ? p.data.part === part : !p.data.part));
+    return { code: pad(i + 1), title: post ? post.data.title : title, post, soon: `${c.images}/soon-${pad(i + 1)}.jpg` };
+  });
+};
+const items = cycle();
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const parts = (section.parts ?? []).map((part, i) => {
+  const list = cycle(i + 1);
+  const out = list.filter((x) => x.post).length;
+  return { ...part, n: i + 1, roman: ROMAN[i], list, out };
 });
 ---
 
@@ -47,22 +59,28 @@ const items = (section.plan ?? []).map((title, i) => {
           <p class="l-eyebrow">Цикл · {items.length} {plural(items.length, ['статья', 'статьи', 'статей'])}</p>
           <h2 class="l-h2" style="margin-top:10px" set:html={t(section.series ?? section.title)} />
           <p class="l-lead" style="margin-top:14px;max-width:720px">Статьи можно читать по порядку или по отдельности: каждая понятна без остальных.</p>
-          <ol class="l-route">
-            {items.map((item) => item.post ? (
-              <li>
-                <a href={`/library/${section.slug}/${item.post.id}/`}>
-                  <div class="l-th"><img src={item.post.data.cover} alt="" width="1536" height="1024" loading="lazy" /></div>
-                  <div><div class="num">{item.code}</div><h3 set:html={t(item.title)} /><p set:html={t(item.post.data.description)} /></div>
-                  <span class="go">Читать →</span>
-                </a>
-              </li>
-            ) : (
-              <li class="soon">
-                <div class="r">
-                  <div class="l-th"><img src={item.soon} alt="" width="768" height="512" loading="lazy" /></div>
-                  <div><div class="num">{item.code}</div><h3 set:html={t(item.title)} /></div>
-                  <span class="go">готовится</span>
+          <LibRoute items={items} slug={section.slug} />
+        </div>
+      </section>
+    )}
+
+    {parts.length > 0 && (
+      <section class="l-sec l-band">
+        <div class="l-rail">
+          <p class="l-eyebrow">Карта раздела · {parts.length} {plural(parts.length, ['часть', 'части', 'частей'])}</p>
+          <h2 class="l-h2" style="margin-top:10px">Как устроен раздел</h2>
+          <p class="l-lead" style="margin-top:14px;max-width:720px">Каждая часть - небольшой цикл статей. Части наполняются по мере того, как я пишу; статьи можно читать по порядку или по отдельности.</p>
+          <ol class="l-parts">
+            {parts.map((part) => (
+              <li id={`part-${part.n}`} class={part.out > 0 ? 'open' : undefined}>
+                <div class="l-part-head">
+                  <span class="rn" aria-hidden="true">{part.roman}</span>
+                  <h3 set:html={t(part.title)} />
+                  {part.out > 0 && <span class="st">{part.out} из {part.list.length} {plural(part.list.length, ['статьи', 'статей', 'статей'])}</span>}
                 </div>
+                {part.out > 0
+                  ? <LibRoute items={part.list} slug={section.slug} sub />
+                  : <p class="l-part-topics" set:html={t(part.topics.join(' · '))} />}
               </li>
             ))}
           </ol>

@@ -9,7 +9,7 @@
 import { getCollection, render } from 'astro:content';
 import Page from '../../../layouts/Page.astro';
 import LibSupervision from '../../../components/library/LibSupervision.astro';
-import { library as L } from '../../../data/library';
+import { library as L, libraryCycle } from '../../../data/library';
 import { plural, typograf as t } from '../../../utils/typograf';
 import '../../../styles/library.css';
 
@@ -26,8 +26,10 @@ const section = L.sections[index];
 const pad = (n: number) => String(n).padStart(2, '0');
 const words = (post.body ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(3, Math.round(words / 170));
-const published = await getCollection('library', ({ data }) => !data.draft && data.section === d.section);
-const plan = section.plan ?? [];
+// Цикл статьи: часть раздела (поле part) или сам раздел.
+const cycle = libraryCycle(section, d.part);
+const published = await getCollection('library', ({ data }) => !data.draft && data.section === d.section && (d.part ? data.part === d.part : !data.part));
+const plan = cycle.plan;
 const around = [d.number - 1, d.number + 1].map((n, side) => {
   if (n < 1 || n > plan.length) return null;
   const p = published.find((x) => x.data.number === n);
@@ -36,7 +38,7 @@ const around = [d.number - 1, d.number + 1].map((n, side) => {
     n,
     title: p ? p.data.title : plan[n - 1],
     href: p ? `/library/${section.slug}/${p.id}/` : null,
-    img: p ? p.data.cover : `/images/library/${section.slug}/soon-${pad(n)}.jpg`,
+    img: p ? p.data.cover : `${cycle.images}/soon-${pad(n)}.jpg`,
   };
 }).filter(Boolean);
 const see = d.see.filter((n) => n >= 1 && n <= plan.length).map((n) => {
@@ -53,7 +55,7 @@ const AVATAR = '/images/library/author.jpg';
       <h1 set:html={t(d.title)} />
       <dl class="l-catalog">
         <dt>Вопрос</dt><dd class="q" set:html={t(d.question)} />
-        <dt>Цикл</dt><dd><a href={`/library/${section.slug}/`} set:html={t(section.series ?? section.title)} /> · статья {d.number}{plan.length > 0 && <> из {plan.length}</>}</dd>
+        <dt>Цикл</dt><dd><a href={cycle.href} set:html={t(cycle.title)} /> · статья {d.number}{plan.length > 0 && <> из {plan.length}</>}</dd>
         <dt>Понятия</dt><dd set:html={t(d.concepts)} />
         <dt>Опора</dt><dd set:html={t(d.support)} />
         {see.length > 0 && <><dt>См. также</dt><dd><span class="see">{see.map((s) => <span>{s.href ? <a href={s.href} set:html={t(s.title)} /> : <Fragment set:html={t(s.title)} />}<i>статья {s.n}{!s.href && <> · готовится</>}</i></span>)}</span></dd></>}
@@ -83,7 +85,7 @@ const AVATAR = '/images/library/author.jpg';
     {around.length > 0 && (
       <section class="l-sec l-band" style="border-top:0">
         <div class="l-rail">
-          <p class="l-eyebrow">Дальше в разделе «{section.title}»</p>
+          <p class="l-eyebrow">{d.part ? <>Дальше в цикле «{cycle.title}»</> : <>Дальше в разделе «{section.title}»</>}</p>
           <div class="l-next">
             {around.map((n) => n && (n.href ? (
               <a href={n.href}>

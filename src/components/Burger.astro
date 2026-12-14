@@ -1,29 +1,21 @@
 ---
 // Бургер-меню: чистый CSS (checkbox), работает на главной и внутренних страницах.
-// RU/EN набор пунктов по lang.
+// RU/EN набор пунктов по lang. Между группами пунктов - разделитель.
+import { burgerRu, type NavItem } from '../data/nav';
 export interface Props { lang?: 'ru' | 'en' }
 const { lang = 'ru' } = Astro.props;
 const ru = lang === 'ru';
-const items = ru
-  ? [
-      ['/', 'Главная'],
-      ['/therapy/', 'Терапия'],
-      ['/groups/seredina-puti/', 'Группа'],
-      ['/supervision/', 'Супервизия'],
-      ['/library/', 'Библиотека'],
-      ['/about/', 'Обо мне'],
-      ['/credentials/', 'Образование'],
-      ['/blog/', 'Блог'],
-      ['/contact/', 'Контакты'],
-    ]
-  : [
-      ['/en/', 'Home'],
-      ['/en/therapy/', 'Therapy'],
-      ['/en/groups/work-ambition/', 'Group'],
-      ['/en/credentials/', 'Credentials'],
-      ['/en/articles/', 'Articles'],
-      ['/en/contact/', 'Contact'],
-    ];
+// Русские пункты и их группы - в src/data/nav.ts. Английское меню - один список.
+const groups: NavItem[][] = ru
+  ? burgerRu
+  : [[
+      { href: '/en/', label: 'Home' },
+      { href: '/en/therapy/', label: 'Therapy' },
+      { href: '/en/groups/work-ambition/', label: 'Group' },
+      { href: '/en/credentials/', label: 'Credentials' },
+      { href: '/en/articles/', label: 'Articles' },
+      { href: '/en/contact/', label: 'Contact' },
+    ]];
 ---
 
 <div class="burger-box">
@@ -33,7 +25,12 @@ const items = ru
   </label>
   <label for="burger" class="burger-overlay" aria-hidden="true"></label>
   <nav class="burger-menu">
-    {items.map(([href, label]) => <a href={href}>{label}</a>)}
+    {groups.map((group, i) => (
+      <>
+        {i > 0 && <div class="bm-sep"></div>}
+        {group.map((item) => <a href={item.href}>{item.label}</a>)}
+      </>
+    ))}
     <div class="bm-sep"></div>
     <a href={ru ? '/en/' : '/'} style="color: var(--gold);">{ru ? 'EN · English version' : 'RU · Русская версия'}</a>
   </nav>

@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import remarkArticleToc from './src/plugins/remark-article-toc.mjs';
+import rehypeNowrapHyphen from './src/plugins/rehype-nowrap-hyphen.mjs';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,5 +48,6 @@ export default defineConfig({
   ],
   markdown: {
     remarkPlugins: [remarkArticleToc],
+    rehypePlugins: [rehypeNowrapHyphen],
   },
 });

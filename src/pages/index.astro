@@ -8,6 +8,7 @@ import Base from '../layouts/Base.astro';
 import Burger from '../components/Burger.astro';
 import SocIcons from '../components/SocIcons.astro';
 import { site } from '../data/site';
+import { navRu } from '../data/nav';
 import { getCollection } from 'astro:content';
 import { getBlogFormatLabel, getBlogHref } from '../utils/blog';
 import { homeTopics, topicLinkLabel } from '../data/homeTopics';
@@ -35,14 +36,7 @@ const fmt = (d) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long'
     <div class="site-header-in">
       <a class="brand" href="/">Валерий Карасаев</a>
       <nav class="nav">
-        <a href="/therapy/">Терапия</a>
-        <a href="/groups/seredina-puti/">Группа</a>
-        <a href="/supervision/">Супервизия</a>
-        <a href="/library/">Библиотека</a>
-        <a href="/about/">Обо мне</a>
-        <a href="/credentials/">Образование</a>
-        <a href="/blog/">Блог</a>
-        <a href="/contact/">Контакты</a>
+        {navRu.map((item) => <a href={item.href}>{item.label}</a>)}
         <a href="/en/" class="lang-sw">EN</a>
       </nav>
       <Burger lang="ru" />

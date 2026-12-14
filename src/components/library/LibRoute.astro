@@ -1,0 +1,30 @@
+---
+// Список статей цикла: вышедшие - ссылки с обложкой, остальные из плана - «готовится» с заглушкой.
+import { typograf as t } from '../../utils/typograf';
+
+interface Item { code: string; title: string; soon: string; post?: { id: string; data: { cover: string; description: string } } }
+// sub: список стоит внутри части раздела, названия статей на уровень ниже названия части
+interface Props { items: Item[]; slug: string; sub?: boolean }
+const { items, slug, sub = false } = Astro.props;
+const H = sub ? 'h4' : 'h3';
+---
+
+<ol class="l-route">
+  {items.map((item) => item.post ? (
+    <li>
+      <a href={`/library/${slug}/${item.post.id}/`}>
+        <div class="l-th"><img src={item.post.data.cover} alt="" width="1536" height="1024" loading="lazy" /></div>
+        <div><div class="num">{item.code}</div><H set:html={t(item.title)} /><p set:html={t(item.post.data.description)} /></div>
+        <span class="go">Читать →</span>
+      </a>
+    </li>
+  ) : (
+    <li class="soon">
+      <div class="r">
+        <div class="l-th"><img src={item.soon} alt="" width="768" height="512" loading="lazy" /></div>
+        <div><div class="num">{item.code}</div><H set:html={t(item.title)} /></div>
+        <span class="go">готовится</span>
+      </div>
+    </li>
+  ))}
+</ol>
