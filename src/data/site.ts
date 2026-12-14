@@ -40,12 +40,16 @@ export const site = {
     platforms: 'Google Meet / Яндекс.Телемост',
     platformsProse: 'Google Meet или Яндекс Телемосте',
     offline: 'Москва, м. Краснопресненская', // Р2
+    // Очный адрес (решение 19.11.2026)
+    offlineAddress: 'Волков переулок, 4, пространство «Хорошее место», м.\u00a0«Краснопресненская»',
+    // Отмена и перенос без оплаты: не позже чем за столько часов
+    cancelHours: 24,
     schedule: 'Пн-Чт, 11:00-21:00 МСК',
     payment: 'Карта · PayPal · IBAN',
     priceRub: '5 000 ₽',
     priceEur: '60 €',
     // Длинная сессия одна: 80 минут (решение 19.11.2026; 100 и 110 минут сняты)
-    extended: [{ duration: '80 минут', minutes: 80, priceRub: '8 000 ₽' }],
+    extended: [{ duration: '80 минут', minutes: 80, priceRub: '8 000 ₽', priceEur: '85 €' }],
     paymentMethodsLong:
       'переводом на российскую или зарубежную карту, через IBAN, PayPal или наличными при очной встрече',
     priceReview: {
