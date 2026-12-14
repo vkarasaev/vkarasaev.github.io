@@ -1,0 +1,87 @@
+---
+// Видеовизитка: файл лежит на сайте и грузится только по нажатию (preload="none").
+// До нажатия виден чистый кадр-обложка без затемнения: панель плеера браузера не показываем,
+// поверх кадра стоит одна кнопка в левом нижнем углу. По нажатию кнопка уходит, включается
+// обычный плеер браузера с субтитрами. Без скриптов вместо кнопки остаётся ссылка на файл.
+// Под видео - раскрываемый текст: для тех, кто не смотрит видео, и для поиска.
+// Обложка - кадр из исходника видео (первая секунда), обрезан слева.
+// Заменить видео: положить новый файл под тем же именем в public/video/ и обновить обложку и субтитры.
+export interface Props {
+  /** Подпись под видео. */
+  caption?: string;
+}
+const { caption = 'Видеовизитка · с субтитрами' } = Astro.props;
+const transcript = [
+  'Здравствуйте. Меня зовут Валерий Карасаев, мне 40 лет. Я психолог и гештальт-терапевт. В практике с 2014 года, уже больше 10 лет. Моя основная специализация - это кризисы и переходы: как люди меняются, когда по-старому жить уже не получается, а по-новому ещё неизвестно как.',
+  'В психологию я пришёл не сразу, долго совмещал это со своей работой в больших корпорациях, управлял международными проектами, строил проектные офисы, но в какой-то момент решил всё изменить, уволился, было жутко страшно, но очень интересно.',
+  'Кроме этого проживал много своего какого-то опыта: женился, разводился, больше 10 лет прожил в иммиграции, вернулся в Россию, в общем влипал в разные приключения. Что ещё? У меня есть двое детей: сын и дочь, я их очень люблю. Есть две гитары, укулеле, друзья, хобби, в общем, как-то живу какую-то свою обычную жизнь.',
+  'Ко мне приходят с выгораниями, с тупиками, с жизненными кризисами, с отношенческими кризисами, с разводами, изменами, с мужским опытом, сепарацией, агрессией, уязвимостью, с этим я тоже очень люблю работать. Можно приходить, когда вообще толком запроса пока нету, или наоборот очень сложная запутанная ситуация. Все эти ситуации как раз хорошо проживаются в терапии со мной.',
+  'Мой основной метод - это гештальт-терапия. Я её совмещаю с психоаналитической терапией и с коучингом. На сессиях ставлю много экспериментов, подмечаю и расспрашиваю, как вообще устроена ваша жизненная ситуация, что вы по этому поводу чувствуете, переживаете, помогаю разобраться, поставить какой-то живой эксперимент, чтобы попробовать что-то по-новому.',
+  'На первую сессию можно приходить без запроса, разберёмся, как вы дошли до такой жизни, чего хотите, и совместно определим цель работы. Скорее всего станет легче просто из-за того, что мы с вами поговорим, потому что легче становится в присутствии другого человека, особенно если ситуация тяжёлая.',
+  'Про счастье я думаю, что классно вообще-то, когда в жизни есть свобода, когда можно вписываться куда-то, куда хочется, рисковать, совершать ошибки, уходить из плохих отношений или с плохой работы, или наоборот жить свою жизнь уязвимо, тепло, приближаться к близким. Все эти жизненные ситуации очень живые, и если есть достаточно свободы, то как раз в этот момент и обнаруживается счастье. А ему можно научиться. Вот, приходите.',
+];
+---
+
+<figure class="vc">
+  <div class="vc-frame" data-vc>
+    <video
+      class="vc-video"
+      preload="none"
+      playsinline
+      poster="/images/photo/videovizitka-poster.jpg"
+      width="1280"
+      height="720"
+      aria-label="Видеовизитка Валерия Карасаева"
+    >
+      <source src="/video/videovizitka.mp4" type="video/mp4" />
+      <track kind="subtitles" src="/video/videovizitka.vtt" srclang="ru" label="Русские субтитры" default />
+    </video>
+    <button class="vc-play" type="button">
+      <svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor" /></svg>
+      <span>Смотреть видео · 2:40</span>
+    </button>
+    <noscript><a class="vc-play" href="/video/videovizitka.mp4">Открыть видео · 2:40</a></noscript>
+  </div>
+  <figcaption class="vc-cap">
+    <span>{caption}</span>
+    <details class="vc-text">
+      <summary>Текст видео</summary>
+      <div class="vc-text-body">
+        {transcript.map((p) => <p>{p}</p>)}
+      </div>
+    </details>
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vc]').forEach((frame) => {
+    const video = frame.querySelector('video');
+    const button = frame.querySelector<HTMLButtonElement>('button.vc-play');
+    if (!video || !button) return;
+    button.addEventListener('click', () => {
+      frame.classList.add('is-on');
+      video.controls = true;
+      video.play();
+      video.focus();
+    });
+  });
+</script>
+
+<style>
+  .vc { display: grid; gap: 12px; margin: 0; min-width: 0; }
+  .vc-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #0b0b0d; }
+  .vc-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .vc-play { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 22px 8px 20px; border: 0; border-radius: var(--radius); background: var(--gold); color: #0e0e10; font: 500 0.875rem/1.3 'Jost', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; cursor: pointer; box-shadow: 0 6px 22px rgba(14, 14, 16, 0.35); transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.15s cubic-bezier(0.16, 1, 0.3, 1); }
+  .vc-play:hover { background: var(--gold2); }
+  .vc-play:active { transform: translateY(1px); }
+  .vc-frame.is-on .vc-play { display: none; }
+  .vc-cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; font-size: var(--t-meta, 0.875rem); line-height: 1.4; color: var(--quiet, #a09c94); }
+  .vc-text[open] { flex: 1 1 100%; }
+  .vc-text summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; color: var(--gold); font-weight: 500; letter-spacing: 0.02em; text-decoration: underline; text-decoration-color: rgba(201, 169, 110, 0.5); text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  .vc-text summary::-webkit-details-marker { display: none; }
+  .vc-text summary:hover { color: var(--gold2); }
+  .vc-text-body { display: grid; gap: 0.9em; padding-top: 8px; font-size: 1rem; line-height: 1.6; color: var(--body, #cfcbc2); }
+  @media (max-width: 479px) {
+    .vc-play { left: 12px; bottom: 12px; min-height: 48px; padding-inline: 16px; letter-spacing: 0.06em; }
+  }
+</style>

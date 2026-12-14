@@ -1,99 +1,327 @@
 ---
-// /about/ (T4): человеческий рассказ. ДРАФТ, собран ИИ из мастер-документа (6.6)
-// и профилей соцсетей - на правку Валерию.
+// /about/ (редакция 12.2026): страница «Обо мне».
+// Вёрстка целиком на системе библиотеки (library.css). Первый экран и строка фактов - блок лендингов
+// направлений (direction.css). Одна сетка на всю страницу: заголовок раздела слева (280), содержание
+// справа, один поток сверху вниз. Формы только библиотечные: вводный текст, строки «термин - пояснение»
+// (хронология и образование), плашки-ссылки, светлая карточка действия. Картинка или видео стоит первой
+// в правой колонке. Широкие кадры 16:7 кадрирует автор, страница их не обрезает.
+// Порядок: первый экран, кто я сейчас, какой я в работе (видео), путь по годам (кадр у камина), живой
+// человек (два кадра), образование (три диплома), что я делаю (две пары плашек), светлая карточка записи.
+// Тексты правятся в слепке текстов на Диске («06 Слепок текстов / RU / Обо мне»), не в коде.
 import Page from '../../layouts/Page.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import { site } from '../../data/site';
+import { typograf } from '../../utils/typograf';
+import '../../styles/direction.css';
+import '../../styles/library.css';
+
+const t = typograf;
+const facts = [
+  ['С 2014 года', 'в частной практике'],
+  ['2 500+ часов', 'подготовки, терапии и супервизии'],
+  ['12 лет', 'собственной терапии'],
+  ['17 лет', 'в международном бизнесе'],
+];
+
+const pathLead = 'В психологию я пришёл из собственных трудностей. Я тревожный человек, и работать с проектами, с неизвестностью, в матричных международных структурах и без чётких полномочий было жутко сложно. У меня дёргался левый, а потом и правый глаз. Так началась моя личная терапия.';
+const path = [
+  { year: '2012', text: 'Мне было 26, я руководил сервисными операциями, карьера шла вверх, денег хватало, всё было по плану. И при этом внутри нарастало ощущение, что пора что-то менять. Я пришёл на трансформационные тренинги, а потом сам стал вести лидерские программы. Это был первый опыт такой работы с людьми.' },
+  { year: '2014', text: 'Начал набирать индивидуальную практику. Учился в Erickson International и работал с клиентами по вечерам: индивидуальный, семейный и командный коучинг. Многие клиенты до сих пор знают меня именно как коуча.' },
+  { year: '2015', text: 'Поступил в магистратуру ВШЭ по психоанализу. На первой лекции декан сказал: «В психоанализ нужно влюбиться». И я влюбился. Внутренний театр, повторяющиеся сценарии, то, что трудно признать и куда не хочется смотреть, - эта оптика осталась со мной.' },
+  { year: '2017', text: 'Параллельно с магистратурой пришёл в Московский Гештальт Институт. Четыре года учёбы. Если психоанализ научил меня видеть сценарии, то гештальт научил быть в контакте здесь и сейчас: замечать, что происходит в теле, в голосе, в паузе. Это стало основой моей практики.' },
+  { year: 'Все эти годы', text: 'я продолжал работать в международных корпорациях, на руководящих позициях. Давление, в котором живут руководители, мне объяснять не нужно: я в этом был и жил. В какой-то момент понял, что в бизнесе реализовал те цели, которые ставил перед собой, и для меня стало важнее сосредоточиться на психологии. Подробнее - на странице <a href="/business/">«Опыт в бизнесе»</a>.' },
+  { year: '2025', text: 'Уволился и полностью ушёл в психологию. Было страшно, но интересно. Сейчас занимаюсь только этим: веду личную терапию, группы и супервизию.' },
+];
+
+const education = [
+  ['Психология', 'Магистр психологии, НИУ ВШЭ, 2015-2018: «Психоанализ и психоаналитическое консультирование».'],
+  ['Гештальт-терапия', 'Московский Гештальт Институт, первая и вторая ступени: четырёхлетняя программа, 733 часа, 2017-2021.'],
+  ['Групповой анализ', 'Московский институт группового анализа: годовой курс, <span class="ab-nw">2017-2018</span>.'],
+  ['Коучинг', 'Erickson International, профессиональный коуч, аккредитация ICF, 2014-2015.'],
+  ['Специализации', 'Клиническая работа в гештальт-терапии. Нарциссизм и уязвимость. Травма и ПТСР.'],
+  ['Учусь сейчас', 'Третья ступень МГИ: супервизия и ведение групп. Переподготовка по клинической психологии, МИП.'],
+  ['Терапия и супервизия', 'Личная терапия: больше 1 000 часов. Терапевтическая группа: 400 часов. Супервизия: больше 450 часов.'],
+];
+
+// Три диплома первыми в разделе образования (мысль Валерия 14.12.2026: разбавить таблицу визуалом).
+// Те же превью и та же обработка, что на /credentials/ (4:3, верх листа, saturate .9), все ведут туда.
+const diplomas = [
+  { slug: 'hse-diploma-ru', cap: 'ВШЭ, магистр', alt: 'Диплом магистра психологии, НИУ ВШЭ' },
+  { slug: 'mgi-gestalt-level-ii', cap: 'МГИ, гештальт-терапевт', alt: 'Сертификат гештальт-терапевта, Московский Гештальт Институт, вторая ступень' },
+  { slug: 'erickson-professional-coach', cap: 'Erickson, коуч ICF', alt: 'Сертификат профессионального коуча, Erickson International' },
+];
+
+// «Что я делаю»: две пары плашек, подпись «для клиентов» и «для коллег» стоит один раз над парой
+// (Валерий 13.12.2026: одна и та же подпись в двух плашках подряд выглядит глупо).
+const more = [
+  { meta: 'Для клиентов', cards: [
+    { href: '/therapy/', title: 'Индивидуальная терапия', text: 'Кризисы, переходы, сложные решения.' },
+    { href: '/groups/', title: 'Терапевтические группы', text: 'Там, где трудности с другими видны прямо в контакте.' },
+  ] },
+  { meta: 'Для коллег', cards: [
+    { href: '/supervision/', title: 'Супервизия', text: 'Случаи и развитие практики.' },
+    { href: '/library/', title: 'Профессиональная библиотека', text: 'Теория и практика гештальт-терапии.' },
+  ] },
+];
+const channel = site.channels[0];
 ---
 
 <Page
-  title="Обо мне · Валерий Карасаев"
-  description="Из инженера и руководителя - в психологи. Бизнес, Европа, выгорание, собственная терапия и переход в практику. Не резюме, а честная история."
+  title="Обо мне · Валерий Карасаев, психолог и гештальт-терапевт"
+  description="Валерий Карасаев: психолог и гештальт-терапевт, в практике с 2014 года. Магистр психологии ВШЭ, Московский Гештальт Институт, 12 лет собственной терапии, 17 лет в международном бизнесе. Какой я в работе, путь в профессию и образование."
+  wide={true}
+  hideCta={true}
 >
-  <div class="page-head">
-    <div class="kicker">Обо мне</div>
-    <h1 class="page-title">Из инженера - в психолога. И нет, это не кризис среднего возраста</h1>
-    <p class="lead">
-      С самого начала меня интересовали люди. Не процессы, не бюджеты, и не KPI -
-      а то, что происходит с человеком, когда он принимает решения, боится,
-      сопротивляется, проходит кризисы и собирается заново.
-    </p>
+  <div class="d9 lib-top">
+    <header class="d9-hero ab-hero">
+      <picture>
+        <source media="(min-width: 900px)" srcset="/images/photo/about-hero-wide.jpg" width="2240" height="1024" />
+        <img class="d9-hero-photo" src="/images/photo/home-hero.jpg" alt="Валерий Карасаев" width="1000" height="1100" fetchpriority="high" />
+      </picture>
+      <div class="d9-hero-copy d9-rise">
+        <p class="d9-meta">Обо мне</p>
+        <h1 class="d9-display"><span>Думаю, что я тёплый</span> <span>и&nbsp;любознательный терапевт</span></h1>
+        <p class="d9-hero-sub">Специализируюсь на&nbsp;кризисах и&nbsp;переходах: выгорание, развод, иммиграция и&nbsp;потеря смысла.</p>
+        <div class="d9-hero-cta">
+          <a class="d9-btn" href={site.telegram}>Написать мне</a>
+          <p class="d9-hero-who">{site.name} · психолог, гештальт-терапевт</p>
+        </div>
+      </div>
+    </header>
+    <dl class="d9-facts" aria-label="Коротко обо мне">
+      {facts.map(([value, label]) => (<div><dt set:html={t(value)} /><dd>{label}</dd></div>))}
+    </dl>
   </div>
 
-  <div class="prose">
-    <div class="photo-band">
-      <img src="/images/photo/about-today.jpg" alt="Валерий Карасаев в рабочем кабинете" />
-    </div>
+  <article class="lib ab">
+    <section class="l-sec l-band" aria-label="Чем я занимаюсь сейчас">
+      <div class="l-rail l-split">
+        <div><h2 class="l-h2" set:html={t('Не всё. Не сразу. Не в одиночку.')} /></div>
+        <div>
+          <p class="l-lead" set:html={t('Мой основной подход - гештальт-терапия, но мне также помогают психоаналитическое мышление и опыт коучинга. Работаю на русском и английском, онлайн и очно в Москве. Для коллег веду супервизию.')} />
+          <p class="l-lead" set:html={t('До того как полностью уйти в практику, 17 лет руководил проектами в международном бизнесе: Abbott, BMW, Bosch, команды до 300 человек в 30 странах.')} />
+          <p class="l-lead" set:html={t('Кризисы, с которыми ко мне приходят, я знаю не только по книгам: развод, иммиграция, выгорание и смена профессии были и в моей жизни.')} />
+          <p class="ab-links">
+            <a class="l-link" href="/therapy/">Как устроена терапия</a>
+            <a class="l-link" href={site.telegramFreeCall}>Бесплатное знакомство, {site.intro.minutes} минут</a>
+          </p>
+        </div>
+      </div>
+    </section>
 
-    <h2>Как все началось</h2>
-    <p>
-      Все началось в 2012 году. Мне было 26, я руководил сервисными операциями, карьера шла вверх,
-      денег хватало, все было по плану. И при этом внутри нарастало ощущение, что пора что-то менять.
-      Я пришел на трансформационные тренинги, прошел все, что можно, а потом сам стал вести лидерские
-      программы. Это был мой первый опыт психологической практики.
-    </p>
-    <p>
-      После - я захотел разобраться в индивидуальной работе - и пришел на программу Erickson International.
-      250+ часов, сертификация. С этого момента я начал практиковать как коуч: индивидуально,
-      с командами, с семьями. Многие клиенты знают меня именно так.
-    </p>
+    <section class="l-sec" id="manner" aria-labelledby="manner-title">
+      <div class="l-rail l-split">
+        <div><h2 class="l-h2" id="manner-title">Какой я в&nbsp;работе</h2></div>
+        <div>
+          <div class="ab-video"><VideoCard /></div>
+          <p class="l-lead" set:html={t('Люблю вместе разбираться, как устроена человеческая сложность: замечать повторяющиеся истории, противоречия, чувства и то, что обычно остаётся незамеченным. Могу сопереживать, смеяться, задавать неудобные вопросы и прямо говорить о том, что вижу.')} />
+          <p class="l-lead" set:html={t('Коллеги говорят, что я «больше папа, чем мама»: это значит, что если вы полезете на дерево, то я скорее проверю, что вы не разобьёте голову, а в остальном - точно поддержу.')} />
+          <p class="l-lead" set:html={t('Мне важно, чтобы в работе можно было говорить прямо, не изображать правильного клиента и не соглашаться со мной автоматически. Со мной можно плакать, смеяться и злиться - быть «хорошим» совершенно не обязательно.')} />
+          <p class="ab-say" set:html={t('Хороший результат терапии для меня - когда человек обнаруживает, что теперь можно поступать иначе. Хорошая жизнь та, которая - своя.')} />
+          <p class="ab-act"><a class="l-btn ab-line" href={site.telegramFreeCall}>Бесплатное знакомство, {site.intro.minutes} минут</a></p>
+        </div>
+      </div>
+    </section>
 
-    <h2>Психоанализ и гештальт</h2>
-    <p>
-      Но коучинг оказался дверью, за которой было большее. В 2015 году я поступил в магистратуру
-      ВШЭ - «Психоанализ и психоаналитическое консультирование». На первой лекции декан сказал:
-      «В психоанализ нужно влюбиться». И я влюбился. Там я узнал про внутренний театр и про то,
-      что правда - "в грязи, там, куда не хочется смотреть".
-    </p>
-    <p>
-      В 2017 году, параллельно с магистратурой, я пришел в Московский Гештальт Институт (МГИ). Четыре года,
-      733 часа теории и практики. И если психоанализ научил меня видеть сценарии, то гештальт научил быть в контакте -
-      здесь и сейчас,- замечать, что происходит в теле, в голосе, в паузе. Это стало основой моей практики.
-      В этом методе я учусь до сих пор. 
-    </p>
+    <section class="l-sec l-band" id="path" aria-labelledby="path-title">
+      <div class="l-rail l-split">
+        <div><h2 class="l-h2" id="path-title">Как я пришёл в&nbsp;психологию</h2></div>
+        <div>
+          <figure class="ab-shot"><img src="/images/photo/about-fireside-profile.jpg" alt="Валерий Карасаев у камина, в профиль" width="1548" height="677" loading="lazy" /></figure>
+          <p class="l-lead" set:html={t(pathLead)} />
+          <dl class="l-kinds ab-time">
+            {path.map((row) => (
+              <>
+                <dt>{row.year}</dt>
+                <dd set:html={t(row.text)} />
+              </>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
 
-    <h2>Своя терапия</h2>
-    <p>
-      Я считаю, что терапевт обязан проходить собственную терапию. Я в ней 12 лет - больше 1 000 часов.
-      За этим - реальная проработка: развод, иммиграция, выгорание, кризис идентичности, мужская уязвимость.
-      Все это я принес в кабинет своего терапевта и прожил. Не как упражнение, а как необходимость.
-      И это определяет, как я слышу то, что мне говорят.
-    </p>
+    <section class="l-sec" id="life" aria-labelledby="life-title">
+      <div class="l-rail l-split">
+        <div><h2 class="l-h2" id="life-title">Живой человек</h2></div>
+        <div>
+          <div class="ab-photos">
+            <figure>
+              <img src="/images/photo/about-guitar.jpg" alt="Валерий с гитарой" width="1041" height="1200" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="/images/photo/about-camino.jpg" alt="Валерий сидит на столбе с отметкой нулевого километра у океана" width="900" height="1200" loading="lazy" />
+              <figcaption>Камино, нулевой километр</figcaption>
+            </figure>
+          </div>
+          <p class="l-lead" set:html={t('У меня двое детей: сын и дочь, я провожу с ними много времени. Кормлю их «папской яичницей» - с творогом, курицей и помидорами.')} />
+          <p class="l-lead" set:html={t('Дома две гитары и укулеле: играю с 12 лет, люблю блюз, пою. Когда грустно - беру гитару и пою себе что-то тёплое.')} />
+          <p class="l-lead" set:html={t('Больше десяти лет прожил в иммиграции, потом вернулся в Москву. Продал машину и прошёл пешком по Камино-де-Сантьяго: 400 километров и стёртые пятки. Поднимался на Эльбрус, купался в Ганге, прыгал с парашютом. Люблю море, горы, религии, культуры и кино. И посмеяться - в том числе над собой.')} />
+          <p class="ab-links">
+            <a class="l-link" href={site.telegram}>Написать мне</a>
+            <a class="l-link" href={site.telegramFreeCall}>Бесплатное знакомство, {site.intro.minutes} минут</a>
+          </p>
+        </div>
+      </div>
+    </section>
 
-    <h2>Параллельная жизнь: бизнес</h2>
-    <p>
-      Все это время я продолжал работать в международных корпорациях. 17 лет на руководящих позициях -
-      Abbott, BMW, Bosch, 30 стран, команды до 300 человек. Я понимаю давление, в котором живут
-      руководители. Мне не нужно это объяснять - я в этом был, жил, и добился успеха. А потом понял, что мне достаточно:
-      карьерные цели реализованы, дальше на этом пути я себя не вижу. В 2025 году я завершил
-      корпоративную карьеру и полностью перешел в практику.
-      Подробнее - на странице <a href="/business/">«Опыт в бизнесе»</a>.
-    </p>
+    <section class="l-sec l-band" id="education" aria-labelledby="education-title">
+      <div class="l-rail l-split">
+        <div><h2 class="l-h2" id="education-title">Образование и&nbsp;подготовка</h2></div>
+        <div>
+          <div class="ab-dips">
+            {diplomas.map((d) => (
+              <a href="/credentials/" aria-label={d.alt}>
+                <img src={`/certificates/preview/${d.slug}.jpg`} alt={d.alt} width="800" height="600" loading="lazy" />
+                <span>{d.cap}</span>
+              </a>
+            ))}
+          </div>
+          <dl class="l-kinds">
+            {education.map(([key, value]) => (
+              <>
+                <dt>{key}</dt>
+                <dd set:html={t(value)} />
+              </>
+            ))}
+          </dl>
+          <p class="l-lead" set:html={t('Я считаю, что терапевт обязан проходить собственную терапию. Я в ней 12 лет.')} />
+          <p class="l-lead" set:html={t('Свои кризисы я принёс в кабинет своего терапевта и прожил. Не как упражнение, а как необходимость. И это определяет, как я слышу то, что мне говорят.')} />
+          <p class="ab-links">
+            <a class="l-link" href="/credentials/">Образование: дипломы и сертификаты</a>
+          </p>
+        </div>
+      </div>
+    </section>
 
-    <div class="photo-band">
-      <img src="/images/photo/about-camino.jpg" alt="Камино-де-Сантьяго, нулевой километр" />
-      <div class="photo-caption">Камино-де-Сантьяго. 400 км пешком, km 0,000</div>
-    </div>
+    <section class="l-sec" id="more" aria-labelledby="more-title">
+      <div class="l-rail l-split">
+        <div><h2 class="l-h2" id="more-title">Что я делаю</h2></div>
+        <div>
+          {more.map((group) => (
+            <div class="ab-group">
+              <h3 class="l-eyebrow">{group.meta}</h3>
+              <div class="l-cards ab-more">
+                {group.cards.map((card) => (
+                  <a class="l-card" href={card.href}>
+                    <div class="l-tx">
+                      <h4><Fragment set:html={t(card.title)} />&nbsp;<span aria-hidden="true">→</span></h4>
+                      <p set:html={t(card.text)} />
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p class="l-lead" set:html={t(`Более личное я пишу в Telegram, в канале <a href="${channel.url}" target="_blank" rel="noopener">«Валера. Вслух»</a>. Статьи о кризисах и переходах - в <a href="/blog/">блоге</a>.`)} />
+        </div>
+      </div>
+    </section>
 
-    <h2>Живой человек</h2>
-    <p>
-      У меня двое детей, - я провожу с ними много времени. Дома две гитары и одна укулеле - играю с 12 лет. 
-      Когда грустно, - беру гитару и пою себе что-то теплое. Прошел Камино-де-Сантьяго, поднимался
-      на Эльбрус, купался в Ганге, прыгал с парашютом. Люблю религии, культуры и кино.
-    </p>
-    <p>
-      Коллеги говорят, что я «больше папа, чем мама» и похож на морячка.
-      Я сам думаю - что теплый и с юмором. Но не спорю.
-    </p>
+    <section class="l-sec" id="start" aria-labelledby="start-title">
+      <div class="l-rail">
+        <div class="l-cta">
+          <div>
+            <h2 id="start-title">Первый шаг - просто написать</h2>
+            <p set:html={t(`Задать вопрос, договориться о бесплатном знакомстве на ${site.intro.minutes} минут или сразу записаться на сессию.`)} />
+            <div class="ab-two">
+              <a class="l-btn dark" href={site.telegram}>Написать в Telegram</a>
+              <a class="l-btn ab-ghost" href={site.telegramFreeCall}>Бесплатное знакомство, {site.intro.minutes} минут</a>
+            </div>
+            <p class="ab-mail">Или на почту: <a class="l-link" href={'mailto:' + site.email}>{site.email}</a></p>
+          </div>
+          <dl class="l-terms">
+            <div><dt>Сессия</dt><dd set:html={t(site.session.durationShort)} /></div>
+            <div><dt>Стоимость</dt><dd set:html={t(`${site.session.priceRub} / ${site.session.priceEur}`)} /></div>
+            <div><dt>Формат</dt><dd>Онлайн или очно в Москве</dd></div>
+            <div><dt>Знакомство</dt><dd set:html={t(`${site.intro.minutes} минут, бесплатно`)} /></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </article>
 
-    <div class="photo-band">
-      <img src="/images/photo/about-guitar.jpg" alt="Валерий с гитарой" />
-    </div>
-
-    <h2>Сегодня</h2>
-    <p>
-      Сегодня я гештальт-терапевт с психоаналитическим мышлением и коучинговой базой. Практика
-      с 2014 года. Специализируюсь на кризисах и переходах: выгорание, развод, иммиграция, потеря
-      смысла, одиночество руководителя. Работаю на русском и английском, онлайн и очно в Москве.
-    </p>
-    <p>Я не обещаю, что будет быстро. Но обещаю - будет честно.</p>
-  </div>
+  <style>
+    .l-cta .ab-mail { margin: 18px 0 0; font-size: 16px; }
+    .l-cta .ab-mail .l-link { padding: 0 0 3px; }
+    /* Только эта страница. Всё, чего нет в library.css. Кегли только библиотечные: 34 заголовок, 24 строка,
+       22 термин, 17 текст, 14 служебное. Правила те же, что на /therapy/. */
+    .ab-hero picture { display: contents; }
+    .ab-hero picture source { display: none; }
+    .ab .l-h2 { text-wrap: balance; }
+    .ab .l-lead { text-wrap: pretty; }
+    .ab .l-lead:last-child { margin-bottom: 0; }
+    /* ссылки внутри текста: в библиотеке ссылка наследует цвет текста, здесь она золотая */
+    .ab :global(.l-lead a), .ab :global(.l-kinds dd a) { color: var(--gold); border-bottom: 1px solid rgba(201, 169, 110, .4); transition: color .2s; }
+    .ab :global(.l-lead a:hover), .ab :global(.l-kinds dd a:hover) { color: var(--gold2); }
+    /* итог раздела: кегль строк библиотеки */
+    .ab-say { margin-top: 28px; font: 500 24px/1.3 'Cormorant Garamond', serif; color: var(--gold2); text-wrap: balance; }
+    /* ряд ссылок под текстом раздела */
+    .ab-links { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 26px; }
+    .ab-links .l-link { display: inline-block; padding: 9px 0 5px; color: var(--gold); transition: color .2s; }
+    .ab-links .l-link:hover { color: var(--gold2); }
+    .ab-video { margin-bottom: 28px; }
+    /* широкий кадр первым в колонке: файл 16:7, кадрировал Валерий, страница его не обрезает */
+    .ab-shot { margin: 0 0 28px; border-radius: var(--radius, 12px); overflow: hidden; }
+    .ab-shot img { display: block; width: 100%; height: auto; filter: saturate(0.9); }
+    /* контурная кнопка знакомства на тёмном: та же, что на /therapy/ */
+    .l-btn.ab-line { background: none; box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold) !important; transition: background .2s; }
+    .l-btn.ab-line:hover { background: rgba(201, 169, 110, .14); }
+    .ab-act { margin-top: 28px; }
+    /* три диплома: плитки как на /credentials/, подпись как у личных кадров */
+    .ab-dips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 28px; }
+    .ab-dips a { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--radius, 12px); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+    .ab-dips img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top; filter: saturate(0.9) brightness(0.9); transition: filter .2s; }
+    .ab-dips a:hover img { filter: saturate(0.9) brightness(1); }
+    .ab-dips span { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 10px; font: 400 14px/1.35 'Jost'; color: var(--tx); background: linear-gradient(180deg, rgba(14, 14, 16, 0), rgba(14, 14, 16, .82)); }
+    .ab .ab-dips + .l-kinds { margin-top: 0; }
+    .ab :global(.vc-text-body) { font-size: 17px; }
+    /* строки «термин - пояснение»: первым в разделе стоят без верхнего отступа, текст после них - с отступом */
+    .ab .l-kinds:first-child { margin-top: 0; }
+    .ab .l-kinds dt { padding-right: 16px; }
+    .ab .l-kinds + .l-lead { margin-top: 28px; }
+    /* хронология: та же форма и та же колонка 220, что у образования; цифры года в рост строки */
+    .ab-time dt { font-variant-numeric: lining-nums; }
+    .ab :global(.ab-nw) { white-space: nowrap; }
+    /* два личных кадра одного размера */
+    .ab-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-bottom: 28px; }
+    .ab-photos figure { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius, 12px); overflow: hidden; }
+    .ab-photos img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 22%; }
+    .ab-photos figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 16px 12px; font: 400 14px/1.4 'Jost'; color: var(--tx); background: linear-gradient(180deg, rgba(14, 14, 16, 0), rgba(14, 14, 16, .78)); }
+    /* плашки-ссылки: две пары одного размера, подпись группы над парой */
+    .ab-more { grid-auto-rows: 1fr; }
+    .ab-group + .ab-group { margin-top: 36px; }
+    .ab-group > .l-eyebrow { margin: 0 0 14px; }
+    .ab-group + .l-lead { margin-top: 28px; }
+    .ab-more .l-card h4 { font: 500 24px/1.18 'Cormorant Garamond', serif; margin: 0 0 10px; }
+    .ab-more .l-card h4 span { color: var(--gold); }
+    /* светлая карточка: две кнопки одной ширины друг под другом */
+    .ab-two { display: inline-grid; gap: 12px; max-width: 100%; }
+    .ab-two .l-btn { text-align: center; transition: background .2s; }
+    .ab-ghost { background: none; box-shadow: inset 0 0 0 1px rgba(20, 20, 22, .6); }
+    .ab-ghost:hover { background: rgba(20, 20, 22, .07); }
+    @media (max-width: 600px) {
+      .ab-say { font-size: 22px; }
+      .ab-photos { gap: 12px; }
+      .ab-dips { gap: 8px; }
+      .ab-dips span { padding: 22px 8px 7px; font-size: 12px; }
+      .ab-act .l-btn { display: block; text-align: center; }
+      .ab-more { grid-auto-rows: auto; }
+      .ab-more .l-card h4 { font-size: 22px; }
+      .ab-two { display: grid; }
+    }
+    @media (min-width: 900px) {
+      .ab-hero.d9-hero { min-height: clamp(520px, min(calc(100dvh - 68px - 112px), 56vw), 880px); }
+      .ab-hero .d9-hero-photo { object-position: 100% 20%; }
+      .ab-hero.d9-hero::after { background: linear-gradient(90deg, rgba(14, 14, 16, 0.94) 0%, rgba(14, 14, 16, 0.86) 30%, rgba(14, 14, 16, 0.55) 46%, rgba(14, 14, 16, 0.14) 58%, rgba(14, 14, 16, 0) 66%); }
+      .ab-hero.d9-hero .d9-display { max-width: 11.5em; font-size: clamp(2.375rem, 3.9vw, 3.5rem); }
+      .ab-hero .d9-hero-sub { max-width: 25em; }
+    }
+    @media (max-width: 899px) {
+      .ab-hero { --ph: clamp(300px, 80vw, 480px); }
+      .ab-hero .d9-hero-photo { height: var(--ph); object-position: 50% 12%; }
+      .ab-hero.d9-hero::after { background: linear-gradient(180deg, rgba(14, 14, 16, 0) calc(var(--ph) - 150px), rgba(14, 14, 16, 0.9) calc(var(--ph) - 40px), #0e0e10 var(--ph)); }
+      .ab-hero .d9-hero-copy { padding-top: calc(var(--ph) - 26px); gap: 18px; }
+    }
+  </style>
 </Page>
