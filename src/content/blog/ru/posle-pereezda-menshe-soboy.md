@@ -4,7 +4,7 @@ description: "Когда-то вы умели рассмешить целый с
 date: 2026-12-22
 lang: ru
 format: analysis
-tags: ["быть собой", "изменения"]
+tags: ["иммиграция", "быть собой", "изменения"]
 slug: posle-pereezda-menshe-soboy
 cover: /images/cover/posle-pereezda-menshe-soboy.jpg
 source_channel: original

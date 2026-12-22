@@ -4,7 +4,7 @@ description: "Приезжаете к друзьям и наконец чувс�
 date: 2026-12-22
 lang: ru
 format: analysis
-tags: ["дорога", "переходы"]
+tags: ["иммиграция", "дорога", "переходы"]
 slug: ya-nigde-ne-doma
 cover: /images/cover/ya-nigde-ne-doma.jpg
 source_channel: original
