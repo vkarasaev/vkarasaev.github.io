@@ -1,3 +1,4 @@
+import responsivePhotos from './src/plugins/responsivePhotos.mjs';
 import oneHeading from './src/plugins/oneHeading.mjs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
@@ -46,6 +47,7 @@ export default defineConfig({
       filter: (page) => !isDraftUrl(page) && !page.includes('/premium/') && !page.includes('/soprovozhdenie/') && !page.includes('/diagnostika/') && !page.includes('/lp/') && !page.includes('/home/') && !page.includes('/sos/') && !page.includes('/oferta/') && !page.includes('-a/') && !page.includes('-b/'),
     }),
     dropDraftPages,
+    responsivePhotos,
   ],
   markdown: {
     remarkPlugins: [remarkArticleToc, oneHeading],

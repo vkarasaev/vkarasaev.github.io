@@ -4,7 +4,7 @@ description: "В задаче руководителя заложен конфл
 date: 2026-12-22
 lang: ru
 format: analysis
-tags: ["кризисы","выбор","изменения"]
+tags: ["руководство", "кризисы","выбор","изменения"]
 slug: trevoga-rukovoditelya
 cover: /images/cover/trevoga-rukovoditelya.webp
 source_channel: original

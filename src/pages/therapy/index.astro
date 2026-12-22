@@ -171,8 +171,8 @@ const faq = [
   <div class="d9 lib-top">
     <header class="d9-hero tp-hero">
       <picture>
-        <source media="(min-width: 900px)" srcset="/images/photo/therapy-hero-wide.jpg" width="2240" height="1024" />
-        <img class="d9-hero-photo" src="/images/photo/therapy-hero-m.jpg" alt="Валерий Карасаев" width="1120" height="1024" fetchpriority="high" />
+        <source media="(min-width: 640px)" srcset="/images/photo/therapy-hero-wide.jpg" width="2049" height="1220" />
+        <img class="d9-hero-photo" src="/images/photo/therapy-hero-m.jpg" alt="Валерий Карасаев" width="1150" height="1085" fetchpriority="high" />
       </picture>
       <div class="d9-hero-copy d9-rise">
         <p class="d9-meta">Индивидуальная терапия</p>
@@ -372,10 +372,6 @@ const faq = [
   </article>
 
   <style>
-    /* Только эта страница. Первый экран: широкий холст, человек справа, затемнение под текст заложено в файл.
-       Заголовок в две строки: кегль чуть меньше общего (как на «Обо мне»), чтобы строка не доходила до лица. */
-    .tp-hero picture { display: contents; }
-    .tp-hero picture source { display: none; }
     /* Всё, чего нет в library.css. Кегли только библиотечные: 34 заголовок, 24 строка, 17 текст, 14 служебное. */
     .tp .l-h2 { text-wrap: balance; }
     .tp .l-lead { text-wrap: pretty; }
@@ -438,19 +434,35 @@ const faq = [
       .tp-can-list { font-size: 22px; }
       .tp-two { display: grid; }
     }
+    .tp-hero { background: #0e0e10; }
     .tp-hero .d9-hero-photo { filter: saturate(0.9); }
     .tp-hero .d9-hero-copy { gap: 24px; }
+    /* Компьютер: слева ровный тёмный фон под текст, фото начинается сразу за заголовком и открыто полностью уже у лица. */
+    .tp-hero picture { display: contents; }
+    .tp-hero picture source { display: none; }
     @media (min-width: 900px) {
       .tp-hero.d9-hero { min-height: clamp(520px, min(calc(100dvh - 68px - 112px), 56vw), 880px); }
-      .tp-hero .d9-hero-photo { object-position: 100% 100%; }
-      .tp-hero.d9-hero::after { background: linear-gradient(90deg, rgba(14, 14, 16, 0.92) 0%, rgba(14, 14, 16, 0.84) 30%, rgba(14, 14, 16, 0.62) 45%, rgba(14, 14, 16, 0.3) 53%, rgba(14, 14, 16, 0.08) 60%, rgba(14, 14, 16, 0) 66%); }
+      .tp-hero .d9-hero-photo {
+        object-position: 50% 38%;
+        mask-image: linear-gradient(90deg, transparent 45%, rgba(0,0,0,.12) 48%, rgba(0,0,0,.5) 51.5%, rgba(0,0,0,.88) 55%, black 57%);
+      }
+      .tp-hero.d9-hero::after { background: none; }
       .tp-hero.d9-hero .d9-display { max-width: none; font-size: clamp(2.375rem, 3.6vw, 2.75rem); }
     }
+    @media (min-width: 2000px) {
+      /* очень широкий экран: кадр больше не растёт, иначе лицо не помещается по высоте */
+      .tp-hero .d9-hero-photo { left: auto; width: 2000px; }
+    }
     @media (max-width: 899px) {
-      .tp-hero { --ph: clamp(300px, 80vw, 480px); }
-      .tp-hero .d9-hero-photo { height: var(--ph); object-position: 100% 60%; }
-      .tp-hero.d9-hero::after { background: linear-gradient(180deg, rgba(14, 14, 16, 0) calc(var(--ph) - 150px), rgba(14, 14, 16, 0.9) calc(var(--ph) - 40px), #0e0e10 var(--ph)); }
-      .tp-hero .d9-hero-copy { padding-top: calc(var(--ph) - 26px); gap: 18px; }
+      /* высота фото считается от ширины: борода и воротник целиком выше текста */
+      .tp-hero { --ph: 82vw; --fade: 13vw; }
+      .tp-hero .d9-hero-photo { height: var(--ph); object-position: 50% 0; }
+      .tp-hero.d9-hero::after { background: linear-gradient(180deg, transparent calc(var(--ph) - var(--fade)), rgba(14, 14, 16, 0.55) calc(var(--ph) - var(--fade) * 0.5), rgba(14, 14, 16, 0.92) calc(var(--ph) - var(--fade) * 0.14), #0e0e10 var(--ph)); }
+      .tp-hero .d9-hero-copy { padding-top: calc(var(--ph) - 18px); gap: 18px; }
+    }
+    @media (min-width: 640px) and (max-width: 899px) {
+      .tp-hero { --ph: 54vw; --fade: 9vw; }
+      .tp-hero .d9-hero-photo { object-position: 50% 45%; }
     }
   </style>
 </Page>

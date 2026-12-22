@@ -7,7 +7,7 @@ const {cycles}=Astro.props
   <summary><span><span class="cycle-heading" set:html={t(c.name)}/> <small>{c.count}</small></span></summary>
   <div class="inside">
     {c.href&&<a href={c.href} class="quiet">Открыть цикл</a>}
-    <ol>{c.items.map(it=><li><a href={it.href} class="chapter" set:html={t(it.title)}/></li>)}</ol>
+    <ol>{c.items.map(it=><li>{it.href ? <a href={it.href} class="chapter" set:html={t(it.title)}/> : <span class="future-title" set:html={t(it.title)}/>}</li>)}</ol>
   </div>
  </details>)}
 </div>

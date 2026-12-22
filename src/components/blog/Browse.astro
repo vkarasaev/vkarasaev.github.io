@@ -1,0 +1,29 @@
+---
+import {getCollection} from 'astro:content';
+import './archive.css';
+const {page=1,tag='',cycles=false}=Astro.props;
+const all=await getCollection('blog',({data})=>!data.draft && data.lang==='ru');
+const tags=[...new Set(all.flatMap(p=>p.data.tags))].sort((a,b)=>a.localeCompare(b,'ru'));
+---
+<header class="shelf">
+  <h1>{cycles?'Циклы':tag?tag[0].toUpperCase()+tag.slice(1):'Блог'}{page>1&&<small>Страница {page}</small>}</h1>
+  <nav aria-label="Разделы блога">
+    {(cycles || tag || page>1) && <a href="/blog/">Все статьи</a>}
+    {!cycles && <a href="/blog/format/series/">Циклы</a>}
+    <details class="browse-topics">
+      <summary>По темам</summary>
+      <div class="topics-list">
+        {tags.map(t=><a href={'/blog/tag/'+t+'/'} aria-current={tag===t?'page':undefined}>{t}</a>)}
+      </div>
+    </details>
+  </nav>
+</header>
+<script>
+  const toggle=document.querySelector<HTMLDetailsElement>('.browse-topics');
+  toggle?.addEventListener('keydown', (event)=>{
+    if (event.key === 'Escape' && toggle.open) {
+      toggle.open=false;
+      toggle.querySelector('summary')?.focus();
+    }
+  });
+</script>

@@ -214,7 +214,8 @@ const t = ru
         if (!started || typeof window.ym !== 'function') return;
         var link = el.closest('a[href]');
         if (!link) return;
-        var goal = goalFor(link.getAttribute('href') || '');
+        // Переход к услугам не является обращением и не попадает в общую цель contact_.
+        var goal = link.hasAttribute('data-reading-link') ? 'reading_to_practice' : goalFor(link.getAttribute('href') || '');
         if (!goal) return;
         window.ym(cfg.id, 'reachGoal', goal, {
           lang: cfg.lang,

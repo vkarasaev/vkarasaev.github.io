@@ -7,9 +7,20 @@ import Booking from './Booking.astro'
 import Letters from './Letters.astro'
 import Contents from './Contents.astro'
 import Piece from './Piece.astro'
+import { getCollection } from 'astro:content'
+import { getBlogSlug, getBlogHref } from '../../utils/blog'
+import topics from '../../data/newTopics.json'
+import './sections.css'
 const {page:x}=Astro.props
 const {photos:p,cards,cycles,letters}=await plates(x)
-import './sections.css'
+// Дополняем подборку только текстами выпуска, которых ещё нет среди карточек и глав.
+const shown = new Set([
+ ...cards.map(c => c.href),
+ ...cycles.flatMap(c => [c.href, ...c.items.map(i => i.href)])
+])
+const extra = (await getCollection('blog', ({data}) => !data.draft && data.lang === 'ru'))
+ .filter(p => (topics as Record<string,string>)[getBlogSlug(p)] === x.key && !shown.has(getBlogHref(p)))
+ .sort((a,b) => a.data.title.localeCompare(b.data.title,'ru'))
 ---
 <Folio page={x} kind="sections" photos={p}>
  <div class="narration">
@@ -41,7 +52,10 @@ import './sections.css'
  <section id="reading" class="section-row">
   <div><h2>Почитать по теме</h2><a href="/blog/" class="quiet">Все статьи</a></div>
   <Contents cycles={cycles}/>
-  <div class="articles" data-total={cards.length}>{cards.map(item=><Piece item={item}/>)}</div>
+  <div class="articles">{cards.map(item=><Piece item={item}/>)}</div>
+  {extra.length > 0 && <ul class="more-reading">
+   {extra.map(p => <li><a href={getBlogHref(p)}>{p.data.title}</a></li>)}
+  </ul>}
  </section>
  <section id="personal" class="section-row band">
   <Letters part="heading"/><div class="posts">{letters.map(post=><Letters post={post}/>)}</div>

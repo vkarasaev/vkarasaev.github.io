@@ -4,7 +4,7 @@ description: "Человек, который обещал вас защитит�
 date: 2026-12-22
 lang: ru
 format: analysis
-tags: ["увольнение", "отношения"]
+tags: ["руководство", "увольнение", "отношения"]
 slug: nachalnik-ne-roditel
 cover: /images/cover/nachalnik-ne-roditel.jpg
 source_channel: original

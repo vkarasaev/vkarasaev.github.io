@@ -1,8 +1,9 @@
 ---
 import {t} from './material'
 const {item}=Astro.props
+const Tag = item.href ? 'a' : 'article'
 ---
-<a href={item.href} class="piece">
+<Tag href={item.href} class:list={['piece',{future:!item.href}]}>
   <img width="840" height="560" src={item.cover} alt="" loading="lazy"/>
-  <span class="piece-title" set:html={t(item.title)}/>
-</a>
+  <span class="piece-title" set:html={t(item.cardTitle || item.title)}/>
+</Tag>

@@ -3,6 +3,8 @@
 
 // Длительности задаются только здесь. Страницы и лендинги читают эти числа:
 // в текстах страниц цифр минут быть не должно, иначе они снова разойдутся.
+const OFFICE_STREET = 'Волков переулок, 4';
+const OFFICE_NAME = 'Хорошее место';
 const INTRO_MIN = 15; // бесплатное знакомство, русская версия
 const INTRO_MIN_EN = 15; // бесплатное знакомство, английская версия
 const SESSION_MIN = 50; // стандартная сессия (как на Зигмунде)
@@ -41,7 +43,13 @@ export const site = {
     platformsProse: 'Google Meet или Яндекс Телемосте',
     offline: 'Москва, м. Краснопресненская', // Р2
     // Очный адрес (решение 19.11.2026)
-    offlineAddress: 'Волков переулок, 4, пространство «Хорошее место», м.\u00a0«Краснопресненская»',
+    office: {
+      street: OFFICE_STREET,
+      name: OFFICE_NAME,
+      entrance: 'Во двор через арку. Подъезд 1, этаж 2.',
+      map: 'https://yandex.ru/maps/213/moscow/house/volkov_pereulok_4/Z04YcwBkT0cDQFtvfXt3cHRjYg%3D%3D/',
+    },
+    offlineAddress: OFFICE_STREET + ', пространство «' + OFFICE_NAME + '», м.\u00a0«Краснопресненская»',
     // Отмена и перенос без оплаты: не позже чем за столько часов
     cancelHours: 24,
     schedule: 'Пн-Чт, 11:00-21:00 МСК',

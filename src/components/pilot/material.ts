@@ -1,7 +1,7 @@
 import common from './data/common.json'
 import type reference from './data/career.json'
 type Direction = Pick<typeof reference,'photos'|'posts'> & {
- articles: {name:string;slug:string;lead?:string;title:string}[]
+ articles: {name:string;slug:string;lead?:string;title:string;cardTitle?:string}[]
  series: {name:string; index?:{slug:string}|null;parts:{title:string;slug:string}[]}[]
 }
 import {picture} from '../layouts/finalPhotos'
@@ -17,7 +17,7 @@ export const shared={...common,terms:[
  ['Знакомство',site.intro.minutes+' минут бесплатно']
 ]}
 export const account=site
-export const contact=[['Написать в Telegram',site.telegram],['Сначала созвониться',site.telegramFreeCall]]
+export const contact=[['Записаться на сессию',site.telegramSession],['Сначала созвониться',site.telegramFreeCall]]
 export const profile=[['Обо мне','/about/'],['Опыт в бизнесе','/business/'],['Образование','/credentials/']]
 export const topicLinks=site.channels[0]
 export async function plates(x: Direction){
@@ -33,9 +33,9 @@ export async function plates(x: Direction){
  const href=(slug:string)=>posts.has(slug)?getBlogHref(posts.get(slug)!):undefined
  const cards=x.articles.map(a=>({...a,href:href(a.slug),cover:asset['../../assets/layouts/'+a.name]}))
  const cycles=x.series.map((c,i)=>{
-    const items=c.parts.filter(part=>posts.has(part.slug)).map(item=>({...item,href:href(item.slug)}))
+    const items=c.parts.map(item=>({...item,href:href(item.slug)}))
     return {name:c.name,id:'cycle-'+(i+1),count:count(items.length),href:c.index?href(c.index.slug):undefined,items}
  }).filter(c=>c.items.length>0)
- if(cards.some(c=>c.href&&!c.cover))throw Error('Проверить привязку обложек')
- return {photos,cards:cards.filter(c=>c.href),cycles,letters}
+ if(cards.some(c=>!c.cover))throw Error('Проверить привязку обложек')
+ return {photos,cards,cycles,letters}
 }

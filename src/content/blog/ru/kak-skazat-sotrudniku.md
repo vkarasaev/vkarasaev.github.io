@@ -4,7 +4,7 @@ description: "Вы полночи переделывали расчёт за с�
 date: 2026-12-22
 lang: ru
 format: analysis
-tags: ["границы", "отношения"]
+tags: ["руководство", "границы", "отношения"]
 slug: kak-skazat-sotrudniku
 cover: /images/cover/kak-skazat-sotrudniku.jpg
 source_channel: original

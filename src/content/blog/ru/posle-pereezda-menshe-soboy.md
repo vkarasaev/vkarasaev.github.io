@@ -1,10 +1,10 @@
 ---
-title: "После переезда я стал как будто менее собой"
+title: "До переезда я был душой компании"
 description: "Когда-то вы умели рассмешить целый стол. Теперь к концу обеда у вас наконец готова шутка. И как раз пора расходиться."
 date: 2026-12-22
 lang: ru
 format: analysis
-tags: ["быть собой", "изменения"]
+tags: ["иммиграция", "быть собой", "изменения"]
 slug: posle-pereezda-menshe-soboy
 cover: /images/cover/posle-pereezda-menshe-soboy.jpg
 source_channel: original

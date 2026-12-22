@@ -19,16 +19,12 @@
 .sections #author{border-top:1px solid var(--border);padding-top:var(--step)}
 .sections #reading .quiet{margin-top:12px}
 .sections .cycles summary>span{display:grid;flex:1;align-items:center;gap:12px;grid-template-columns:1fr auto}
-.sections #reading .articles{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;margin-top:38px}
+.sections #reading .articles{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px;margin-top:38px}
 .sections #reading .piece{gap:13px}
 .sections #reading .piece img{aspect-ratio:1.9}
-.sections .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.sections .letter{gap:10px;display:grid;align-content:start}
-.sections .posts img{aspect-ratio:1.33;margin-bottom:4px}
 .sections #personal+#contact{margin-top:0;border-top:none}
 @media(min-width:760px) and (max-width:950px){
  .sections{--alley:6.5%}
- .sections .posts img{aspect-ratio:1.12}
  .sections .timeline img{aspect-ratio:.96}
 }
 @media(max-width:759px){
@@ -47,17 +43,9 @@
  .sections #reading>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap;margin-bottom:16px}
  .sections #reading .quiet{margin-top:0}
  .sections #reading .articles{grid-template-columns:1fr;gap:0;margin-top:14px}
- .sections #reading .piece{grid-template-columns:31% minmax(0,1fr);align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-block:14px}
+ .sections #reading .piece{grid-template-columns:min(31%,calc(50vw - 85px)) minmax(0,1fr);align-items:center;gap:clamp(10px,calc(10vw - 22px),16px);border-bottom:1px solid var(--line);padding-block:14px}
  .sections #reading .piece img{aspect-ratio:1.34}
- .sections .posts{margin-top:20px;gap:18px}
- .sections .posts img{aspect-ratio:1}
 }
-@media(max-width:379px){
- .sections .posts{grid-template-columns:1fr;gap:26px}
- .sections .letter{grid-template-columns:27% 1fr;column-gap:16px}
- .sections .posts .letter img{grid-row:1/3;align-self:center;aspect-ratio:.83}
-}
-
 .sections .bridge{aspect-ratio:3.28;margin-bottom:var(--step)}
 @media(max-width:759px){.sections .bridge{aspect-ratio:1.94}}
 
@@ -68,9 +56,38 @@
  .practice[data-theme=leadership] .sections .bridge{object-position:center 38%}
 }
 
-@media(min-width:781px){
- .sections #reading .articles[data-total="1"]{grid-column:2; margin-top:26px;grid-template-columns:1fr}
- .sections #reading .articles[data-total="1"] .piece{display:grid;grid-template-columns:35% minmax(0,1fr);align-items:center;gap:22px}
- .sections #reading .articles[data-total="1"] .piece img{aspect-ratio:1.55}
-}
 .cycles details[id]{scroll-margin-top:6rem}
+
+.sections .more-reading { grid-column:1/-1; list-style:none; margin-top:1.75rem; border-top:1px solid var(--line) }
+.sections .more-reading a { font:var(--link); display:flex; align-items:center; justify-content:space-between; gap:1.25rem; padding:1rem 0; min-height:48px; color:var(--type); text-decoration:none; border-bottom:1px solid var(--line) }
+.sections .more-reading a::after { content:''; flex:none; height:8px; width:8px; border:solid var(--act); border-width:1px 1px 0 0; transform:rotate(45deg); margin-right:4px }
+.sections .more-reading a:hover { color:var(--act) }
+@media(max-width:759px) { .sections .more-reading { margin-top:0; border-top:0 } }
+/* Сначала статьи, затем две короткие ссылки в личный канал. */
+.sections #personal .posts {display:block}
+.sections #personal .letter{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto auto;gap:6px 21px;align-items:start;padding-block:19px}
+.sections #personal .letter:first-child{padding-top:0}
+.sections #personal .letter:last-child{padding-bottom:0}
+.sections #personal .letter+.letter{border-top:1px solid var(--line)}
+.sections #personal .letter img{grid-row:1 / 3;align-self:center;aspect-ratio:1;border-radius:6px}
+.sections #personal .letter h3{align-self:end}
+.sections #personal .letter p{align-self:start;color:#d0cbc3;max-width:48ch}
+.sections #reading .piece{align-content:start}
+.sections #reading .future{cursor:default}
+.sections #reading .future:hover .piece-title{text-decoration:none}
+.sections .future-title{color:#c6c2bc}
+@media(max-width:759px){
+ .sections #personal .posts{margin-top:24px}
+ .sections #personal .letter{grid-template-columns:clamp(72px,21vw,88px) minmax(0,1fr);gap:5px 16px}
+ .sections #personal .letter img{align-self:start}
+ .sections #personal .letter h3{font-size:21px}
+}
+.sections #reading .piece-title {font-size:clamp(1.19rem,2.2vw,1.375rem);line-height:1.16;text-wrap:pretty}
+.sections #reading .future .piece-title {color:#c6c2bc}
+.sections #reading .articles:has(.future) a.piece .piece-title {text-decoration:underline;text-decoration-color:#9c8456;text-decoration-thickness:1px;text-underline-offset:4px}
+.sections #reading .articles:has(.future) a.piece:hover .piece-title {text-decoration-color:var(--act)}
+.sections #reading a.piece:focus-visible {outline-color:var(--act)}
+.sections #personal .letter h3 {font-size:1.375rem}
+@media (max-width:759px) {
+ .sections #personal .letter h3,.sections #reading .piece-title {font-size:clamp(1.125rem,5.25vw,1.3125rem)}
+}

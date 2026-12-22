@@ -138,7 +138,8 @@
       "title": "Как плюшевый мишутка в кругу работал",
       "url": "https://t.me/valera_outloud/116",
       "note": "Как я два часа собирался с духом, чтобы попросить коллег о поддержке.",
-      "originalThumb": "018-030.webp"
+      "originalThumb": "018-030.webp",
+      "linkTitle": "Мишутка в кругу"
     }
   ],
   "articles": [
@@ -148,7 +149,8 @@
       "lead": "Что с вами происходит за те полминуты, пока вы в третий раз набираете номер, а она не берёт трубку?",
       "name": "card-025-006.webp",
       "alt": "Альпинист на заснеженной вершине",
-      "slug": "zlost-kontrol-i-bessilie-chto-chasto-skryvaetsya-za-muzhskim"
+      "slug": "zlost-kontrol-i-bessilie-chto-chasto-skryvaetsya-za-muzhskim",
+      "cardTitle": "Зачем я всё контролирую?"
     },
     {
       "code": "К08-02",
@@ -156,7 +158,8 @@
       "lead": "В двадцать пять вам казалось, что с такой зарплатой вы уж точно сможете выдохнуть.",
       "name": "card-018-036.webp",
       "alt": "Зимний пейзаж сквозь заснеженные ветви",
-      "slug": "krizis-u-muzhchiny-v-30-40-let-pochemu-privychnaya-zhizn-perestaet"
+      "slug": "krizis-u-muzhchiny-v-30-40-let-pochemu-privychnaya-zhizn-perestaet",
+      "cardTitle": "Мужской кризис в 30–40 лет"
     },
     {
       "code": "К08-С03",
@@ -164,7 +167,8 @@
       "lead": "Отчего премия радует ровно до той минуты, когда вы узнаёте, сколько получил коллега?",
       "name": "card-018-032.webp",
       "alt": "Колонна снегоходов на снежном плато",
-      "slug": "muzhskaya-konkurentsiya-pochemu-chuzhoy-uspeh-inogda-tak-zadevaet"
+      "slug": "muzhskaya-konkurentsiya-pochemu-chuzhoy-uspeh-inogda-tak-zadevaet",
+      "cardTitle": "Почему меня задевает чужой успех?"
     },
     {
       "code": "К08-08",
@@ -172,7 +176,8 @@
       "lead": "Что вам до сих пор нравится делать, даже когда никто не видит, как здорово у вас получается?",
       "name": "card-031-002.webp",
       "alt": "Ледяной водопад среди хвойных скал",
-      "slug": "chto-znachit-byt-silnym-esli-bolshe-ne-nuzhno-nichego-dokazyvat"
+      "slug": "chto-znachit-byt-silnym-esli-bolshe-ne-nuzhno-nichego-dokazyvat",
+      "cardTitle": "Кому я доказываю, что я сильный?"
     },
     {
       "code": "К08-С07",
@@ -205,6 +210,10 @@
           "code": "К08-С06",
           "title": "Секс, желание и стыд",
           "slug": "seks-zhelanie-i-styd-pochemu-tak-trudno-govorit-o-tom-chego"
+        },
+        {
+          "slug": "muzhchina-posle-razvoda-chto-imenno-prihoditsya-sobirat-zanovo",
+          "title": "Мужчина после развода - что именно приходится собирать заново"
         },
         {
           "code": "К08-С05",
