@@ -1,0 +1,67 @@
+#themes{scroll-margin-top:78px}
+.d9[data-photo="015-039"] { --pos:50% 16%;--extent:100% }
+.d9[data-photo="026-005"] { --pos:35% 36%;--extent:70% }
+.d9[data-photo="051-001"] { --pos:50% 27%;--extent:83% }
+.d9[data-photo="019-067"] { --pos:50% 36%;--extent:100% }
+.d9[data-photo="029-010"] { --pos:50% 32%;--extent:92% }
+.d9[data-photo="021-017"] { --pos:28% 12%;--extent:62% }
+.d9[data-photo="018-044"] { --pos:35% 48%;--extent:68% }
+#cover .grid .cover-photo img {object-position:var(--pos)}
+#cover .grid .topic {color:#ebcc8d}
+@media(min-width:930px){
+ #cover .grid .opening{min-height:clamp(530px,calc(100svh - 180px),860px);background:#101012}
+ #cover .grid .cover-photo:before{display:none}
+ #cover .grid .cover-photo img{width:var(--extent);mask-image:linear-gradient(90deg,transparent 0%,black 28%);margin-left:auto}
+ #cover .grid .cover-photo:after{background:linear-gradient(90deg,rgba(14,14,16,.91),rgba(14,14,16,.83) 28%,rgba(14,14,16,.67) 43%,rgba(14,14,16,.14) 61%,transparent 71%)}
+ [data-theme=career] #cover .grid .cover-photo img,[data-theme=divorce] #cover .grid .cover-photo img{mask:none}
+ [data-theme=career] #cover .grid .cover-photo:after{background:linear-gradient(90deg,rgba(14,14,16,.94),rgba(14,14,16,.86) 30%,rgba(14,14,16,.48) 48%,transparent 64%)}
+ [data-theme=leadership] #cover .grid .cover-photo img{max-width:1371px}
+ [data-theme=leadership] #cover .grid .cover-photo:after{background:linear-gradient(90deg,rgba(14,14,16,.94),rgba(14,14,16,.86) 30%,rgba(14,14,16,.69) 44%,rgba(14,14,16,.08) 66%,transparent 74%)}
+ #cover .grid .cover-words{padding-block:52px}
+ #cover .grid .lede{font-size:clamp(18px,1.5vw,20px)}
+}
+@media(min-width:1720px){
+ #cover .grid .cover-photo:after {background:linear-gradient(90deg,#101012,rgba(14,14,16,.84) 33%,rgba(14,14,16,.58) 46%,transparent 66%)}
+ #cover .grid .opening{max-width:2040px;margin-inline:calc(50% - min(50vw,1020px))}
+ #cover .grid .cover-photo {mask-image:linear-gradient(90deg,transparent,black 10%,black 95%,transparent)}
+}
+@media(max-width:929px){
+ #cover .grid .cover-photo:after{background:linear-gradient(180deg,transparent 54%,rgba(14,14,16,.12) 65%,rgba(14,14,16,.88) 90%,var(--bg) 100%)}
+ #cover .grid .cover-words {margin-top:-31px}
+ #cover .grid .cover-photo img{object-position:var(--pos)}
+}
+@media(max-width:639px){
+ .tp-band .tq-acc summary::before{display:none}
+ .tp-band .tq-acc summary{padding:0 12px 0 0;gap:12px;min-height:72px}
+ .tq-thumb{display:block;width:74px;height:auto;min-height:72px;flex-shrink:0;align-self:stretch;object-fit:cover;contain:size}
+ .tq-more{display:inline-block;color:var(--gold2);margin-top:12px}
+ .tp-band .tq-acc summary .wk-t{padding-block:7px;line-height:1.28}
+}
+.tq-frame{overflow:hidden;position:relative;min-height:180px}
+.tq-card .tq-frame .tq-img{position:absolute;inset:0}
+.tq-acc summary .thumb-wrap{display:flex;width:74px;overflow:hidden;align-self:stretch}
+@media(min-width:930px){
+ .d9[data-photo="018-044"]{--extent:62%;--pos:29% 48%}
+ .d9[data-photo="018-044"] #cover .grid .cover-photo:after{background:linear-gradient(90deg,rgba(14,14,16,.91),rgba(14,14,16,.87) 40%,rgba(14,14,16,.72) 48%,transparent 67%)}
+}
+.ed.story [data-role="me"][src*="021-016"]{object-position:15% 36%}
+
+.collection ol li .chapter{display:grid;grid-template-columns:40px 1fr;gap:12px;border-top:1px solid var(--rule);font:400 18px/1.5 var(--sans);color:inherit;text-decoration:none;padding:14px 0}
+.collection ol li a.chapter:hover,.collection ol li .chapter span:first-child{color:var(--gold2)}
+@media(max-width:959px){.collection ol li .chapter{grid-template-columns:24px 1fr;font-size:17px}}
+@media(min-width:960px){.shelf-classic .collection ol li .chapter{grid-template-columns:24px 1fr;font-size:16px;line-height:1.35;gap:8px;padding:12px 0}}
+@media(max-width:959px){.shelf-classic .collection{margin:0 0 28px}}
+.tq-acc summary .thumb-wrap{flex-shrink:0;position:relative}
+.d9[data-theme=leadership] .cover-photo{container-type:size}
+/* Совмещаем два кадра в исходной пропорции, чтобы не менять лицо во второй пробе. */
+#cover .grid .portrait-frame{position:absolute;aspect-ratio:3/2;width:max(63%,150cqh);top:22%;left:73%;transform:translate(-57%,-22%);mask-image:linear-gradient(90deg,transparent,#000 29%)}
+#cover .grid .portrait-frame img{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;max-width:none;mask-image:none;object-fit:fill;transform:none}
+#cover .grid .portrait-frame .sofa{mask-image:radial-gradient(ellipse 16% 18% at 80% 97%,black 81%,transparent)}
+@media(max-width:929px){
+ #cover .grid .portrait-frame{left:0;top:0;width:100%;transform:none;mask-image:none}
+}
+
+
+.ed.booking .brief-info .more-therapy{margin-top:12px;display:inline-flex;font-size:16px}
+#approach .to-start{min-height:40px;line-height:1.35;display:inline-flex;align-items:center}
+#start,#approach,#choice,#situations,#job-loss,#personal{scroll-margin-top:94px}

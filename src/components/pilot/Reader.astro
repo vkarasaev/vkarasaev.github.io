@@ -1,0 +1,10 @@
+<script is:inline>
+ (()=>{
+   function follow(){const hash=location.hash
+     const q=document.getElementById(hash.slice(1));if(!q?.matches('details'))return
+     q.open=true;
+     document.fonts.ready.then(()=>{if(location.hash===hash)q.scrollIntoView({block:'start',behavior:'instant'})})
+   }
+   follow();window.addEventListener('hashchange',follow)
+ })()
+</script>

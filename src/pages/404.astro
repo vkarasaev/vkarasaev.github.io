@@ -9,7 +9,7 @@ import '../styles/main.css';
   title="Страница не найдена · Валерий Карасаев"
   description="Такой страницы нет. Но есть главная, терапия, блог и контакты."
   lang="ru"
-  noindex={true}
+  noindex={true} canonical={new URL("/404.html", Astro.site).href}
 >
   <div class="page">
     <div class="hero">
@@ -23,7 +23,7 @@ import '../styles/main.css';
     </div>
     <div class="btn-group">
       <a href="/" class="btn btn-primary">На главную</a>
-      <a href="/#format" class="btn btn-outline">Формат и стоимость</a>
+      <a href="/format/" class="btn btn-outline">Формат и стоимость</a>
       <a href="https://t.me/vkarasaev" class="btn btn-ghost">Написать в Telegram</a>
     </div>
   </div>

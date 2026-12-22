@@ -1,0 +1,10 @@
+---
+import {shared as x,t,topicLinks} from './material'
+const {part,post}=Astro.props
+---
+{part==='heading'?<div class="personal-intro">
+  <h2>{x.personal.title}</h2><p set:html={t(x.personal.note)}/><a href={topicLinks.url} class="quiet" target="_blank" rel="noopener">{topicLinks.label}</a>
+</div>:<a class="letter" href={post.url} target="_blank" rel="noopener">
+  <img loading="lazy" src={post.originalThumb} alt=""/>
+  <h3 set:html={t(post.title)}/><p set:html={t(post.note)}/>
+</a>}

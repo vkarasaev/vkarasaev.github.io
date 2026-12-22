@@ -1,0 +1,25 @@
+---
+import {t,profile} from './material'
+const {part,page:x}=Astro.props
+---
+{part==='intro'&&<div class="copy">{x.intro.map(s=><p set:html={t(s)}/>)}</div>}
+{part==='situations'&&<div class="copy">
+ <ul class="situations">{x.life.p.map(s=><li set:html={t(s)}/>)}</ul>
+ <a class="quiet" href="#start">Условия и запись</a>
+</div>}
+{part==='choice'&&<div class="copy">{x.choice.p.map(p=><p set:html={t(p)}/>)}</div>}
+{part==='answers'&&<div id="questions" class="answers">
+ {x.faq.map(q=><details id={q.id}>
+   <summary><span set:html={t(q.title)}/></summary>
+   <div class="copy">{q.p.map(s=><p set:html={t(s)}/>)}{q.booking&&<a href="#start" class="quiet">Как договориться о встрече</a>}</div>
+ </details>)}
+</div>}
+{part==='approach'&&<div class="copy">
+ {x.work.p.map(p=><p set:html={t(p)}/>)}
+ <details id={x.work.more.id} class="more"><summary><span set:html={t(x.work.more.title)}/></summary><div class="copy">{x.work.more.p.map(p=><p set:html={t(p)}/>)}</div></details>
+ <a class="quiet" href="#start">Как договориться о встрече</a>
+</div>}
+{part==='author'&&<div class="copy">
+ {x.author.p.map(p=><p set:html={t(p)}/>)}
+ <div class="profile">{profile.map(([label,link])=><a href={link} class="quiet">{label}</a>)}</div>
+</div>}

@@ -1,0 +1,9 @@
+---
+import {t,shared as x,contact,account as site} from './material'
+const {part}=Astro.props
+---
+{part==='text'&&<div class="intro-meet"><h2>{x.start.title}</h2><p set:html={t(x.start.p[0])}/></div>}
+{part==='terms'&&<dl>{x.terms.map(([label,val])=><div><dt>{label}</dt>{' '}<dd set:html={t(val)}/></div>)}</dl>}
+{part==='actions'&&<div class="actions">{contact.map(([label,href],i)=><a href={href} class={i?'quiet':'write'}>{label}</a>)}</div>}
+{part==='about'&&<a class="quiet therapy" href="/therapy/">Подробнее о терапии</a>}
+{part==='end'&&<><h2>{x.end[0]}</h2><div class="actions"><a href={site.telegram} class="write">Написать в Telegram</a><a href={'mailto:'+site.email} class="quiet">{site.email}</a></div></>}

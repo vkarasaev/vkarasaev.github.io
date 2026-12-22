@@ -1,3 +1,4 @@
+import oneHeading from './src/plugins/oneHeading.mjs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import remarkArticleToc from './src/plugins/remark-article-toc.mjs';
@@ -47,7 +48,7 @@ export default defineConfig({
     dropDraftPages,
   ],
   markdown: {
-    remarkPlugins: [remarkArticleToc],
+    remarkPlugins: [remarkArticleToc, oneHeading],
     rehypePlugins: [rehypeNowrapHyphen],
   },
 });

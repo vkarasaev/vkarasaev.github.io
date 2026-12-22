@@ -1,3 +1,4 @@
+import order from '../data/issueOrder.json';
 import type { CollectionEntry } from 'astro:content';
 
 export const BLOG_FORMAT_LABELS = {
@@ -20,4 +21,12 @@ export function getBlogHref(post: CollectionEntry<'blog'>) {
 
 export function getBlogFormatLabel(format: BlogFormat) {
   return BLOG_FORMAT_LABELS[format];
+}
+
+const priority = new Map(order.map((slug, i) => [slug, i] as const));
+export function byPublication(a:CollectionEntry<'blog'>,b:CollectionEntry<'blog'>) {
+ const x=getBlogSlug(a), y=getBlogSlug(b)
+ return b.data.date.valueOf()-a.data.date.valueOf()
+   || (priority.get(x)??order.length)-(priority.get(y)??order.length)
+   || (x<y?-1:x>y?1:0)
 }
