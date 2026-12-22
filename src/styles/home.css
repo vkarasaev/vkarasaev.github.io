@@ -174,3 +174,6 @@ html:has(.tp-band) { overflow-x: clip; }
   .tq-acc { display: block; }
   .tq { display: none; }
 }
+
+.home-reading { display:flex; flex-wrap:wrap; gap:0 26px; margin-top:16px }
+.home-reading a { display:inline-flex; min-height:44px; align-items:center; font-size:17px; color:var(--gold2); text-underline-offset:5px; text-decoration-color:var(--gold) }

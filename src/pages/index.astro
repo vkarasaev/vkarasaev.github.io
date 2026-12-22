@@ -6,7 +6,7 @@ import SocIcons from '../components/SocIcons.astro';
 import { site } from '../data/site';
 import { navRu } from '../data/nav';
 import { getCollection } from 'astro:content';
-import { getBlogFormatLabel, getBlogHref } from '../utils/blog';
+import { getBlogFormatLabel, getBlogHref, getBlogSlug } from '../utils/blog';
 import { homeTopics, topicLinkLabel } from '../data/homeTopics';
 import '../styles/main.css';
 import '../styles/inner.css';
@@ -20,12 +20,13 @@ const topics=await Promise.all(homeTopics.map(async (topic,i)=>{
   const src=d.hero.startsWith('/')?d.hero:await picture(d.hero,true);
   return {...topic,href:"/"+d.key+'/',planned:false,img:{src,pos:d.focus}};
 }));
-const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === 'ru' && data.featured))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
-// «Правки-6» п.10: на главной показываем только 3 последних текста, а полный список - на /blog/
-const allBlogPosts = await getCollection('blog', ({ data }) => !data.draft && data.lang === 'ru');
-const tags = [...new Set(allBlogPosts.flatMap((p) => p.data.tags ?? []))].sort();
+const selection = ['kak-skazat-sotrudniku', 'posle-pereezda-menshe-soboy', 'kak-vybrat-terapevta'];
+const ruPosts = await getCollection('blog', ({data}) => !data.draft && data.lang === 'ru');
+const posts = selection.map(slug => {
+  const post = ruPosts.find(p => getBlogSlug(p) === slug);
+  if (!post) throw new Error('В подборке главной отсутствует ' + slug);
+  return post;
+});
 
 const fmt = (d) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
@@ -59,7 +60,7 @@ const fmt = (d) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long'
           <a href={site.telegramSession} class="btn btn-primary"><span class="btn-icon">✈</span> Записаться на сессию</a>
           <a href={site.telegramFreeCall} class="btn btn-outline"><span class="btn-icon">◎</span> Бесплатная встреча · {site.intro.minutes} мин</a>
         </div>
-        <div class="hx-service">{site.session.durationShort} · 5000 ₽ / 60 €</div>
+        <div class="hx-service">{site.session.durationShort} · {site.session.priceRub} / {site.session.priceEur}</div>
         <div class="hero-socials">
             <SocIcons ids={['instagram', 'telegram', 'youtube', 'vk']} />
         </div>
@@ -192,10 +193,6 @@ const fmt = (d) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long'
       <section class="hx-sec">
         <h2 class="hx-h2">Как я думаю - в текстах</h2>
         <p class="hx-sub">Про выгорание, кризисы и живость. Без советов и мотивационных сказок.</p>
-        <div class="tag-row" style="margin-bottom: 24px;">
-          <a href="/blog/" class="tag-chip active">Все</a>
-          {tags.map((tag) => (<a href={`/blog/tag/${tag}/`} class="tag-chip"> #{tag}</a>))}
-        </div>
         <div class="posts3">
           {posts.map((p) => (
             <article class="post-card">
@@ -208,7 +205,9 @@ const fmt = (d) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long'
             </article>
           ))}
         </div>
-        <p style="margin-top: 24px;"><a href="/blog/" class="tag-chip">Показать еще →</a></p>
+        <nav class="home-reading" aria-label="Подборки блога">
+          <a href="/blog/">Все статьи</a><a href="/blog/format/series/">Циклы</a>
+        </nav>
       </section>
     )}
 
