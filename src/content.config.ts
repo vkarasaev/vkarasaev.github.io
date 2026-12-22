@@ -8,6 +8,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    publishedAt: z.coerce.date().optional(),
     lang: z.enum(['ru', 'en']).default('ru'),
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
     format: z.enum(['article', 'analysis', 'case', 'personal', 'series']).default('article'),

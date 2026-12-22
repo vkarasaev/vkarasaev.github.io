@@ -17,7 +17,7 @@ export const shared={...common,terms:[
  ['Знакомство',site.intro.minutes+' минут бесплатно']
 ]}
 export const account=site
-export const contact=[['Написать в Telegram',site.telegram],['Сначала созвониться',site.telegramFreeCall]]
+export const contact=[['Записаться на сессию',site.telegramSession],['Сначала созвониться',site.telegramFreeCall]]
 export const profile=[['Обо мне','/about/'],['Опыт в бизнесе','/business/'],['Образование','/credentials/']]
 export const topicLinks=site.channels[0]
 export async function plates(x: Direction){

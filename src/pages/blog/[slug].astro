@@ -1,6 +1,7 @@
 ---
 // Шаблон статьи (T6): крупный serif-заголовок (editorial-акцент, см. «(A2-10) Сайт / 05 Дизайн-система» на Диске),
 // автоматическая подпись + CTA. Кнопка «оригинал» ведет на площадку-источник.
+import {site} from '../../data/site';
 import Page from '../../layouts/Page.astro';
 import topics from '../../data/newTopics.json';
 import {articleDirection,chapter} from '../../data/articleDirections';
@@ -25,6 +26,21 @@ const availableRelated = await getCollection('blog', ({ data }) => !data.draft &
 const relatedBySlug = new Map(availableRelated.map((item) => [getBlogSlug(item), item]));
 const relatedByHref = new Map(availableRelated.map((item) => [getBlogHref(item), item]));
 const currentHref = getBlogHref(post);
+const url = new URL(currentHref, Astro.site).href;
+const isSeries = d.format === 'series';
+const authorURL = new URL(ru ? '/about/' : '/en/', Astro.site).href;
+// Архивные редакционные даты определяют порядок в блоге. Для выдачи подтверждена дата выпуска 37.
+const published = d.publishedAt ?? (Object.hasOwn(topics, getBlogSlug(post)) && d.date.toISOString().startsWith('2026-12-22') ? d.date : undefined);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': isSeries ? 'CollectionPage' : 'BlogPosting',
+  '@id': url + (isSeries ? '#collection' : '#post'),
+  url, name:d.title, headline:d.title, description:d.description, inLanguage:d.lang,
+  ...(isSeries ? {} : { mainEntityOfPage: { '@type':'WebPage', '@id':url } }),
+  ...(published ? {datePublished:published.toISOString().slice(0,10)} : {}),
+  ...(d.cover ? {image:new URL(d.cover,Astro.site).href} : {}),
+  author: { '@type':'Person', name:ru ? site.name : site.nameEn, url:authorURL }
+};
 const cycle = chapter(getBlogSlug(post));
 const directionLink = ru ? articleDirection(getBlogSlug(post)) : undefined;
 const parentSeries = availableRelated.filter((item) =>
@@ -78,7 +94,9 @@ const relatedPosts = [...manualRelated, ...seriesSiblings, ...automaticRelated].
   description={d.description}
   lang={d.lang}
   ogImage={d.cover}
+  article={!isSeries}
 >
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
   <article class="blog-article">
   <div class="article-column">
     <div class="page-head">
@@ -121,7 +139,7 @@ const relatedPosts = [...manualRelated, ...seriesSiblings, ...automaticRelated].
         <Content />
       </div>
       {directionLink && <aside class="article-direction" id="individual" aria-label="Индивидуальная работа">
-        <a href={directionLink.href}><span>{directionLink.text}</span><span class="arr" aria-hidden="true">→</span></a>
+        <a data-reading-link href={directionLink.href}><span>{directionLink.text}</span><span class="arr" aria-hidden="true">→</span></a>
       </aside>}
       <footer class="article-signature" id="article-end">
         <a href={ru ? '/about/' : '/en/'} class="article-signature-photo" aria-label={ru ? 'Об авторе' : 'About the author'}>
@@ -135,6 +153,7 @@ const relatedPosts = [...manualRelated, ...seriesSiblings, ...automaticRelated].
             {ru ? 'Психолог, гештальт-терапевт' : 'Psychologist and Gestalt therapist'}
           </div>
         </div>
+        {ru && directionLink && <a class="byline-write" data-place="article_author" href={site.telegram}>Написать Валерию</a>}
       </footer>
     </div>
   </div>
@@ -178,3 +197,13 @@ const relatedPosts = [...manualRelated, ...seriesSiblings, ...automaticRelated].
     )}
   </article>
 </Page>
+
+<style>
+ .byline-write { display:inline-flex; min-height:44px; align-items:center; margin-left:auto; color:#674914; text-underline-offset:5px; text-decoration-color:#b09460; font:500 1rem/1.35 Jost,sans-serif; }
+ .byline-write:hover { text-decoration-color:currentColor }
+ .byline-write:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+ @media(max-width:600px){
+   .article-signature { display:grid; grid-template-columns:54px minmax(0,1fr); gap:0 14px; align-items:center; margin-top:24px }
+   .byline-write { grid-column:2; justify-self:start; margin:0 }
+ }
+</style>
