@@ -139,7 +139,8 @@
       "title": "Мне жаль, что тебе пришлось через это пройти",
       "url": "https://t.me/valera_outloud/140",
       "note": "О словах, которых мне тогда не хватало.",
-      "originalThumb": "divorce-post-beach.jpg"
+      "originalThumb": "divorce-post-beach.jpg",
+      "linkTitle": "Слова, которых мне не хватало"
     }
   ],
   "articles": [
@@ -149,7 +150,36 @@
       "lead": "Что вы ищете в старой переписке, которую давно знаете наизусть?",
       "name": "card-019-053.webp",
       "alt": "Трамвайные пути на мокрой площади",
-      "slug": "pochemu-trudno-otpustit"
+      "slug": "pochemu-trudno-otpustit",
+      "cardTitle": "Почему так трудно отпустить?"
+    },
+    {
+      "name": "card-019-038.webp",
+      "title": "Почему инициатор развода тоже переживает потерю",
+      "slug": "pochemu-initsiator-razvoda-tozhe-perezhivaet-poteryu",
+      "cardTitle": "Я сам хотел развода. Почему так больно?"
+    },
+    {
+      "name": "card-019-061.jpeg",
+      "title": "Почему измена разрушает не только отношения, но и чувство реальности",
+      "slug": "pochemu-izmena-razrushaet-ne-tolko-otnosheniya-no-i-chuvstvo",
+      "cardTitle": "Чему верить после измены?"
+    },
+    {
+      "name": "card-019-048.webp",
+      "title": "Кто я теперь - развод как кризис идентичности",
+      "slug": "kto-ya-teper-razvod-kak-krizis-identichnosti",
+      "cardTitle": "Кто я теперь, после развода?"
+    },
+    {
+      "name": "card-019-085.webp",
+      "title": "Развод не обязан сделать вас сильнее",
+      "slug": "razvod-ne-obyazan-sdelat-vas-silnee"
+    },
+    {
+      "name": "card-019-083.webp",
+      "title": "Новые отношения после развода",
+      "slug": "novye-otnosheniya-posle-razvoda"
     }
   ],
   "series": [

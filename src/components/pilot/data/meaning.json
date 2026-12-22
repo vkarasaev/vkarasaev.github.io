@@ -138,6 +138,36 @@
       "name": "card-026-027.webp",
       "alt": "Лодка на песке",
       "slug": "pochemu-ya-bolshe-ne-hochu-tak-zhit"
+    },
+    {
+      "name": "card-026-015.webp",
+      "title": "Хочу понять, зачем я продолжаю это делать",
+      "slug": "hochu-ponyat-zachem-ya-prodolzhayu-eto-delat",
+      "cardTitle": "Зачем я всё это делаю?"
+    },
+    {
+      "name": "card-026-052.webp",
+      "title": "Можно ли менять жизнь, не разрушая всё до основания",
+      "slug": "mozhno-li-menyat-zhizn-ne-razrushaya-vse-do-osnovaniya",
+      "cardTitle": "Как изменить жизнь, не ломая всё?"
+    },
+    {
+      "name": "card-026-001.webp",
+      "title": "Что остаётся от человека, если убрать его работу",
+      "slug": "chto-ostaetsya-ot-cheloveka-esli-ubrat-ego-rabotu",
+      "cardTitle": "Кто я без своей работы?"
+    },
+    {
+      "name": "card-026-046.webp",
+      "title": "Что происходит, когда рушится образ будущего",
+      "slug": "chto-proishodit-kogda-rushitsya-obraz-buduschego",
+      "cardTitle": "Когда рушатся планы на жизнь"
+    },
+    {
+      "name": "card-026-024.webp",
+      "title": "Как формируется идентичность после жизненных перемен",
+      "slug": "kak-formiruetsya-identichnost-posle-zhiznennyh-peremen",
+      "cardTitle": "Кто я теперь, когда всё изменилось?"
     }
   ],
   "series": [
@@ -151,9 +181,29 @@
           "slug": "pochemu-ya-bolshe-ne-hochu-tak-zhit"
         },
         {
+          "slug": "hochu-ponyat-zachem-ya-prodolzhayu-eto-delat",
+          "title": "Хочу понять, зачем я продолжаю это делать"
+        },
+        {
+          "slug": "mozhno-li-menyat-zhizn-ne-razrushaya-vse-do-osnovaniya",
+          "title": "Можно ли менять жизнь, не разрушая всё до основания"
+        },
+        {
           "code": "К01-С04",
           "title": "Почему свобода оказывается сложнее ограничений",
           "slug": "pochemu-svoboda-okazyvaetsya-slozhnee-ogranicheniy"
+        },
+        {
+          "slug": "kak-zavist-pomogaet-ponyat-svoi-zhelaniya",
+          "title": "Как зависть помогает понять свои желания"
+        },
+        {
+          "slug": "pochemu-posle-peremen-trudno-naladit-zhizn",
+          "title": "Почему после перемен трудно наладить жизнь"
+        },
+        {
+          "slug": "kak-formiruetsya-identichnost-posle-zhiznennyh-peremen",
+          "title": "Как формируется идентичность после жизненных перемен"
         }
       ]
     }

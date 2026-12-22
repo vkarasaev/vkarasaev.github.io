@@ -1,5 +1,6 @@
 ---
 // /contact/ (T8): все способы связи + куда подписаться. Данные только из site.ts.
+import OfficeDirections from '../../components/OfficeDirections.astro';
 import Page from '../../layouts/Page.astro';
 import { site } from '../../data/site';
 ---
@@ -29,15 +30,7 @@ import { site } from '../../data/site';
   </div>
 
 
-  <div class="meta-line"><span class="meta-num">02</span><span class="meta-label">Где проходят очные встречи</span></div>
-  <div class="prose">
-    <p>
-      Принимаю очно в Москве - пространство «Хорошее место»: Волков переулок, дом 4. Это в пяти минутах от м. Краснопресненская. Вход через арку, 1-й подъезд, 2-й этаж.
-    </p>
-  </div>
- <div style="max-width: 720px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); margin: 0 auto 34px;">
-  <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Ad1afb52f68b6c0a04a59437ffd053f6a0b9a5ed5e1cc8964fa3c2c950c5a6144&amp;source=constructor" width="100%" height="350" frameborder="0"></iframe>
-</div>
+  <OfficeDirections />
 
   <div class="meta-line"><span class="meta-num">03</span><span class="meta-label">Где ещё меня читать и смотреть</span></div>
   <div class="grid-2 contact-links">

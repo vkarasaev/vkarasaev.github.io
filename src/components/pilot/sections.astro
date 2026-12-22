@@ -52,7 +52,7 @@ const extra = (await getCollection('blog', ({data}) => !data.draft && data.lang 
  <section id="reading" class="section-row">
   <div><h2>Почитать по теме</h2><a href="/blog/" class="quiet">Все статьи</a></div>
   <Contents cycles={cycles}/>
-  <div class="articles" data-total={cards.length}>{cards.map(item=><Piece item={item}/>)}</div>
+  <div class="articles">{cards.map(item=><Piece item={item}/>)}</div>
   {extra.length > 0 && <ul class="more-reading">
    {extra.map(p => <li><a href={getBlogHref(p)}>{p.data.title}</a></li>)}
   </ul>}

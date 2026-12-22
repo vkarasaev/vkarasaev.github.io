@@ -131,7 +131,8 @@
       "title": "Не требовать больше, чем может дать",
       "url": "https://t.me/valera_outloud/146",
       "note": "О праве хотеть большего и способности видеть предел другого.",
-      "originalThumb": "relationships-post-kitchen.jpg"
+      "originalThumb": "relationships-post-kitchen.jpg",
+      "linkTitle": "Когда я хочу большего"
     },
     {
       "title": "Когда плохо - приходи",
@@ -147,7 +148,8 @@
       "lead": "Вчера было так хорошо вдвоём, откуда же утром взялось желание отменить следующую встречу?",
       "name": "card-021-021.webp",
       "alt": "Храм Гарни в подсветке",
-      "slug": "pochemu-hochetsya-ischeznut-kogda-stanovitsya-blizko"
+      "slug": "pochemu-hochetsya-ischeznut-kogda-stanovitsya-blizko",
+      "cardTitle": "Почему после близости тянет уйти?"
     },
     {
       "code": "К07-10",
@@ -155,7 +157,8 @@
       "lead": "Пока один решает, как объяснить своё молчание, второй уже жалеет, что вообще написал. Как они оба оказываются в этой ссоре?",
       "name": "card-021-018.webp",
       "alt": "Аллея к храму Гарни",
-      "slug": "trevozhnyy-i-izbegayuschiy-kak-voznikaet-zamknutyy-krug"
+      "slug": "trevozhnyy-i-izbegayuschiy-kak-voznikaet-zamknutyy-krug",
+      "cardTitle": "Один хочет говорить, другой молчит"
     },
     {
       "code": "К07-03",
@@ -163,7 +166,8 @@
       "lead": "Куда девается обида после вашего «да ладно, проехали»?",
       "name": "card-021-030.jpeg",
       "alt": "Закат над извилистой дорогой",
-      "slug": "zlost-v-otnosheniyah-chto-proishodit-kogda-ee-nelzya-predyavit"
+      "slug": "zlost-v-otnosheniyah-chto-proishodit-kogda-ee-nelzya-predyavit",
+      "cardTitle": "Куда девается злость, если её прятать?"
     },
     {
       "code": "К07-С04",
@@ -171,7 +175,8 @@
       "lead": "Вроде бы вы просили провести выходные вместе, почему же теперь приходится выяснять, кто кого больше любит?",
       "name": "card-021-020.webp",
       "alt": "Ущелье в горах",
-      "slug": "prosba-i-trebovanie-chem-oni-otlichayutsya-esli-slova-odni-i-te-zhe"
+      "slug": "prosba-i-trebovanie-chem-oni-otlichayutsya-esli-slova-odni-i-te-zhe",
+      "cardTitle": "Как попросить, не требуя?"
     },
     {
       "code": "К07-С05",
@@ -180,6 +185,12 @@
       "name": "card-021-010.webp",
       "alt": "Скала с пещерой",
       "slug": "lyubit-blizkih-i-hotet-svobody-pochemu-eto-ne-protivorechie"
+    },
+    {
+      "name": "card-021-007.webp",
+      "title": "Почему мы снова выбираем плохие отношения",
+      "slug": "pochemu-my-snova-vybiraem-plohie-otnosheniya",
+      "cardTitle": "Почему в отношениях всё повторяется?"
     }
   ],
   "series": [

@@ -6,5 +6,5 @@ const {part,post}=Astro.props
   <h2>{x.personal.title}</h2><p set:html={t(x.personal.note)}/><a href={topicLinks.url} class="quiet" target="_blank" rel="noopener">{topicLinks.label}</a>
 </div>:<a class="letter" href={post.url} target="_blank" rel="noopener">
   <img loading="lazy" src={post.originalThumb} alt=""/>
-  <h3 set:html={t(post.title)}/><p set:html={t(post.note)}/>
+  <h3 set:html={t(post.linkTitle || post.title)}/><p set:html={t(post.note)}/>
 </a>}

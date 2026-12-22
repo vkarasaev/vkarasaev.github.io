@@ -130,7 +130,8 @@
       "lead": "Попробуйте на минуту забыть, что вы умеете, и вспомнить, за какие дела охотно берётесь сами.",
       "name": "card-015-009.webp",
       "alt": "Теплоходы на закатной реке",
-      "slug": "mne-40-i-ya-bolshe-ne-ponimayu-chego-hochu-ot-raboty"
+      "slug": "mne-40-i-ya-bolshe-ne-ponimayu-chego-hochu-ot-raboty",
+      "cardTitle": "Мне 40. Чего я хочу от работы?"
     },
     {
       "code": "К03-П02",
@@ -162,7 +163,8 @@
       "name": "card-035-008.webp",
       "alt": "Высотки на набережной Франкфурта",
       "lead": "За год вам дважды повысили зарплату. А вы всё ещё помните, как в марте на совещании начальник сказал, что ожидал от вас большего.",
-      "slug": "pochemu-menya-tak-zadevaet-otsenka-nachalnika"
+      "slug": "pochemu-menya-tak-zadevaet-otsenka-nachalnika",
+      "cardTitle": "Почему меня так задели слова начальника?"
     },
     {
       "code": "К03-П07",
@@ -170,7 +172,8 @@
       "lead": "Поначалу даже назвать вслух свою новую профессию неловко, как будто выдаёшь себя за кого-то другого.",
       "name": "card-015-044.webp",
       "alt": "Закат между двумя высотками",
-      "slug": "novaya-professiya-kak-ponyat-moe-li-eto"
+      "slug": "novaya-professiya-kak-ponyat-moe-li-eto",
+      "cardTitle": "Как понять, подходит ли мне новая профессия?"
     }
   ],
   "series": [
@@ -233,6 +236,10 @@
           "code": "К03-Р03",
           "title": "А что, если я не особенный?!",
           "slug": "a-chto-esli-ya-ne-osobennyy"
+        },
+        {
+          "slug": "vse-privykli-chto-ya-spravlyayus-lovushka-silnogo-cheloveka",
+          "title": "Все привыкли, что я справляюсь - ловушка сильного человека"
         }
       ]
     },

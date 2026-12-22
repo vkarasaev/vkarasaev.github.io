@@ -136,11 +136,17 @@
   "articles": [
     {
       "code": "К06-С01",
-      "title": "После переезда я стал как будто менее собой",
-      "lead": "Каково это, когда в сорок лет вам впервые приходится просить сына объяснить, что сказал врач?",
+      "title": "До переезда я был душой компании",
+      "lead": "Пока подбирали слова для шутки на другом языке, все уже договорили. А вас теперь считают серьёзным и молчаливым.",
       "name": "card-037-010.webp",
       "alt": "Фонарь и город против солнца",
       "slug": "posle-pereezda-menshe-soboy"
+    },
+    {
+      "name": "card-037-027.webp",
+      "title": "Я уехал ради лучшей жизни. Почему мне тогда так плохо",
+      "slug": "ya-uehal-radi-luchshey-zhizni-pochemu-mne-togda-tak-ploho",
+      "cardTitle": "Я уехал. Почему не стало легче?"
     },
     {
       "code": "К06-С03",
@@ -149,6 +155,18 @@
       "name": "card-037-005.webp",
       "alt": "Столик под деревом у воды",
       "slug": "ya-nigde-ne-doma"
+    },
+    {
+      "name": "card-037-025.webp",
+      "title": "Почему после переезда можно горевать по месту",
+      "slug": "pochemu-posle-pereezda-mozhno-gorevat-po-mestu",
+      "cardTitle": "Можно ли горевать по городу?"
+    },
+    {
+      "name": "card-037-024.webp",
+      "title": "После переезда стало безопаснее, но тревога не проходит",
+      "slug": "posle-pereezda-stalo-bezopasnee-no-trevoga-ne-prohodit",
+      "cardTitle": "Уже безопасно. Откуда тревога?"
     },
     {
       "code": "К06-С07",
@@ -166,13 +184,29 @@
       "parts": [
         {
           "code": "К06-С01",
-          "title": "После переезда я стал как будто менее собой",
+          "title": "До переезда я был душой компании",
           "slug": "posle-pereezda-menshe-soboy"
+        },
+        {
+          "slug": "ya-uehal-radi-luchshey-zhizni-pochemu-mne-togda-tak-ploho",
+          "title": "Я уехал ради лучшей жизни. Почему мне тогда так плохо"
+        },
+        {
+          "slug": "pochemu-posle-pereezda-mozhno-gorevat-po-mestu",
+          "title": "Почему после переезда можно горевать по месту"
+        },
+        {
+          "slug": "immigratsiya-zachem-vam-plyushevyy-mishka",
+          "title": "Иммиграция - зачем вам плюшевый мишка"
         },
         {
           "code": "К06-С10",
           "title": "Почему после переезда жизнь годами остаётся временной",
           "slug": "pochemu-posle-pereezda-zhizn-godami-ostaetsya-vremennoy"
+        },
+        {
+          "slug": "posle-pereezda-stalo-bezopasnee-no-trevoga-ne-prohodit",
+          "title": "После переезда стало безопаснее, но тревога не проходит"
         }
       ]
     },
@@ -199,6 +233,10 @@
           "code": "К06-С03",
           "title": "Я нигде не дома",
           "slug": "ya-nigde-ne-doma"
+        },
+        {
+          "slug": "kak-detskie-pereezdy-otzyvayutsya-vo-vzrosloy-zhizni",
+          "title": "Как детские переезды отзываются во взрослой жизни"
         }
       ]
     }

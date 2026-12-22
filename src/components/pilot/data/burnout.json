@@ -147,7 +147,8 @@
       "lead": "Что остаётся за кадром, когда в конце года вас опять благодарят за отличную работу.",
       "name": "card-023-007.webp",
       "alt": "Крепость у туманной реки",
-      "slug": "vygoranie-kotoroe-vyglyadit-kak-normalnaya-zhizn"
+      "slug": "vygoranie-kotoroe-vyglyadit-kak-normalnaya-zhizn",
+      "cardTitle": "Выгорание, которого никто не видит"
     },
     {
       "code": "К02-С02",
@@ -155,7 +156,8 @@
       "lead": "Как вышло, что вы выдержали полгода проверок и сорвались из-за сломанного принтера?",
       "name": "card-023-043.webp",
       "alt": "Осенний парк у моста",
-      "slug": "pochemu-ya-tak-ustal-esli-nichego-strashnogo-ne-sluchilos"
+      "slug": "pochemu-ya-tak-ustal-esli-nichego-strashnogo-ne-sluchilos",
+      "cardTitle": "Почему я так устал?"
     },
     {
       "code": "К02-С03",
@@ -163,7 +165,8 @@
       "lead": "Зачем вы в одиннадцать вечера открываете рабочий чат, хотя звук сами же и отключили?",
       "name": "card-023-010.webp",
       "alt": "Старая канатная дорога над зимним морем",
-      "slug": "rabochiy-den-zakonchilsya-a-ya-vse-esche-na-rabote"
+      "slug": "rabochiy-den-zakonchilsya-a-ya-vse-esche-na-rabote",
+      "cardTitle": "Я дома, а мыслями всё ещё на работе"
     },
     {
       "code": "К02-С05",
@@ -171,7 +174,8 @@
       "lead": "Кто работал на вашем месте до вас и сколько он продержался?",
       "name": "card-023-011.webp",
       "alt": "Чайки над спокойным морем и волноломом",
-      "slug": "vygoranie-kogda-problema-ne-v-vas-a-v-kompanii"
+      "slug": "vygoranie-kogda-problema-ne-v-vas-a-v-kompanii",
+      "cardTitle": "Когда выгорает весь отдел"
     },
     {
       "code": "К02-С07",
@@ -187,7 +191,8 @@
       "lead": "Вы отдохнули и даже соскучились по коллегам, а от одной мысли о понедельнике мутит.",
       "name": "card-023-047.webp",
       "alt": "Аллея к собору на закате",
-      "slug": "pochemu-posle-vygoraniya-strashno-vozvraschatsya-k-rabote"
+      "slug": "pochemu-posle-vygoraniya-strashno-vozvraschatsya-k-rabote",
+      "cardTitle": "Страшно вернуться на работу"
     }
   ],
   "series": [
@@ -223,6 +228,10 @@
           "code": "К02-С05",
           "title": "Выгорание: когда проблема не в вас, а в компании",
           "slug": "vygoranie-kogda-problema-ne-v-vas-a-v-kompanii"
+        },
+        {
+          "slug": "kogda-vse-nachinayut-besit",
+          "title": "Когда все начинают бесить"
         },
         {
           "code": "К02-С07",

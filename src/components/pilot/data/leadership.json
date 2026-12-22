@@ -148,7 +148,8 @@
       "lead": "На встрече вы похвалили сотрудника за старание. А вечером открыли его файл и переделали всё сами. Что помешало вам сказать, что именно не получилось?",
       "name": "card-017-024.webp",
       "alt": "Памятник и замок на холме",
-      "slug": "kak-skazat-sotrudniku"
+      "slug": "kak-skazat-sotrudniku",
+      "cardTitle": "Трудный разговор с сотрудником"
     },
     {
       "code": "К04-L03",
@@ -164,7 +165,14 @@
       "lead": "Почему короткое «ок» от директора может испортить вам весь выходной?",
       "name": "card-017-015.webp",
       "alt": "Эдинбургский замок на скале",
-      "slug": "nachalnik-ne-roditel"
+      "slug": "nachalnik-ne-roditel",
+      "cardTitle": "Почему компания не семья"
+    },
+    {
+      "name": "card-017-003.webp",
+      "title": "После повышения моя работа стала совсем другой",
+      "slug": "posle-povysheniya-moya-rabota-stala-sovsem-drugoy",
+      "cardTitle": "Как меняется работа после повышения"
     },
     {
       "code": "К04-L06",
@@ -180,7 +188,8 @@
       "lead": "Кому вы можете признаться, что сомневаетесь в решении, которое утром объявили команде?",
       "name": "card-017-007.webp",
       "alt": "Старый город против солнца",
-      "slug": "odinochestvo-otvetstvennosti-chto-mozhno-razdelit-esli-reshenie-vse"
+      "slug": "odinochestvo-otvetstvennosti-chto-mozhno-razdelit-esli-reshenie-vse",
+      "cardTitle": "Когда решать приходится одному"
     }
   ],
   "series": [
@@ -188,6 +197,10 @@
       "name": "Руководитель и другие люди",
       "index": null,
       "parts": [
+        {
+          "slug": "posle-povysheniya-moya-rabota-stala-sovsem-drugoy",
+          "title": "После повышения моя работа стала совсем другой"
+        },
         {
           "code": "К04-L06",
           "title": "Другие люди не продолжение меня",
