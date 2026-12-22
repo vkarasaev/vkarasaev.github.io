@@ -1,0 +1,59 @@
+---
+import Page from '../../layouts/Page.astro';
+import { byPublication, getBlogFormatLabel, getBlogHref, getBlogSlug } from '../../utils/blog';
+import { getCollection } from 'astro:content';
+import current from '../../data/newTopics.json';
+import { perPage, pageUrl, topicNames } from './catalog';
+import Browse from './Browse.astro';
+import Elsewhere from './Elsewhere.astro';
+import './archive.css';
+
+const sections:Record<string,string> = current;
+const { number = 1 } = Astro.props;
+const all = (await getCollection('blog', ({ data }) => !data.draft && data.lang === 'ru')).sort(byPublication);
+const count = Math.ceil(all.length / perPage);
+const posts = all.slice((number - 1) * perPage, number * perPage);
+const first = number === 1;
+const fmt = new Intl.DateTimeFormat('ru-RU',{day:'numeric', month:'long',year:'numeric',timeZone:'UTC'});
+const pages = Array.from({length:count}, (_,i)=>i+1).filter(n=>n===1||n===count||Math.abs(n-number)<=1);
+const title = first ? 'Блог психолога Валерия Карасаева' : 'Блог · Страница '+number+' · Валерий Карасаев';
+---
+<Page title={title} wide
+  description={first ? 'Статьи и циклы о работе, отношениях, переезде и психотерапии. Пишет Валерий Карасаев, психолог и гештальт-терапевт.' : 'Страница '+number+' блога Валерия Карасаева. '+posts[0].data.title}
+  translation={first ? '/en/articles/' : undefined}>
+  <div class="archive">
+    <Browse page={number}/>
+    <div class="reading-list">
+      {posts.map((post,i)=>{
+        const d=post.data, lead=first&&i===0;
+        const tag=d.tags[0];
+        const subject=topicNames[sections[getBlogSlug(post)]] ?? (tag && tag[0].toUpperCase()+tag.slice(1));
+        const label=d.format==='series' || !subject ? getBlogFormatLabel(d.format) : subject;
+        return (
+          <article class:list={['story',{leadStory:lead}]}>
+            <a href={getBlogHref(post)} class="story-link">
+              {d.cover && <img width="840" height="560" src={d.cover} alt="" decoding="async" loading={i < 2 ?'eager':'lazy'} fetchpriority={lead?'high':'auto'}/>}
+              <div>
+                <div class="story-info">
+                  <span>{label}</span>
+                  {lead && <time datetime={d.date.toISOString().slice(0,10)}>{fmt.format(d.date)}</time>}
+                </div>
+                <h2>{d.title}</h2>
+                {lead && <p>{d.description}</p>}
+              </div>
+            </a>
+          </article>
+        );
+      })}
+    </div>
+    {count>1 && <nav aria-label="Страницы блога" class="page-nav">
+      {number>1 && <a rel="prev" href={pageUrl(number-1)} aria-label="Предыдущая страница"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a>}
+      {pages.map((n,i)=><>
+        {i>0 && n-pages[i-1]>1 && <span aria-hidden="true">…</span>}
+        <a href={pageUrl(n)} aria-current={number===n?'page':undefined} aria-label={'Страница '+n}>{n}</a>
+      </>)}
+      {count > number && <a rel="next" href={pageUrl(number+1)} aria-label="Следующая страница"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>}
+    </nav>}
+    {first && <Elsewhere/>}
+  </div>
+</Page>

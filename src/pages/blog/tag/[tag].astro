@@ -1,5 +1,7 @@
 ---
 // Страницы тегов /blog/tag/<tag>/ (правка 13): рабочая фильтрация по тегам.
+import Browse from '../../../components/blog/Browse.astro';
+import {topics} from '../../../components/blog/catalog';
 import Page from '../../../layouts/Page.astro';
 import { getCollection } from 'astro:content';
 import { byPublication, getBlogFormatLabel, getBlogHref } from '../../../utils/blog';
@@ -9,10 +11,11 @@ export async function getStaticPaths() {
   const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
   return tags.map((tag) => ({
     params: { tag },
-    props: { posts: posts.filter((p) => p.data.tags.includes(tag)).sort(byPublication), tag, tags },
+    props: { posts: posts.filter((p) => p.data.tags.includes(tag)).sort(byPublication), tag },
   }));
 }
-const { posts, tag, tags } = Astro.props;
+const { posts, tag } = Astro.props;
+const direction=topics[tag];
 const fmt = (d: Date) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
@@ -22,16 +25,8 @@ const fmt = (d: Date) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 
   wide={true}
   hideCta={true}
 >
-  <div class="page-head">
-    <div class="kicker">Блог · тема</div>
-    <h1 class="page-title">#{tag}</h1>
-  </div>
-
-  <div class="tag-row">
-    <a href="/blog/" class="tag-chip">Все</a>
-    {tags.sort().map((t) => <a href={`/blog/tag/${t}/`} class={'tag-chip' + (t === tag ? ' active' : '')}>#{t}</a>)}
-  </div>
-
+  <Browse tag={tag}/>
+  {direction && <a class="read-practice" data-reading-link href={'/'+direction[0]+'/'}>{direction[1]}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>}
   <div class="grid-2">
     {posts.map((p) => (
       <article class="post-card">

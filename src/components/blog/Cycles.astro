@@ -1,0 +1,54 @@
+---
+import { getBlogHref,getBlogSlug } from '../../utils/blog';
+import { getCollection } from 'astro:content';
+import {topicNames} from './catalog';
+import Browse from './Browse.astro';
+import book from '../../data/themePhotos.json';
+type Series = { name:string; index?:{slug:string}|null; parts:{slug:string}[] };
+type Landing = { hero:string[]; series: Series[] };
+const modules=import.meta.glob<{default:Landing}>('../pilot/data/*.json',{eager:true});
+const posts=await getCollection('blog',({data})=>!data.draft && data.lang==='ru');
+const bySlug=new Map(posts.map(p=>[getBlogSlug(p),p]));
+const dedicated=new Set<string>();
+const chapters=book.map(({key})=>{
+  const data=modules['../pilot/data/'+key+'.json'].default;
+  const cycles=data.series.map((cycle,i)=>{
+    const parts=cycle.parts.filter(p=>bySlug.has(p.slug));
+    const slug=cycle.index?.slug;
+    const post=slug ? bySlug.get(slug) : undefined;
+    if(post) dedicated.add(getBlogSlug(post));
+    return {
+      title:cycle.name, count:parts.length,
+      url:post ? getBlogHref(post) : '/'+key+'/#cycle-'+(i+1),
+      cover:(post||bySlug.get(parts[0]?.slug))?.data.cover
+    };
+  }).filter(c=>c.count);
+  return {key,title:topicNames[key] ?? data.hero[0],cycles};
+});
+const more=posts.filter(p=>p.data.format==='series' && !dedicated.has(getBlogSlug(p)))
+ .sort((a,b)=>a.data.title.localeCompare(b.data.title,'ru'))
+ .map(p=>({
+    title:p.data.title.replace(/^Цикл «(.+)»$/,'$1'),
+    url:getBlogHref(p),cover:p.data.cover,
+    count:new Set([...(p.body??'').matchAll(/\]\((\/blog\/[^)\s]+\/)\)/g)].map(m=>m[1])).size
+ }));
+if(more.length) chapters.push({key:'therapy',title:'О психотерапии',cycles:more});
+const plural=new Intl.PluralRules('ru');
+const endings:Record<string,string>={one:'статья',few:'статьи'};
+const label=(n:number)=>n+' '+(endings[plural.select(n)]??'статей');
+---
+<Browse cycles/>
+{chapters.filter(c=>c.cycles.length).map(group=>(
+  <section class="cycle-group">
+    <h2><a href={'/'+group.key+'/'} data-reading-link>{group.title}</a></h2>
+    <div>
+      {group.cycles.map(c=>(
+        <a class="cycle-entry" href={c.url}>
+          {c.cover && <img src={c.cover} width="140" height="96" loading="lazy" alt=""/>}
+          <span>{c.title}{c.count>0 && <small>{label(c.count)}</small>}</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a>
+      ))}
+    </div>
+  </section>
+))}

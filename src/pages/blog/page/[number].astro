@@ -1,0 +1,12 @@
+---
+import {getCollection} from 'astro:content';
+import Archive from '../../../components/blog/Archive.astro';
+import {perPage} from '../../../components/blog/catalog';
+export async function getStaticPaths(){
+  const all=await getCollection('blog',({data})=>!data.draft && data.lang==='ru');
+  return Array.from({length:Math.max(0,Math.ceil(all.length/perPage)-1)},(_,i)=>({
+    params:{number:String(i+2)},props:{number:i+2}
+  }));
+}
+---
+<Archive number={Astro.props.number}/>
