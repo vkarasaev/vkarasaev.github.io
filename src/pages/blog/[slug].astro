@@ -2,8 +2,10 @@
 // Шаблон статьи (T6): крупный serif-заголовок (editorial-акцент, см. «(A2-10) Сайт / 05 Дизайн-система» на Диске),
 // автоматическая подпись + CTA. Кнопка «оригинал» ведет на площадку-источник.
 import Page from '../../layouts/Page.astro';
+import topics from '../../data/newTopics.json';
+import {articleDirection,chapter} from '../../data/articleDirections';
 import { getCollection, render } from 'astro:content';
-import { getBlogFormatLabel, getBlogHref, getBlogSlug } from '../../utils/blog';
+import { byPublication, getBlogFormatLabel, getBlogHref, getBlogSlug } from '../../utils/blog';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -23,6 +25,8 @@ const availableRelated = await getCollection('blog', ({ data }) => !data.draft &
 const relatedBySlug = new Map(availableRelated.map((item) => [getBlogSlug(item), item]));
 const relatedByHref = new Map(availableRelated.map((item) => [getBlogHref(item), item]));
 const currentHref = getBlogHref(post);
+const cycle = chapter(getBlogSlug(post));
+const directionLink = ru ? articleDirection(getBlogSlug(post)) : undefined;
 const parentSeries = availableRelated.filter((item) =>
   item.id !== post.id
   && item.data.format === 'series'
@@ -55,14 +59,16 @@ const manualRelated = d.related
   .map((slug) => relatedBySlug.get(slug))
   .filter((item) => item && item.id !== post.id && !parentSeriesIds.has(item.id) && !seriesSiblingIds.has(item.id));
 const manualIds = new Set(manualRelated.map((item) => item.id));
+const topic=(slug:string)=>(topics as Record<string,string>)[slug]
 const automaticRelated = availableRelated
   .filter((item) => item.id !== post.id && !parentSeriesIds.has(item.id) && !seriesSiblingIds.has(item.id) && !manualIds.has(item.id))
   .map((item) => {
     const sharedTags = item.data.tags.filter((tag) => d.tags.includes(tag)).length;
-    const score = sharedTags * 10 + (item.data.format === d.format ? 2 : 0);
+    const sameTopic=topic(getBlogSlug(post)) && topic(getBlogSlug(post))===topic(getBlogSlug(item));
+    const score = (sameTopic ? 80 : 0) + sharedTags * 10 + (item.data.format === d.format ? 2 : 0);
     return { item, score };
   })
-  .sort((a, b) => b.score - a.score || b.item.data.date.valueOf() - a.item.data.date.valueOf())
+  .sort((a, b) => b.score - a.score || byPublication(a.item,b.item))
   .map(({ item }) => item);
 const relatedPosts = [...manualRelated, ...seriesSiblings, ...automaticRelated].slice(0, 3);
 ---
@@ -86,6 +92,15 @@ const relatedPosts = [...manualRelated, ...seriesSiblings, ...automaticRelated].
           {d.tags.map((t) => <a href={`/blog/tag/${t}/`} class="tag-chip">#{t}</a>)}
         </div>
       )}
+      {!parentSeries.length && cycle && (
+        <nav class="article-series-nav" aria-label="Цикл статьи">
+          <a class="article-series-link" href={cycle.href}>
+           <span class="article-series-kicker">Из цикла</span>
+           <span class="article-series-title">«{cycle.title}»</span>
+           <span class="article-series-action">Все материалы <span aria-hidden="true">→</span></span>
+          </a>
+        </nav>
+      )}
       {parentSeries.length > 0 && (
         <nav class="article-series-nav" aria-label={ru ? 'Циклы статьи' : 'Article series'}>
           {parentSeries.map((series) => (
@@ -105,6 +120,9 @@ const relatedPosts = [...manualRelated, ...seriesSiblings, ...automaticRelated].
       <div class="prose">
         <Content />
       </div>
+      {directionLink && <aside class="article-direction" id="individual" aria-label="Индивидуальная работа">
+        <a href={directionLink.href}><span>{directionLink.text}</span><span class="arr" aria-hidden="true">→</span></a>
+      </aside>}
       <footer class="article-signature" id="article-end">
         <a href={ru ? '/about/' : '/en/'} class="article-signature-photo" aria-label={ru ? 'Об авторе' : 'About the author'}>
           <img src="/images/photo/author-valeriy.jpg" alt={ru ? 'Валерий Карасаев' : 'Valeriy Karasaev'} />

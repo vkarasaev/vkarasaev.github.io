@@ -1,9 +1,5 @@
 ---
-// ГЛАВНАЯ (бывшая /home, переезд 2026-07-14): полная страница - каноническая
-// главная для всех экранов, индексируется. Компактный линк-хаб переехал на
-// /start/ (лендинг для ссылок из соцсетей), /home/ редиректит сюда (astro.config).
-// Логика: hero-обещание → «это про вас» → доверие (два мира) → как работает →
-// форматы → тексты → живой человек → финальный CTA. Всё в каноне Premium Dark.
+// Главная с восемью направлениями. Тексты карточек берутся из homeTopics.
 import Base from '../layouts/Base.astro';
 import Burger from '../components/Burger.astro';
 import SocIcons from '../components/SocIcons.astro';
@@ -15,7 +11,15 @@ import { homeTopics, topicLinkLabel } from '../data/homeTopics';
 import '../styles/main.css';
 import '../styles/inner.css';
 import '../styles/home.css';
+import '../components/layouts/final.css';
+import book from '../data/themePhotos.json';
+import {picture} from '../components/layouts/finalPhotos';
 
+const topics=await Promise.all(homeTopics.map(async (topic,i)=>{
+  const d=book[i];
+  const src=d.hero.startsWith('/')?d.hero:await picture(d.hero,true);
+  return {...topic,href:"/"+d.key+'/',planned:false,img:{src,pos:d.focus}};
+}));
 const posts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === 'ru' && data.featured))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
@@ -88,24 +92,22 @@ const fmt = (d) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long'
       </div>
     </section>
 
-    <!-- «Основные темы моей практики» (решение Валерия 21.11.2026). Тексты и кадры: src/data/homeTopics.js.
-         От 640px плашки с кадром слева (две в ряд с 960px), на телефоне раскрытие с плюсами без кадров.
-         Ссылка только у тем с готовой страницей (без planned): на плашке вся плашка, в раскрытии золотая строка. -->
-    <section class="hx-sec tp-band">
+    <!-- На телефоне темы раскрываются, на широком экране кликабельна вся карточка. -->
+    <section class="hx-sec tp-band" id="themes">
       <h2 class="hx-h2">Основные темы моей практики</h2>
       <div class="wk tq-acc">
-        {homeTopics.map((x) => (
+        {topics.map((x) => (
           <details>
-            <summary><span class="wk-t">{x.t}</span></summary>
+            <summary><span class="thumb-wrap"><img class="tq-thumb" src={x.img.src} alt="" style={'object-position:'+x.img.pos} loading="lazy" /></span><span class="wk-t">{x.t}</span></summary>
             <div class="wk-body"><p>{x.d}</p>{!x.planned && <p style="margin-top: 10px; font-size: 14px;"><a href={x.href} style="color: var(--gold); text-decoration: none;">{topicLinkLabel} →</a></p>}</div>
           </details>
         ))}
       </div>
       <ul class="tq">
-        {homeTopics.map((x) => {
+        {topics.map((x) => {
           const Tag = x.planned ? 'div' : 'a';
           return (
-            <li><Tag class="tq-card" href={x.planned ? undefined : x.href}><img class="tq-img" src={x.img.src} alt="" style={`object-position: ${x.img.pos}`} width="600" height="400" loading="lazy" /><div class="tq-copy"><h3 class="tq-name">{x.t}</h3><p class="tq-text">{x.d}</p></div></Tag></li>
+            <li><Tag class="tq-card" href={x.planned ? undefined : x.href}><div class="tq-frame"><img class="tq-img" src={x.img.src} alt="" style={`object-position: ${x.img.pos}`} width="600" height="400" loading="lazy" /></div><div class="tq-copy"><h3 class="tq-name">{x.t}</h3><p class="tq-text">{x.d}</p></div></Tag></li>
           );
         })}
       </ul>

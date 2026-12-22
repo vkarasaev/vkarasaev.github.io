@@ -1,0 +1,76 @@
+/* Сетка сайта. Названия дают оглавление по левому краю. В правой колонке один поток текста. */
+.sections{--edge:28.43%;--alley:7.84%}
+.sections .section-row{display:grid;grid-template-columns:var(--edge) minmax(0,1fr);column-gap:var(--alley);align-items:start}
+.sections .section-row>h2{display:grid;gap:14px;align-content:start;line-height:1.09}
+.sections .section-row>h2 span{display:flex;align-items:center;gap:15px;font:400 1.375rem/1 var(--serif);font-variant-numeric:lining-nums;color:var(--act)}
+.sections .section-row>h2 span::after{content:'';height:1px;width:50px;background:var(--gold);opacity:.62}
+.sections .narration>.section-row+.section-row,.sections .narration .city-pair+section{margin-top:var(--step)}
+.sections .city-pair,.sections .timeline{display:grid;grid-template-columns:1fr 1fr;gap:18px;grid-column:1/-1}
+.sections .city-pair{margin-top:40px}
+.sections .city-pair img{aspect-ratio:1.67}
+.sections .timeline{margin-top:32px}
+.sections .timeline img{aspect-ratio:1.55}
+.sections #situations ul{border-block:1px solid var(--border)}
+.sections .situations li{position:relative;padding-block:19px}
+.sections .situations li::before{content:'';background:var(--gold);width:15px;height:1px;position:absolute;left:-32px;top:34px}
+.sections .situations li+li{border-top:1px solid var(--line)}
+.sections .copy>p{max-width:100%}
+.sections #choice>div .answers{margin-top:32px}
+.sections #author{border-top:1px solid var(--border);padding-top:var(--step)}
+.sections #reading .quiet{margin-top:12px}
+.sections .cycles summary>span{display:grid;flex:1;align-items:center;gap:12px;grid-template-columns:1fr auto}
+.sections #reading .articles{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;margin-top:38px}
+.sections #reading .piece{gap:13px}
+.sections #reading .piece img{aspect-ratio:1.9}
+.sections .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.sections .letter{gap:10px;display:grid;align-content:start}
+.sections .posts img{aspect-ratio:1.33;margin-bottom:4px}
+.sections #personal+#contact{margin-top:0;border-top:none}
+@media(min-width:760px) and (max-width:950px){
+ .sections{--alley:6.5%}
+ .sections .posts img{aspect-ratio:1.12}
+ .sections .timeline img{aspect-ratio:.96}
+}
+@media(max-width:759px){
+ .sections .section-row{display:block}
+ .sections .section-row>h2{display:flex;align-items:baseline;gap:13px;margin-bottom:20px}
+ .sections .section-row h2 span{font-size:1.25rem}
+ .sections .section-row h2 span:after{display:none}
+ .sections .city-pair,.sections .timeline{gap:9px;margin-top:22px}
+ .sections .city-pair img{aspect-ratio:1.03}
+ .sections .timeline img{aspect-ratio:.95}
+ .sections .timeline img[data-role="me"]{object-position:32% 34%}
+ .sections #situations .situations li{padding:15px 0 15px 24px}
+ .sections .situations li::before{width:12px;left:0;top:29px}
+ .sections #choice>div .answers{margin-top:23px}
+ .sections #author{padding-top:0;border:0}
+ .sections #reading>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap;margin-bottom:16px}
+ .sections #reading .quiet{margin-top:0}
+ .sections #reading .articles{grid-template-columns:1fr;gap:0;margin-top:14px}
+ .sections #reading .piece{grid-template-columns:31% minmax(0,1fr);align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-block:14px}
+ .sections #reading .piece img{aspect-ratio:1.34}
+ .sections .posts{margin-top:20px;gap:18px}
+ .sections .posts img{aspect-ratio:1}
+}
+@media(max-width:379px){
+ .sections .posts{grid-template-columns:1fr;gap:26px}
+ .sections .letter{grid-template-columns:27% 1fr;column-gap:16px}
+ .sections .posts .letter img{grid-row:1/3;align-self:center;aspect-ratio:.83}
+}
+
+.sections .bridge{aspect-ratio:3.28;margin-bottom:var(--step)}
+@media(max-width:759px){.sections .bridge{aspect-ratio:1.94}}
+
+/* Кадрирование панорам на широком экране. */
+@media(min-width:760px){
+ .practice[data-theme=divorce] .sections .bridge{object-position:center 34%}
+ .practice[data-theme=immigration] .sections .bridge{object-position:center 90%}
+ .practice[data-theme=leadership] .sections .bridge{object-position:center 38%}
+}
+
+@media(min-width:781px){
+ .sections #reading .articles[data-total="1"]{grid-column:2; margin-top:26px;grid-template-columns:1fr}
+ .sections #reading .articles[data-total="1"] .piece{display:grid;grid-template-columns:35% minmax(0,1fr);align-items:center;gap:22px}
+ .sections #reading .articles[data-total="1"] .piece img{aspect-ratio:1.55}
+}
+.cycles details[id]{scroll-margin-top:6rem}

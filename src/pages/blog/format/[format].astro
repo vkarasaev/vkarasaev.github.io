@@ -1,7 +1,7 @@
 ---
 import Page from '../../../layouts/Page.astro';
 import { getCollection } from 'astro:content';
-import { BLOG_FORMAT_LABELS, getBlogFormatLabel, getBlogHref, type BlogFormat } from '../../../utils/blog';
+import { BLOG_FORMAT_LABELS, byPublication, getBlogFormatLabel, getBlogHref, type BlogFormat } from '../../../utils/blog';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft && data.lang === 'ru');
@@ -11,7 +11,7 @@ export async function getStaticPaths() {
   return formats.map((format) => ({
     params: { format },
     props: {
-      posts: posts.filter((post) => post.data.format === format).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()),
+      posts: posts.filter((post) => post.data.format === format).sort(byPublication),
       format,
       formats,
     },

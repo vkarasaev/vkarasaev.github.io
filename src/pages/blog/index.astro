@@ -3,10 +3,10 @@
 // блок «где я пишу еще». Болванки помечены в самих статьях.
 import Page from '../../layouts/Page.astro';
 import { getCollection } from 'astro:content';
-import { getBlogFormatLabel, getBlogHref } from '../../utils/blog';
+import { byPublication, getBlogFormatLabel, getBlogHref } from '../../utils/blog';
 
 const all = (await getCollection('blog', ({ data }) => !data.draft && data.lang === 'ru'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  .sort(byPublication);
 const featured = all.filter((p) => p.data.featured);
 const tags = [...new Set(all.flatMap((p) => p.data.tags))].sort();
 const fmt = (d: Date) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -35,7 +35,7 @@ const fmt = (d: Date) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 
   <div class="grid-3">
     {featured.map((p) => (
       <article class="post-card">
-        {p.data.cover && <img src={p.data.cover} alt={p.data.title} style="width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 8px; margin-bottom: 12px;" loading="lazy" />}
+        {p.data.cover && <img decoding="async" width="840" height="560" src={p.data.cover} alt={p.data.title} style="width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 8px; margin-bottom: 12px;" loading="lazy" />}
         <div class="post-card-meta">
           <a href={`/blog/format/${p.data.format}/`} class="post-format">{getBlogFormatLabel(p.data.format)}</a>
           <span class="post-date">{fmt(p.data.date)}</span>
@@ -50,7 +50,7 @@ const fmt = (d: Date) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 
   <div class="grid-2">
     {all.map((p) => (
       <article class="post-card">
-        {p.data.cover && <img src={p.data.cover} alt={p.data.title} style="width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 8px; margin-bottom: 12px;" loading="lazy" />}
+        {p.data.cover && <img decoding="async" width="840" height="560" src={p.data.cover} alt={p.data.title} style="width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 8px; margin-bottom: 12px;" loading="lazy" />}
         <div class="post-card-meta">
           <a href={`/blog/format/${p.data.format}/`} class="post-format">{getBlogFormatLabel(p.data.format)}</a>
           <span class="post-date">{fmt(p.data.date)}</span>

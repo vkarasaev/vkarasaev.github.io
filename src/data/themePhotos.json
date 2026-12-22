@@ -1,0 +1,42 @@
+[
+  {
+    "key": "meaning",
+    "focus": "50% 50%",
+    "hero": "026-005.webp"
+  },
+  {
+    "key": "burnout",
+    "focus": "58% 36%",
+    "hero": "051-001.webp"
+  },
+  {
+    "key": "career",
+    "focus": "76% 34%",
+    "hero": "/images/direction/career-water.jpg"
+  },
+  {
+    "key": "leadership",
+    "focus": "56% 26%",
+    "hero": "017-050-second.png"
+  },
+  {
+    "key": "divorce",
+    "focus": "66% 53%",
+    "hero": "019-067.webp"
+  },
+  {
+    "key": "immigration",
+    "focus": "50% 50%",
+    "hero": "029-010.webp"
+  },
+  {
+    "key": "relationships",
+    "focus": "45% 21%",
+    "hero": "021-017.webp"
+  },
+  {
+    "key": "men",
+    "focus": "49% 55%",
+    "hero": "018-044.webp"
+  }
+]

@@ -1,0 +1,53 @@
+---
+import Page from '../../layouts/Page.astro'
+import {shared,t,account as site} from './material'
+import {picture,shareImage} from '../layouts/finalPhotos'
+import Reader from './Reader.astro'
+import '../../styles/direction.css'
+import '../layouts/compositions.css'
+import '../layouts/final.css'
+import './rhythm.css'
+const {kind,photos,page:x}=Astro.props
+const sofa=x.sofa?await picture(x.sofa):undefined
+const [topic,title,sub]=x.hero
+const split=title.indexOf(x.splitAt)
+const lines=split>0?[title.slice(0,split).trim(),title.slice(split)]:[title]
+const price=site.session.priceRub+' / '+site.session.priceEur;
+const info=[[site.session.durationShort,'индивидуальная сессия'],[price,'стоимость'],['Онлайн','или очно в Москве'],[site.intro.minutes+' минут','бесплатное знакомство']]
+const service={
+ '@context':'https://schema.org','@type':'Service',
+ name:x.service,
+ serviceType:topic,description:x.description,url:new URL('/'+x.key+'/',Astro.site).href,
+ provider:{'@type':'Person',name:site.name,jobTitle:'Психолог, гештальт-терапевт',url:new URL('/about/',Astro.site).href},
+ offers:[['RUB',site.session.priceRub],['EUR',site.session.priceEur]].map(([priceCurrency,value])=>({'@type':'Offer',priceCurrency,price:value.replace(/[^0-9]/g,''),name:'Индивидуальная сессия, '+site.session.durationShort}))
+}
+---
+<Page title={x.title} description={x.description} wide ogImage={await shareImage(x.photos.hero.name)} hideCta>
+ <script is:inline type="application/ld+json" set:html={JSON.stringify(service)} />
+ <article class="d9 practice" data-theme={x.key} data-photo={x.photoId} data-design={kind}>
+  <div id="cover" data-place="hero">
+   <div class="ed grid" data-theme={x.key} data-opening="grid">
+    <header class="opening bleed">
+     <div class="cover-photo">
+      {sofa ? <div class="portrait-frame">
+       <img {...photos.hero} fetchpriority="high"/>
+       <img class="sofa" src={sofa} alt="" aria-hidden="true"/>
+      </div> : <img {...photos.hero} fetchpriority="high"/>}
+     </div>
+     <div class="cover-words">
+      <div class="heading-copy">
+       <h1 class="d9-display"><span class="topic" set:html={t(topic)}/>{' '}{lines.map(s=><><span set:html={t(s)}/>{' '}</>)}</h1>
+      </div>
+      <div class="intro-copy">
+       <p class="lede" set:html={t(sub)}/>
+       <a href={site.telegram} class="d9-btn">Написать Валерию</a>
+       <p class="byline">{shared.by.map(s=><span set:html={t(s)}/>)}</p>
+      </div>
+     </div>
+    </header>
+    <dl class="d9-facts">{info.map(([k,v])=><div><dt set:html={t(k)}/>{' '}<dd set:html={t(v)}/></div>)}</dl>
+   </div>
+  </div>
+  <div class:list={['edition','reading-order',kind]}><slot/><Reader/></div>
+ </article>
+</Page>

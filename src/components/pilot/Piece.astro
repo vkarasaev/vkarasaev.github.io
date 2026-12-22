@@ -1,0 +1,8 @@
+---
+import {t} from './material'
+const {item}=Astro.props
+---
+<a href={item.href} class="piece">
+  <img width="840" height="560" src={item.cover} alt="" loading="lazy"/>
+  <span class="piece-title" set:html={t(item.title)}/>
+</a>

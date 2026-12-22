@@ -1,0 +1,197 @@
+/* Общее с принятой «Карьерой» берётся из direction.css и layout Page. */
+.ed{--sheet:min(1232px,calc(100vw - 80px));--gap:clamp(36px,5vw,86px);--space:clamp(74px,7vw,110px);--focus:50% 43%;--place:50% 50%;--start-x:50%;--body:#dedad2;--quiet:#b3ada4}
+.ed[data-theme=career]{--focus:76% 32%;--start-x:87%;--place:38% 30%}
+.ed[data-theme=burnout]{--focus:59% 46%;--start-x:65%;--place:50% 51%}
+.ed[data-theme=leadership]{--focus:67% 12%;--start-x:69%;--place:34% 41%}
+.ed[data-theme=relationships]{--focus:48% 26%;--start-x:45%;--place:46% 28%}
+.ed[data-theme=meaning]{--focus:50% 38%;--start-x:53%;--place:50% 22%}
+.ed[data-theme=divorce]{--focus:70% 50%;--start-x:72%;--place:60% 43%}
+.ed[data-theme=immigration]{--focus:50% 43%;--start-x:52%;--place:63% 46%}
+.ed[data-theme=men]{--focus:50% 52%;--start-x:50%;--place:42% 45%}
+.ed :is(img,figure){display:block;min-width:0;margin:0}
+.ed img{width:100%;height:auto;object-fit:cover}
+.ed [data-role=me]{object-position:var(--place)}
+.ed .bleed{position:relative;width:100vw;margin-left:calc(50% - 50vw)}
+.ed .part,.ed #terms,.ed #cover{scroll-margin-top:94px}
+.ed .part{margin-top:var(--space)}
+.ed h1,.ed h2{margin:0;color:var(--ink);font-weight:400}
+.ed h1{font-size:clamp(48px,4.7vw,70px);line-height:1.04;letter-spacing:-.026em}
+.ed h1 span.nw{display:inline}
+.ed h2{font-size:clamp(33px,3vw,44px);line-height:1.09;letter-spacing:-.018em}
+.ed .topic,.ed .signature{margin:0 0 17px;color:var(--gold2);font:italic 400 clamp(22px,1.9vw,28px)/1.2 var(--serif)}
+.ed .signature{font-size:23px}
+.ed .byline{width:100%}.ed .byline .nw{white-space:nowrap}
+.ed .byline{font-size:15px;line-height:1.45;color:#d4d0c8}
+.ed .byline>span{display:block}
+.ed .intro-copy{display:grid;justify-items:start;gap:17px}
+.ed .lede{font-size:clamp(18px,1.43vw,21px);line-height:1.5;color:var(--ink);max-width:23em;margin:0 0 10px}
+.ed .d9-btn{letter-spacing:.065em;white-space:nowrap}
+.ed .d9-facts{margin:0;gap:22px}
+.ed .d9-facts dt{font-weight:500}
+.ed .cover-photo{position:relative;overflow:hidden}
+.ed .cover-photo img{height:100%;object-position:var(--focus)}
+.ed .cover-words{position:relative;align-self:center;z-index:1;display:grid;gap:26px}
+.ed .d9-prose{margin-top:25px;line-height:1.57}
+.ed .d9-links{margin-top:22px}
+.ed .d9-rows{margin:26px 0 0;padding-left:0}
+.ed .d9-rows li{font-family:var(--sans);font-style:normal;font-size:var(--t-text);line-height:1.54}
+.ed .passage,.ed .part,.ed .chapters{min-width:0}
+.ed .d9-start .d9-head{color:#19191c}
+.ed .d9-start{border-radius:var(--radius)}
+.ed .d9-terms dd{font-size:18px}
+.ed .d9-acc{display:block;border-top:1px solid var(--rule)}
+.ed details{border-bottom:1px solid var(--rule)}
+.ed .d9-acc summary{padding:21px 0;gap:18px}
+.ed .d9-acc summary .d9-state{font-size:clamp(23px,1.95vw,28px);font-weight:500;line-height:1.23}
+.ed .d9-acc-body{padding:0 28px 26px 0;gap:14px}
+.ed details[open] summary .d9-state{color:var(--gold2)}
+.ed .questions{display:grid;grid-template-columns:30% 1fr;gap:var(--gap);align-items:start}
+.ed .questions-title img{aspect-ratio:1.22;margin-top:30px}
+.ed .questions-title{position:sticky;top:104px}
+.ed .opening{isolation:isolate}
+.ed .opening-scene .d9-prose{color:var(--ink)}
+.ed .author-pair{display:grid;align-items:center;gap:var(--gap)}
+.ed .local-shot img{aspect-ratio:4/5}
+
+@media(min-width:930px){
+ .grid .opening{display:flex;align-items:center;min-height:clamp(550px,calc(100svh - 177px),810px);overflow:hidden}
+ .grid .cover-photo{position:absolute;inset:0}
+ .grid .cover-photo::after{content:'';position:absolute;inset:0}
+ .grid .cover-photo::after{background:linear-gradient(90deg,rgba(14,14,16,.97),rgba(14,14,16,.87) 29%,rgba(14,14,16,.69) 45%,rgba(14,14,16,.12) 65%,transparent 86%)}
+ .grid .cover-photo img{width:84%;margin-left:auto;object-position:var(--focus)}
+ .grid .cover-photo::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 16%,transparent 43%)}
+ .grid[data-theme=relationships] .cover-photo img,.grid[data-theme=meaning] .cover-photo img,.grid[data-theme=men] .cover-photo img{width:74%}
+ .grid[data-theme=relationships] .cover-photo::before,.grid[data-theme=meaning] .cover-photo::before,.grid[data-theme=men] .cover-photo::before{background:linear-gradient(90deg,var(--bg) 26%,transparent 47%)}
+ .grid .cover-words{width:1020px;max-width:calc(100vw - 80px);margin:auto;padding:62px 0}
+ .grid .cover-words>*{max-width:53%}
+ .grid .lede{max-width:21em}
+ .grid[data-theme=relationships] h1,.grid[data-theme=divorce] h1,.grid[data-theme=leadership] h1{font-size:clamp(44px,4.1vw,60px)}
+ .grid .on-rails,.grid .questions,.grid .author-pair{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:var(--rail-gap);align-items:start}
+ .grid .on-rails .d9-prose,.grid .d9-rows{margin:0}
+ .grid .on-rails .d9-head{position:sticky;top:100px}
+ .grid .on-rails .d9-head,.grid .d9-rail .d9-head,.grid .questions .d9-head{font-size:36px}
+ .grid .opening-scene .d9-prose{font-size:22px}
+ .grid .author-pair .local-shot{align-self:start}
+ .grid .author-pair img{aspect-ratio:4/5;border-radius:var(--radius)}
+ .grid .author-pair .bio h2{font-size:38px}
+ .grid .d9-rail{align-items:center}
+ .grid .approach .on-rails{margin-top:var(--space)}
+ .grid .twins,.grid .ribbon{display:grid;gap:16px;grid-template-columns:34fr 66fr;margin-top:56px}
+ .grid .ribbon{margin-top:0;grid-template-columns:66fr 34fr}
+ .grid .twins img,.grid .ribbon img{height:clamp(315px,35vw,425px);border-radius:var(--radius)}
+ .grid.landscape .twins{grid-template-columns:1fr 1fr}
+ .grid.landscape .twins img{height:335px}
+ .grid[data-theme=meaning] .ribbon{grid-template-columns:1.2fr 1fr}
+ .grid[data-theme=meaning] .ribbon img{height:480px}
+ .grid[data-theme=divorce] .ribbon,.grid[data-theme=relationships] .ribbon{grid-template-columns:1fr 1fr}
+ .grid[data-theme=divorce] .ribbon img,.grid[data-theme=relationships] .ribbon img{height:320px}
+ .grid[data-theme=men] h1{font-size:clamp(40px,4.3vw,62px)}
+ .story[data-theme=career] .examples img{aspect-ratio:1.54}
+ .story[data-theme=career] .examples figure{align-self:center}
+ .grid[data-theme=career] .ribbon{grid-template-columns:55fr 45fr}
+ .grid[data-theme=career] .ribbon img{height:360px}
+ .story .opening-scene,.story .examples,.story .approach,.story .author-pair{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(48px,6.6vw,108px)}
+ .story .opening-scene{margin-top:clamp(70px,8vw,115px)}
+ .story .opening-scene .d9-prose{font:400 clamp(24px,2.1vw,31px)/1.32 var(--serif)}
+ .story.landscape .opening-scene .local-shot img,.story .examples img{aspect-ratio:1.05}
+ .story .author-panorama{width:var(--sheet);margin-left:calc(50% - var(--sheet)/2)}
+ .story .author-panorama img{aspect-ratio:2.5/1;object-position:50% 54%}
+ .story .author-pair{margin-top:62px;grid-template-columns:1.13fr .87fr}
+ .story .author-pair figure,.story .approach figure{grid-area:1/2}
+ .story .author-pair img{aspect-ratio:1/1.13}
+ .story .examples{grid-template-columns:1fr 1fr}
+ .story .examples .d9-head{font-size:38px}
+ .story .approach{grid-template-columns:1.1fr .9fr}
+ .story .examples figure,.story .approach figure{position:sticky;top:100px;align-self:start}
+ .story .approach img{aspect-ratio:3/4}
+ .story[data-theme=meaning] .author-panorama{width:43%;float:right;margin:0 0 0 6%;position:relative}
+ .story[data-theme=meaning] .author-panorama img{aspect-ratio:3/4}
+ .story[data-theme=meaning] .author-pair{display:flex;flex-direction:column-reverse;gap:36px;margin-top:0;align-items:stretch}
+ .story[data-theme=meaning] .author-pair img{aspect-ratio:1.7}
+ .story[data-theme=meaning] .author{display:flow-root}
+ .story[data-theme=meaning] .author-pair .local-shot{width:82%}
+}
+@media(max-width:929px){
+ .ed{--space:64px;--gap:26px}
+ .ed .cover-words{padding:0 20px;gap:18px}
+ .ed .cover-photo img{width:100%;height:100%;object-position:var(--focus)}
+ .ed .cover-photo{aspect-ratio:1.55}
+ .ed .cover-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,var(--bg))}
+ .ed .topic,.ed .signature{font-size:22px;margin-bottom:12px}
+ .ed h1{font-size:clamp(34px,10.05vw,56px);line-height:1.06}
+ .ed:is([data-theme=divorce],[data-theme=relationships],[data-theme=leadership]) h1{font-size:clamp(29px,8.35vw,50px)}
+ .ed h2{font-size:clamp(30px,7vw,37px)}
+ .ed .cover-words .intro-copy{gap:14px}
+ .ed .lede{max-width:31em;font-size:18px;margin:0 0 5px}
+ .ed .byline{font-size:14px}
+ .ed .d9-btn{min-height:50px;padding:12px 22px}
+ .ed .d9-facts{gap:18px 14px;padding-block:22px}
+ .ed .d9-facts dd{font-size:14px}
+ .ed .d9-facts dt{font-size:23px}
+ .ed .d9-prose{margin-top:19px}
+ .ed .d9-rail{gap:0}
+ .ed .d9-rows{margin-top:20px}
+ .ed .d9-rows li{padding-left:24px}
+ .ed .d9-rows>li:before{width:12px}
+ .ed .questions{grid-template-columns:1fr}
+ .ed .questions-title{position:static}
+ .ed .d9-acc-body{padding-right:4px}
+ .ed .d9-acc summary{padding:18px 0}
+ .ed .d9-start{padding:25px 20px;gap:24px}
+ .ed .d9-terms dd{font-size:17px}
+ .ed .d9-terms>div{gap:12px}
+ .ed .d9-terms dt{max-width:42%;font-size:14px}
+ .ed .d9-start-actions{display:grid;gap:4px}
+ .ed .d9-start-actions a{justify-self:start}
+ .ed .d9-links{gap:0 18px;margin-top:12px}
+ .ed .d9-start .d9-link,.ed .d9-link{font-size:14px}
+ .ed .twins,.ed .ribbon{display:grid;gap:8px;grid-template-columns:2fr 3fr;margin:32px 0 0}
+ .ed .ribbon{grid-template-columns:3fr 2fr;margin:0 0 34px}
+ .ed .twins img,.ed .ribbon img{height:clamp(168px,48vw,365px);border-radius:7px}
+ .grid .cover-words{margin-top:-40px}
+ .grid .author-pair img,.story .author-pair img{aspect-ratio:1.38;border-radius:6px}
+ .grid .opening-scene .d9-prose,.story .opening-scene .d9-prose{color:var(--ink);font-size:20px}
+ .story .opening-scene .local-shot img,.story .approach .local-shot img{aspect-ratio:4/5}
+ .story .opening-scene,.story .examples{display:flex;flex-direction:column-reverse;gap:27px}
+ .story .opening-scene figure{width:76%;align-self:end}
+ .story .examples figure{margin-inline:-20px}
+ .story .examples img{aspect-ratio:1.52}
+ .story .author-panorama{margin:0 -20px 32px}
+ .story .author-panorama img{aspect-ratio:1.64}
+ .story[data-theme=meaning] .author-panorama img{aspect-ratio:1.24}
+ .story .author-pair{display:flex;flex-direction:column-reverse}
+ .story .author-pair figure{width:100%}
+ .story .approach figure{float:right;width:34%;margin:0 0 18px 20px}
+ .story .approach{display:flow-root}
+ .story .approach .d9-prose{clear:both;padding-top:6px}
+ .story .opening-scene figure img,.story .approach img{border-radius:5px}
+}
+@media(min-width:620px) and (max-width:929px){
+ .ed .cover-photo{aspect-ratio:2}
+ .ed .cover-words{padding-inline:6vw}
+ .ed .d9-facts{grid-template-columns:repeat(4,1fr)}
+ .ed .d9-facts dt{font-size:21px}
+ .ed .d9-facts dd{font-size:13px}
+ .ed .opening .lede{max-width:29em}
+ .ed .author-pair{display:grid;grid-template-columns:38% 1fr}
+ .ed .author-pair .local-shot{margin:0;width:100%}
+ .ed .author-pair img{aspect-ratio:4/5}
+ .story .opening-scene,.story .examples{display:grid;grid-template-columns:38% minmax(0,1fr);align-items:center;gap:30px}
+ .ed .opening-scene .local-shot,.ed .examples .local-shot,.ed .approach .local-shot{width:100%;margin:0}
+ .ed .local-shot img{aspect-ratio:3/4}
+ .story .approach .local-shot{width:36%;margin-left:26px}
+ .story .approach .d9-prose{clear:none;display:block}
+ .story .approach p+p{margin-top:15px}
+}
+@media(max-width:619px){
+ .ed .d9-facts dt{font-size:clamp(19px,5.7vw,25px)}
+ .ed .d9-facts dd{font-size:clamp(12px,3.55vw,14px)}
+}
+@media(max-width:374px){
+ .ed .d9-start{margin-inline:-8px;padding:24px 16px}
+ .ed .d9-terms dd{font-size:15px}
+ .ed .d9-terms dt{font-size:13px}
+ .ed .d9-acc summary{gap:12px}
+ .ed h1{font-size:9.6vw}
+ .ed:is([data-theme=divorce],[data-theme=relationships],[data-theme=leadership]) h1{font-size:8vw}
+}

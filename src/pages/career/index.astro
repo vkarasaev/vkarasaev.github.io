@@ -1,9 +1,5 @@
 ---
-// /career/ - лендинг направления «Карьера и профессиональная идентичность».
-// Страница собирается шаблоном из данных: чтобы добавить направление,
-// нужен файл данных в src/data/directions и такой же файл страницы.
-import DirectionLanding from '../../components/direction/DirectionLanding.astro';
-import { career } from '../../data/directions/career';
+import Sections from '../../components/pilot/sections.astro'
+import page from '../../components/pilot/data/career.json'
 ---
-
-<DirectionLanding direction={career} />
+<Sections page={page}/>

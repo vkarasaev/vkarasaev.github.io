@@ -1,0 +1,13 @@
+---
+import {t} from './material'
+const {cycles}=Astro.props
+---
+<div class="cycles">
+ {cycles.map(c=><details id={c.id} name="book-index">
+  <summary><span><span class="cycle-heading" set:html={t(c.name)}/> <small>{c.count}</small></span></summary>
+  <div class="inside">
+    {c.href&&<a href={c.href} class="quiet">Открыть цикл</a>}
+    <ol>{c.items.map(it=><li><a href={it.href} class="chapter" set:html={t(it.title)}/></li>)}</ol>
+  </div>
+ </details>)}
+</div>

@@ -163,7 +163,7 @@ const faq = [
 
 <Page
   title="Индивидуальная терапия с психологом · Валерий Карасаев"
-  description={`Индивидуальная терапия для взрослых в кризисах и жизненных переходах: выгорание, развод, иммиграция, карьера, отношения. Как проходит работа, условия и первая встреча. ${s.durationShort}, ${s.priceRub} или ${s.priceEur}, онлайн и очно в Москве.`}
+  description={`Индивидуальная терапия для взрослых в кризисах и жизненных переходах: выгорание, развод, иммиграция, карьера, одиночество руководителя, отношения. Как проходит работа, условия и первая встреча. ${s.durationShort}, ${s.priceRub} или ${s.priceEur}, онлайн и очно в Москве.`}
   wide={true}
   hideCta={true}
   translation="/en/therapy/"
@@ -180,6 +180,7 @@ const faq = [
         <p class="d9-hero-sub">Снаружи всё ок, а&nbsp;внутри пусто. Всё понимаешь&nbsp;- и&nbsp;не&nbsp;двигаешься. Если это знакомо, вы&nbsp;по&nbsp;адресу.</p>
         <div class="d9-hero-cta">
           <a class="d9-btn" href={site.telegramSession}>Записаться на первую сессию</a>
+          <a class="intro-call" href={site.telegramFreeCall}>Сначала созвониться · {site.intro.minutes} минут бесплатно</a>
           <p class="d9-hero-who">{site.name} · психолог, гештальт-терапевт</p>
         </div>
       </div>
@@ -453,3 +454,9 @@ const faq = [
     }
   </style>
 </Page>
+
+<style>
+ .tp-hero .d9-hero-cta .intro-call{display:inline-flex;min-height:44px;align-items:center;font:400 16px/1.35 var(--sans);text-decoration:underline;text-underline-offset:5px;color:var(--gold2)}
+ .tp-hero .d9-hero-cta{gap:7px}
+ @media(max-width:640px){.tp-hero .d9-hero-cta .intro-call{text-align:center;justify-content:center;justify-self:center;max-width:100%;text-wrap:balance}.tp-hero .d9-hero-cta{gap:5px}}
+</style>

@@ -1,0 +1,50 @@
+---
+import Folio from './Folio.astro'
+import {plates} from './material'
+import Body from './Body.astro'
+import Meet from './Contact.astro'
+import Booking from './Booking.astro'
+import Letters from './Letters.astro'
+import Contents from './Contents.astro'
+import Piece from './Piece.astro'
+const {page:x}=Astro.props
+const {photos:p,cards,cycles,letters}=await plates(x)
+import './sections.css'
+---
+<Folio page={x} kind="sections" photos={p}>
+ <div class="narration">
+  <section id="intro" class="section-row">
+   <h2><span aria-hidden="true">01</span> {x.headings[0]}</h2>
+   <Body page={x} part="intro"/>
+  </section>
+  <div class="city-pair"><img {...p.side} loading="lazy"/><img {...p.wide} loading="lazy"/></div>
+  <section id="situations" class="section-row">
+   <h2><span aria-hidden="true">02</span> {x.headings[1]}</h2>
+   <Body page={x} part="situations"/>
+  </section>
+  <section id="choice" class="section-row band">
+   <h2><span aria-hidden="true">03</span> {x.headings[2]}</h2>
+   <div><Body page={x} part="choice"/><Body page={x} part="answers"/></div>
+  </section>
+  <img class="bridge" {...p.a} loading="lazy"/>
+  <section id="approach" class="section-row">
+   <h2><span aria-hidden="true">04</span> {x.headings[3]}</h2>
+   <Body page={x} part="approach"/>
+  </section>
+  <section id="author" class="section-row">
+   <h2><span aria-hidden="true">05</span> {x.headings[4]}</h2>
+   <Body page={x} part="author"/>
+   <div class="timeline"><img {...p.b} loading="lazy"/><img {...p.me} loading="lazy"/></div>
+  </section>
+ </div>
+ <Booking/>
+ <section id="reading" class="section-row">
+  <div><h2>Почитать по теме</h2><a href="/blog/" class="quiet">Все статьи</a></div>
+  <Contents cycles={cycles}/>
+  <div class="articles" data-total={cards.length}>{cards.map(item=><Piece item={item}/>)}</div>
+ </section>
+ <section id="personal" class="section-row band">
+  <Letters part="heading"/><div class="posts">{letters.map(post=><Letters post={post}/>)}</div>
+ </section>
+ <section id="contact" data-place="contact"><Meet part="end"/></section>
+</Folio>
