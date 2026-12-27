@@ -2,6 +2,7 @@
 title: "Цикл «Близость и границы»"
 description: "О чём вы обычно спорите, когда одному хочется побыть вместе, а другому побыть одному?"
 date: 2026-12-22
+seoDescription: "Почему после удачного свидания хочется отдалиться, как пара возвращается к одной и той же ссоре и что происходит с невысказанной злостью."
 lang: ru
 format: series
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: tsikl-blizost-i-granitsy
 cover: /images/cover/tsikl-blizost-i-granitsy.webp
 source_channel: original
+seoTitle: "Близость и личные границы в отношениях. Шесть статей"
 
 ---
 

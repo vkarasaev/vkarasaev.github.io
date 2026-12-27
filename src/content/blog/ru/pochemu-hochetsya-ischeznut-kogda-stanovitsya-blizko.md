@@ -2,6 +2,7 @@
 title: "Почему хочется исчезнуть, когда становится близко"
 description: "Вчера было так хорошо вдвоём, откуда же утром взялось желание отменить следующую встречу?"
 date: 2026-12-22
+seoDescription: "Страх отказа и стыд за вчерашнюю откровенность могут обернуться придирками к партнёру. Как отличить потребность в паузе от избегания близости."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: pochemu-hochetsya-ischeznut-kogda-stanovitsya-blizko
 cover: /images/cover/pochemu-hochetsya-ischeznut-kogda-stanovitsya-blizko.webp
 source_channel: original
+seoTitle: "Почему после хорошего свидания хочется отдалиться"
 
 ---
 

@@ -3,7 +3,8 @@
 import Base from '../layouts/Base.astro';
 import Burger from '../components/Burger.astro';
 import SocIcons from '../components/SocIcons.astro';
-import { site } from '../data/site';
+import { site, openGroups } from '../data/site';
+import { support } from '../data/support';
 import { navRu } from '../data/nav';
 import { getCollection } from 'astro:content';
 import { getBlogFormatLabel, getBlogHref, getBlogSlug } from '../utils/blog';
@@ -12,8 +13,13 @@ import '../styles/main.css';
 import '../styles/inner.css';
 import '../styles/home.css';
 import '../components/layouts/final.css';
+import '../styles/home-ru.css';
 import book from '../data/themePhotos.json';
 import {picture} from '../components/layouts/finalPhotos';
+
+const groupPrice = openGroups.length
+  ? Math.min(...openGroups.map(group=>group.priceRub)).toLocaleString('ru-RU')
+  : null;
 
 const topics=await Promise.all(homeTopics.map(async (topic,i)=>{
   const d=book[i];
@@ -32,8 +38,8 @@ const fmt = (d) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long'
 ---
 
 <Base
-  title="Валерий Карасаев · Психолог, гештальт-терапевт, супервизор"
-  description="Психолог и гештальт-терапевт для взрослых в кризисе или переходе: выгорание, развод, иммиграция, потеря смысла, одиночество руководителя. Практика с 2014. Онлайн и очно в Москве, 5000 ₽."
+  title="Валерий Карасаев · Психолог и гештальт-терапевт · Выгорание, карьера, жизненные кризисы"
+  description="Психолог для взрослых в жизненном и карьерном кризисе. Выгорание, смена профессии, развод, иммиграция. 17 лет в международном бизнесе. Онлайн на русском и английском."
   lang="ru"
   translation="/en/"
 >
@@ -51,10 +57,10 @@ const fmt = (d) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long'
   <section class="hx">
     <div class="hx-grid">
       <div class="hx-left">
-        <div class="hx-kicker">{site.tagline}</div>
+        <div class="hx-kicker">Психолог · Гештальт-терапевт <span class="hx-role">Executive-коуч</span></div>
         <h1 class="hx-title">Кризисы<br />и жизненные<br />переходы</h1>
         <p class="hx-lead">
-          Помогаю пережить выгорание, развод и иммиграцию. Работаю с тупиками в карьере и отношениях.
+          Помогаю пережить выгорание, развод и иммиграцию. Работаю с кризисами в карьере и отношениях.
         </p>
         <div class="hx-cta">
           <a href={site.telegramSession} class="btn btn-primary"><span class="btn-icon">✈</span> Записаться на сессию</a>
@@ -125,8 +131,8 @@ const fmt = (d) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long'
         </div>
         <div class="two-col">
           <h3>Опыт в бизнесе</h3>
-          <p>До практики - 17 лет в международном бизнесе: Abbott, BMW, Bosch, команды до 300 человек в 30 странах.</p>
-          <p>Это не значит, что я работаю только с бизнесом. Это значит, что давление, ответственность и цену решений я знаю изнутри - в какой бы форме они ни пришли к вам.</p>
+          <p>17 лет в международном бизнесе. Работал с Abbott, BMW и Bosch. Руководил проектами в 30 странах.</p>
+          <p>В работе с руководителями и специалистами мне помогает и опыт executive-коучинга. Когда вы решаете, уходить ли из компании, мы можем обсудить и цену ухода, и то, что страшно потерять вместе с должностью.</p>
         </div>
       </div>
     </section>
@@ -158,22 +164,23 @@ const fmt = (d) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long'
           <div class="fmt-tag">Основной формат</div>
           <div class="fmt-t">Индивидуальная терапия</div>
           <div class="fmt-d">Кризисы, переходы, глубокая личная работа. {site.session.durationShort}, раз в неделю, онлайн или очно в Москве.</div>
-          <div class="fmt-price">5000 ₽ / 60 € за сессию</div>
+          <div class="fmt-price">{site.session.priceRub} / {site.session.priceEur} за сессию</div>
         </a>
         <a class="fmt" href="/groups/">
-          <div class="fmt-tag">Идёт запись</div>
+          <div class="fmt-tag">{openGroups.length ? 'Идёт запись' : 'Групповая работа'}</div>
           <div class="fmt-t">Терапевтические группы</div>
-          <div class="fmt-d">Увидеть свои способы быть с людьми вживую. «Переходы середины пути» с Ольгой Калачевой, старт 2 февраля 2027.</div>
-          <div class="fmt-price">3500 ₽ за встречу · онлайн</div>
+          <div class="fmt-d">Увидеть, как вы строите отношения с людьми, и попробовать то, на что обычно не решаетесь.</div>
+          <div class="fmt-price">{groupPrice ? `От ${groupPrice} ₽ за встречу` : 'Набор закрыт'}</div>
         </a>
-        <a class="fmt" href="/supervision/">
-          <div class="fmt-tag">Для психологов</div>
-          <div class="fmt-t">Супервизия</div>
-          <div class="fmt-d">Развитие практики: как рассказать о себе, набрать клиентов и вести соцсети. И разбор клиентских случаев.</div>
-          <div class="fmt-price">Разово или регулярно · онлайн</div>
+        <a class="fmt" href="/soprovozhdenie/">
+          <div class="fmt-tag">В период изменений</div>
+          <div class="fmt-t">Сопровождение</div>
+          <div class="fmt-d">Смена работы, переезд, развод. Работаем над одной задачей. Между встречами — поддержка в чате.</div>
+          <div class="fmt-price">{support.blockRub} / {support.blockEur} за {support.blockSize} встреч</div>
         </a>
       </div>
       <p style="margin-top: 16px; font-size: 14px;"><a href="/format/" style="color: var(--gold); text-decoration: none;">Как выбрать формат →</a></p>
+      <p class="for-colleagues">Для психологов <a href="/supervision/">Супервизия</a> · <a href="/library/">Библиотека</a></p>
     </section>
 
     <section class="hx-sec">

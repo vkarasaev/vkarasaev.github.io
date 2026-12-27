@@ -1,0 +1,33 @@
+.transition { --book:'Cormorant Garamond', Georgia, serif; --soft:#c7c3bc; font-size:19px; line-height:1.55; }
+.transition a:not(.btn) { color:var(--gold2);text-underline-offset:.2em;text-decoration-thickness:1px }
+.transition a:not(.btn):hover { color:white }
+.transition :is(h1,h2) { font-family:var(--book);font-weight:400;text-wrap:balance;line-height:1.04 }
+.transition h1 { font-size:clamp(42px,5.1vw,62px);letter-spacing:-.02em;margin-bottom:24px }
+.transition h2 { font-size:clamp(33px,4vw,43px) }
+.transition p { color:var(--soft);max-width:60ch }
+.transition p+p {margin-top:16px}
+.transition .opening { display:grid;grid-template-columns:1.2fr 1fr;gap:6%;padding:36px 0 44px;align-items:center }
+.transition .opening img {width:100%;aspect-ratio:4/5;object-fit:cover;object-position:55% 25%;border-radius:var(--radius);height:auto;display:block}
+.transition .opening .kicker {letter-spacing:.13em;font-weight:500;line-height:1.55;color:var(--gold2)}
+.transition .opening .lead-in {font-size:clamp(20px,2.1vw,23px);line-height:1.4;color:var(--text)}
+.transition .opening .terms {font-size:16px;line-height:1.55}
+.transition .btn {margin-top:26px;width:fit-content}
+.transition .chapter {display:grid;grid-template-columns:31% 1fr;gap:7%;padding:52px 0;border-top:1px solid var(--border);scroll-margin-top:80px}
+.transition .chapter h3 {font-weight:400;font-size:23px;line-height:1.3;margin-bottom:7px}
+.transition .chapter p+h3 {margin-top:28px}
+.transition .chapter ul {list-style:none}
+.transition .chapter li+li {border-top:1px solid var(--border);margin-top:17px;padding-top:17px}
+.transition .chapter li span {display:block;color:var(--soft);font-size:17px;margin-top:3px}
+.transition .chapter li a {font-weight:400}
+.transition .chapter .example {font:italic 400 30px/1.18 var(--book);color:var(--text);margin:0 0 20px}
+.transition details {margin:24px 0}
+.transition summary {cursor:pointer;color:var(--gold2)}
+.transition details p {font-size:17px;padding-top:12px}
+.transition .awards {width:100%;height:auto;border-radius:var(--radius);margin-top:24px}
+@media(max-width:780px){
+ .transition .opening,.transition .chapter {grid-template-columns:1fr;gap:24px;padding:34px 0}
+ .transition .opening img {aspect-ratio:1.42;object-position:50% 24%}
+ .transition {font-size:18px}
+ .transition .opening .kicker {text-wrap:initial}
+ .transition .btn {width:100%}
+}

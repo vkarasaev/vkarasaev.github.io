@@ -2,6 +2,7 @@
 title: "Почему я больше не хочу так жить"
 description: "Вроде бы всё устраивает, пока не представишь, что так пройдёт ещё лет десять."
 date: 2026-12-22
+seoDescription: "Как отличить усталость от утраты интереса к прежним целям. Почему можно изменить планы на будущее, даже если раньше вы сами выбрали такую жизнь и были ею довольны."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: pochemu-ya-bolshe-ne-hochu-tak-zhit
 cover: /images/cover/pochemu-ya-bolshe-ne-hochu-tak-zhit.webp
 source_channel: original
+seoTitle: "Кризис смысла. Почему прежняя жизнь перестала устраивать"
 
 ---
 

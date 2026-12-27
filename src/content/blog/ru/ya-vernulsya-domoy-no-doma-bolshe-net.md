@@ -2,6 +2,7 @@
 title: "Я вернулся домой, но дома больше нет"
 description: "Вы снова ходите по знакомым улицам. Почему теперь приходится искать, с кем провести вечер?"
 date: 2026-12-22
+seoDescription: "Пока вас не было, изменились и город, и круг общения. Почему в родной стране труднее признать себя новичком и как заново обжиться в знакомом месте."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: ya-vernulsya-domoy-no-doma-bolshe-net
 cover: /images/cover/ya-vernulsya-domoy-no-doma-bolshe-net.webp
 source_channel: original
+seoTitle: "Почему после возвращения из-за границы снова нужна адаптация"
 
 ---
 

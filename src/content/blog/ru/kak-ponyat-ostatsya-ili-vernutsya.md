@@ -2,6 +2,7 @@
 title: "Как понять, остаться или вернуться"
 description: "Чего вы ждёте от возвращения и можно ли там это ещё застать?"
 date: 2026-12-22
+seoDescription: "Как отличить трудности адаптации после переезда от устойчивого нежелания жить в новой стране. Упражнение для сравнения повседневной жизни в двух странах."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: kak-ponyat-ostatsya-ili-vernutsya
 cover: /images/cover/kak-ponyat-ostatsya-ili-vernutsya.webp
 source_channel: original
+seoTitle: "Как решить, остаться за границей или вернуться домой"
 
 ---
 

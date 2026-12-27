@@ -1,0 +1,41 @@
+---
+import Folio from './Folio.astro';
+import { picture } from '../layouts/finalPhotos';
+import { site } from '../../data/site';
+import './sections.css';
+import './practice-pages.css';
+
+interface Props {
+ keyName: string;
+ title: string;
+ description: string;
+ hero: [string,string,string];
+ photo: string;
+ alt: string;
+ action: {href:string;label:string};
+ facts?: string[][];
+ schema?: Record<string,unknown>;
+ by?: string[];
+}
+const {keyName:key,title,description,hero,photo,alt,action,facts=[],by,schema} = Astro.props;
+const page = {
+ key, title, description, hero, action, facts, by, splitAt:'', photoId:photo.split('.')[0],
+ photos:{hero:{name:photo}},
+ schema:schema ?? {
+  '@context':'https://schema.org','@type':'WebPage',name:title,description,
+  url:new URL(Astro.url.pathname,Astro.site).href,
+  author:{'@type':'Person',name:site.name,url:new URL('/about/',Astro.site).href}
+ }
+};
+const photos = {hero:{src:await picture(photo),alt,'data-role':'hero'}};
+---
+<Folio page={page} kind="sections" photos={photos}>
+ <slot/>
+ <section id="contact" data-place="contact">
+  <h2>Остались вопросы?</h2>
+  <div class="actions">
+   <a class="write" href={site.telegram}>Написать в Telegram</a>
+   <a class="quiet" href={'mailto:'+site.email}>{site.email}</a>
+  </div>
+ </section>
+</Folio>

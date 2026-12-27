@@ -48,7 +48,7 @@ const extra = (await getCollection('blog', ({data}) => !data.draft && data.lang 
    <div class="timeline"><img {...p.b} loading="lazy"/><img {...p.me} loading="lazy"/></div>
   </section>
  </div>
- <Booking/>
+ <Booking topic={x.key}/>
  <section id="reading" class="section-row">
   <div><h2>Почитать по теме</h2><a href="/blog/" class="quiet">Все статьи</a></div>
   <Contents cycles={cycles}/>

@@ -2,6 +2,7 @@
 title: "Рабочий день закончился, а я всё ещё на работе"
 description: "Зачем вы в одиннадцать вечера открываете рабочий чат, хотя звук сами же и отключили?"
 date: 2026-12-22
+seoDescription: "Как ожидание сообщений, незаконченные разговоры с начальником и привычка проверять рабочий чат мешают отдыхать, даже когда все задачи на сегодня выполнены."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: rabochiy-den-zakonchilsya-a-ya-vse-esche-na-rabote
 cover: /images/cover/rabochiy-den-zakonchilsya-a-ya-vse-esche-na-rabote.webp
 source_channel: original
+seoTitle: "Почему после работы не получается отключиться от дел"
 
 ---
 

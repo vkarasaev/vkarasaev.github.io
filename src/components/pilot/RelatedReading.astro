@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import { getBlogSlug, getBlogHref } from '../../utils/blog';
+import Piece from './Piece.astro';
+const {slugs} = Astro.props as {slugs:string[]};
+const all = await getCollection('blog', ({data}) => !data.draft && data.lang==='ru');
+const cards = slugs.map(slug=>{
+  const post=all.find(p=>getBlogSlug(p)===slug);
+  if(!post || !post.data.cover) throw new Error('Проверить статью '+slug);
+  return {title:post.data.title,cover:post.data.cover,href:getBlogHref(post)};
+});
+---
+<section class="section-row" id="reading">
+ <div><h2>Почитать по теме</h2><a href="/blog/" class="quiet">Все статьи</a></div>
+ <div class="articles">{cards.map(item=><Piece item={item}/>)}</div>
+</section>

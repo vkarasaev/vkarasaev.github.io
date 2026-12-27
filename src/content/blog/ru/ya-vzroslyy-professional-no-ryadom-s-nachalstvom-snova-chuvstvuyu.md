@@ -2,6 +2,7 @@
 title: "Я взрослый профессионал, но рядом с начальством снова чувствую себя маленьким"
 description: "Как получается, что у себя в отделе вы спокойно принимаете решения, а на общем совещании боитесь задать вопрос?"
 date: 2026-12-22
+seoDescription: "Один вопрос на совещании может заставить опытного специалиста усомниться в своей компетентности. Как признать пробел в знаниях и продолжить отстаивать свою позицию."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: ya-vzroslyy-professional-no-ryadom-s-nachalstvom-snova-chuvstvuyu
 cover: /images/cover/ya-vzroslyy-professional-no-ryadom-s-nachalstvom-snova-chuvstvuyu.webp
 source_channel: original
+seoTitle: "Почему рядом с начальством я теряю уверенность в себе"
 
 ---
 

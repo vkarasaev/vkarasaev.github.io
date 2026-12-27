@@ -1,7 +1,8 @@
 ---
 title: "Что мешает остановиться и попросить о помощи?"
-description: "Как попросить о помощи, если вы и правда пока успеваете сделать всё сами?"
+description: "Вы уже согласились поработать в выходные и вдруг почувствовали облегчение. Чего вы так боялись секунду назад?"
 date: 2026-12-22
+seoDescription: "Как страх оказаться ненужным заставляет брать на себя лишнюю работу. Почему согласие на переработку сразу снижает тревогу, даже если сил уже нет."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: chto-meshaet-ostanovitsya-i-poprosit-o-pomoschi
 cover: /images/cover/chto-meshaet-ostanovitsya-i-poprosit-o-pomoschi.webp
 source_channel: original
+seoTitle: "Почему трудно отказаться от лишней работы и попросить помощи"
 
 ---
 

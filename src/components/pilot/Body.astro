@@ -16,7 +16,8 @@ const {part,page:x}=Astro.props
 </div>}
 {part==='approach'&&<div class="copy">
  {x.work.p.map(p=><p set:html={t(p)}/>)}
- <details id={x.work.more.id} class="more"><summary><span set:html={t(x.work.more.title)}/></summary><div class="copy">{x.work.more.p.map(p=><p set:html={t(p)}/>)}</div></details>
+ {['career','leadership','burnout','immigration'].includes(x.key) && <p><a class="quiet" href="/soprovozhdenie/">Как устроено сопровождение в период изменений</a></p>}
+ <details id={x.work.more.id} class="more"><summary><span set:html={t(x.work.more.title)}/></summary><div class="copy">{x.work.more.p.map(p=><p set:html={t(p)}/>)}{x.key==='divorce' && x.work.more.id==='parents' && <p><a class="quiet" href="/soprovozhdenie/#choice">Как договориться о выходных с детьми — пример работы в сопровождении</a></p>}</div></details>
  <a class="quiet" href="#start">Как договориться о встрече</a>
 </div>}
 {part==='author'&&<div class="copy">

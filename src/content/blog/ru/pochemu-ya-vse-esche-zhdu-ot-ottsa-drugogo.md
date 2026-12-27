@@ -2,6 +2,7 @@
 title: "Почему я всё ещё жду от отца другого"
 description: "Вы давно живёте отдельно, а о смене работы до сих пор сообщаете отцу только после испытательного срока."
 date: 2026-12-22
+seoDescription: "Привычка доказывать свою самостоятельность может сохранять зависимость от отцовской оценки. Что меняется, когда спорить уже не с кем, а ожидания остались."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: pochemu-ya-vse-esche-zhdu-ot-ottsa-drugogo
 cover: /images/cover/pochemu-ya-vse-esche-zhdu-ot-ottsa-drugogo.webp
 source_channel: original
+seoTitle: "Почему взрослому сыну всё ещё важно одобрение отца"
 
 ---
 

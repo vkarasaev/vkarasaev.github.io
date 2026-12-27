@@ -11,6 +11,8 @@ import '../styles/inner.css';
 export interface Props {
   title: string;
   description: string;
+  seoTitle?: string;
+  seoDescription?: string;
   lang?: 'ru' | 'en';
   wide?: boolean;
   ogImage?: string;
@@ -19,7 +21,7 @@ export interface Props {
   hideCta?: boolean;
   article?: boolean;
 }
-const { title, description, lang = 'ru', wide = false, ogImage, translation, noindex, hideCta = false, article = false } = Astro.props;
+const { title, description, seoTitle, seoDescription, lang = 'ru', wide = false, ogImage, translation, noindex, hideCta = false, article = false } = Astro.props;
 const p = Astro.url.pathname;
 const ru = lang === 'ru';
 // Русское меню - в src/data/nav.ts (общее со шапкой главной и бургером).
@@ -35,7 +37,7 @@ const nav: NavItem[] = ru
 const isActive = (item: NavItem) => (p.startsWith(item.match ?? item.href) ? 'active' : '');
 ---
 
-<Base article={article} title={title} description={description} lang={lang} ogImage={ogImage} translation={translation} noindex={noindex}>
+<Base seoTitle={seoTitle} seoDescription={seoDescription} article={article} title={title} description={description} lang={lang} ogImage={ogImage} translation={translation} noindex={noindex}>
   <header class="site-header">
     <div class="site-header-in">
       <a class="brand" href={ru ? '/' : '/en/'}>{ru ? 'Валерий Карасаев' : 'Valeriy Karasaev'}</a>

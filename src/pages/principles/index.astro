@@ -17,7 +17,7 @@ const principles = [
   },
   {
     number: '03',
-    title: 'Оплата',
+    title: 'Оплата терапии',
     text: `Сессия стоит ${site.session.priceRub} или ${site.session.priceEur}. Оплата - в день встречи, до нее или сразу после. Об оплатах я не напоминаю.`,
   },
   {
@@ -87,7 +87,7 @@ const agreements: Agreement[] = [
   },
   {
     number: '03',
-    title: 'Стоимость и порядок оплаты',
+    title: 'Стоимость и оплата терапии',
     lead: 'Стоимость, способы оплаты и правила ее изменения.',
     paragraphs: [
       `Стандартная сессия стоит ${site.session.priceRub} или ${site.session.priceEur}. Оплатить встречу можно в день сессии, до нее или сразу после.`,
@@ -119,7 +119,7 @@ const agreements: Agreement[] = [
   },
   {
     number: '06',
-    title: 'Связь между сессиями',
+    title: 'Связь между сессиями терапии',
     lead: 'Когда можно написать и где проходит граница между сообщением и терапией.',
     paragraphs: [
       'Между сессиями мне можно писать в Telegram. Там можно решить организационный вопрос, предупредить об отмене или поделиться важной новостью.',
@@ -218,7 +218,7 @@ const agreements: Agreement[] = [
   <section class="agreements-section page-section" id="agreements" aria-labelledby="agreements-title">
     <header class="section-head">
       <h2 id="agreements-title">Подробные договоренности</h2>
-      <p>Здесь собраны подробности о встречах, оплате, связи между сессиями и завершении работы.</p>
+      <p>Ниже — условия индивидуальной терапии. В сопровождении действуют отдельные правила <a href="/soprovozhdenie/#payment">оплаты и возврата</a> и <a href="/soprovozhdenie/#messages">поддержки в чате</a>.</p>
     </header>
 
     <div class="agreements-paper">
@@ -442,6 +442,7 @@ const agreements: Agreement[] = [
     line-height: 1.65;
   }
 
+  .section-head p a,
   .prospect-next a,
   .closing-note a {
     color: var(--gold);
@@ -449,6 +450,7 @@ const agreements: Agreement[] = [
     border-bottom: 1px solid rgba(201, 169, 110, 0.45);
   }
 
+  .section-head p a:hover,
   .prospect-next a:hover,
   .closing-note a:hover {
     color: var(--gold2);

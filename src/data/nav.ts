@@ -6,6 +6,8 @@
 // Предложения коллегам («Супервизия», «Библиотека») стоят только в бургере.
 // Бургер разбит на группы, между группами разделитель.
 
+import { openGroups } from './site';
+
 export type NavItem = {
   href: string;
   label: string;
@@ -14,10 +16,13 @@ export type NavItem = {
 };
 
 const home: NavItem = { href: '/', label: 'Главная' };
+const support: NavItem = { href: '/soprovozhdenie/', label: 'Сопровождение' };
 const therapy: NavItem = { href: '/therapy/', label: 'Терапия' };
 // Пока запись идёт в одну группу, пункт называется «Группа» и ведёт прямо на её страницу.
 // Когда набор закрыт или групп с набором несколько: label «Группы», href '/groups/'.
-const group: NavItem = { href: '/groups/seredina-puti/', label: 'Группа', match: '/groups/' };
+const group: NavItem = openGroups.length === 1
+  ? { href: openGroups[0].href, label: 'Группа', match: '/groups/' }
+  : { href: '/groups/', label: 'Группы' };
 const about: NavItem = { href: '/about/', label: 'Обо мне' };
 const credentials: NavItem = { href: '/credentials/', label: 'Образование' };
 const blog: NavItem = { href: '/blog/', label: 'Блог' };
@@ -31,7 +36,7 @@ export const navRu: NavItem[] = [therapy, group, about, credentials, blog, conta
 /** Бургер: группы пунктов сверху вниз. */
 export const burgerRu: NavItem[][] = [
   [home],
-  [therapy, group],
+  [therapy, group, support],
   [about, credentials],
   [blog],
   [supervision, library],

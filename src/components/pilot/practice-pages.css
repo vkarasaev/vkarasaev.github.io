@@ -1,0 +1,53 @@
+.d9[data-photo=change-gate]{--pos:52% 47%;--extent:66%}
+.d9[data-photo=business-glass]{--pos:48% 44%;--extent:82%}
+.d9[data-photo=formats-turn]{--pos:50% 45%;--extent:75%}
+.practice:is([data-theme=soprovozhdenie],[data-theme=business],[data-theme=format]) {
+ & .edition .copy :is(p,li) a {color:var(--act);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+ & .edition .copy :is(p,li) a:hover {color:var(--type)}
+ &:not([data-theme=soprovozhdenie]) .edition .copy h3 {font-size:clamp(24px,2.1vw,28px);margin-bottom:10px}
+ & .edition .copy p+h3 {margin-top:32px}
+ &:not([data-theme=soprovozhdenie]) .edition .copy .example {font:italic 400 clamp(26px,2.4vw,32px)/1.21 var(--serif);color:var(--ink)}
+ & .edition .booking small {display:block;margin-top:12px}
+ & .edition .booking .write {color:var(--paper)}
+ & .edition .copy .actions {margin-top:22px}
+ & .edition .copy .price {color:var(--gold2);font-weight:400}
+ & .edition .copy details .awards {margin-top:20px}
+ & .edition .copy .quiet {text-align:left}
+ & .edition .copy .profile {gap:4px 18px}
+ & .edition .copy .profile .quiet {margin:0}
+ &:not([data-theme=soprovozhdenie]) .edition .booking {align-items:start}
+ &:not([data-theme=soprovozhdenie]) .edition .booking .intro-meet p {font:var(--link)}
+ & .edition .city-pair .suit {object-position:50% 9%}
+ & .edition .city-pair .cups {object-position:50% 54%}
+ &:not([data-theme=soprovozhdenie]) .edition .answers details .copy p{font-size:1.08rem}
+ &:not([data-theme=soprovozhdenie]) .edition summary {gap:24px}
+ & .edition .copy p,.edition .copy li{overflow-wrap:break-word}
+ & .edition .section-row h2{overflow-wrap:break-word}
+ & .edition .section-row h2 span{flex:none}
+ & #cover .d9-btn{white-space:normal}
+ & #cover h1 {overflow-wrap:break-word}
+}
+@media(min-width:930px){
+ .d9[data-photo=change-gate] #cover .grid .cover-photo:after {background:linear-gradient(90deg,#101012 25%,rgba(16,16,18,.84) 38%,rgba(16,16,18,.47) 53%,transparent 68%)}
+ .d9[data-photo=change-gate] #cover .grid .cover-photo img{mask-image:linear-gradient(90deg,transparent 0%,black 22%)}
+ .d9[data-photo=business-glass] #cover .grid .cover-photo:after,.d9[data-photo=formats-turn] #cover .grid .cover-photo:after {background:linear-gradient(90deg,#101012 7%,rgba(16,16,18,.86) 34%,rgba(16,16,18,.69) 48%,transparent 78%)}
+}
+@media(max-width:550px){
+ .d9[data-photo=change-gate] #cover .grid h1{font-size:min(10.3vw,48px)}
+}
+.practice[data-theme=soprovozhdenie] #ten-meetings {border-top:1px solid var(--border);padding-top:var(--inner)}
+@media(max-width:759px){
+ .practice:is([data-theme=business],[data-theme=format]) .edition .booking{align-items:stretch;gap:24px;padding-bottom:24px}
+ .practice:is([data-theme=business],[data-theme=format]) .edition .booking>div{display:block}
+ .practice:is([data-theme=business],[data-theme=format]) .edition .booking .actions{display:flex;align-items:stretch;margin-top:16px}
+ .practice:is([data-theme=business],[data-theme=format]) .edition .booking .actions .write{width:100%}
+}
+
+.d9[data-photo=change-gate] #cover .grid h1{text-wrap:balance}
+.d9[data-photo=change-gate] .bridge{object-position:50% 49%}
+
+.practice[data-theme=soprovozhdenie] .narration {
+ & .copy h3 {margin-bottom:10px}
+ & .copy details + h3 {margin-top:32px}
+ & .copy .more summary:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+}

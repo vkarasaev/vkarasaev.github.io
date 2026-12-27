@@ -2,6 +2,7 @@
 title: "Я всё ещё работаю, но внутри уже ушёл"
 description: "Зачем человек, который твёрдо решил уйти, в третий раз соглашается остаться до конца года?"
 date: 2026-12-22
+seoDescription: "Как отличить подготовку к смене работы от попытки дотерпеть до конца года. Как определить срок пересмотра решения и договориться о своих обязательствах перед командой."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: ya-vse-esche-rabotayu-no-vnutri-uzhe-ushel
 cover: /images/cover/ya-vse-esche-rabotayu-no-vnutri-uzhe-ushel.webp
 source_channel: original
+seoTitle: "Почему я откладываю увольнение, хотя уже решил уйти"
 
 ---
 

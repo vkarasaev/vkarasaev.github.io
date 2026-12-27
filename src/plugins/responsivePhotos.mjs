@@ -6,7 +6,7 @@ import sharp from 'sharp'
 import {parse} from 'parse5'
 
 // Only the selected, public layouts. Cropping stays in CSS and the original src remains the fallback.
-const landings = new Set('meaning burnout career leadership divorce immigration relationships men'.split(' '))
+const landings = new Set('meaning burnout career leadership divorce immigration relationships men soprovozhdenie'.split(' '))
 const pages = new Set(['','contact','groups','groups/seredina-puti','about','therapy'])
 const card = { widths:[256,400,720], sizes:'(max-width:759px) 31vw, 340px' }
 const thumb = { widths:[176], sizes:'88px' }

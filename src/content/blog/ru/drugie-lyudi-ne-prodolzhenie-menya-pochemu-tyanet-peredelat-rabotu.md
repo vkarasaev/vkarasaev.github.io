@@ -2,6 +2,7 @@
 title: "Другие люди не продолжение меня: почему тянет переделать работу сотрудника"
 description: "Что так бесит в сотруднике, который делает по-своему и у которого всё получается?"
 date: 2026-12-22
+seoDescription: "Какие ошибки действительно угрожают результату, а где дело во вкусе начальника? Как заранее договориться о том, что сотрудник вправе решать сам."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: drugie-lyudi-ne-prodolzhenie-menya-pochemu-tyanet-peredelat-rabotu
 cover: /images/cover/drugie-lyudi-ne-prodolzhenie-menya-pochemu-tyanet-peredelat-rabotu.webp
 source_channel: original
+seoTitle: "Почему руководитель переделывает работу сотрудников"
 
 ---
 
