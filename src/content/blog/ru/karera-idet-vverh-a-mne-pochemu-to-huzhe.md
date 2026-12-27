@@ -2,6 +2,7 @@
 title: "Карьера идёт вверх, а мне почему-то хуже"
 description: "Из чего теперь состоит ваш день и куда делась работа, за которую вас когда-то повысили?"
 date: 2026-12-22
+seoDescription: "Как повышение меняет нагрузку, отношения с близкими и время на семью. Какие потери можно компенсировать деньгами и какие условия работы стоит пересмотреть."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: karera-idet-vverh-a-mne-pochemu-to-huzhe
 cover: /images/cover/karera-idet-vverh-a-mne-pochemu-to-huzhe.webp
 source_channel: original
+seoTitle: "Почему после повышения на работе стало хуже"
 
 ---
 

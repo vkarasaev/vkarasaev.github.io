@@ -1,98 +1,75 @@
 ---
-// /business/ (Р8): отдельная страница корпоративного пути.
-// Источник: мастер-документ трек 2 + блок 6.4. ДРАФТ на проверку Валерию.
-import Page from '../../layouts/Page.astro';
+import PracticePage from '../../components/pilot/PracticePage.astro';
+import RelatedReading from '../../components/pilot/RelatedReading.astro';
+import { site } from '../../data/site';
 ---
-
-<Page
-  title="Опыт в бизнесе · Валерий Карасаев"
-  description="17 лет в международном бизнесе: Abbott, BMW, Bosch, 30 стран, команды до 300 человек. Почему этот опыт важен для терапии руководителей и предпринимателей."
->
-  <div class="page-head">
-    <div class="kicker">Опыт в бизнесе</div>
-    <h1 class="page-title">Зачем психологу 17 лет в корпорациях</h1>
-    <p class="lead">
-      Я 17 лет работал в международном бизнесе - от автомобильного сервиса до управления
-      цифровой трансформацией в 30 странах. Этот опыт влияет на то, как я работаю с клиентами.
-    </p>
+<PracticePage keyName="business"
+ title="Психолог с опытом управления в бизнесе · Валерий Карасаев"
+ description="17 лет в международном бизнесе, проекты в 30 странах. Как управленческий опыт помогает мне работать с руководителями и специалистами при выгорании и смене карьеры."
+ hero={['Опыт в бизнесе','Зачем психологу 17 лет в корпорациях?','Вам предлагают повышение. Зарплата вырастет, в подчинении будет сто человек. А работа, ради которой вы когда-то пришли в компанию, достанется кому-то другому.']}
+ photo="business-glass.webp" alt="Отражения города в стеклянном фасаде здания"
+ action={{href:'#work',label:'С чем я работаю сейчас'}}>
+ <div class="narration">
+  <section id="intro" class="section-row">
+   <h2><span aria-hidden="true">01</span>Как говорить о сомнениях</h2>
+   <div class="copy">
+    <p>Три года вы добивались именно этого места. Руководителю уже сказали, что рады предложению. Дома вас поздравляют. А вы всё ещё не решили, согласиться ли.</p>
+    <p>Я бы спросил, как сейчас проходит ваш лучший рабочий день. Кого вы видите, чем занимаетесь, что вам особенно нравится? И сколько этого останется в вашей неделе после повышения?</p>
+    <p>Возможно, вам хочется больше влиять на решения и при этом самому вести важные проекты. Тогда у вас есть вполне конкретный вопрос к человеку, который предложил вам должность.</p>
+   </div>
+  </section>
+  <div class="city-pair">
+   <img class="suit" src="/images/photo/business-suit.jpg" alt="Валерий Карасаев в годы работы в бизнесе" loading="lazy"/>
+   <img class="cups" src="/images/photo/business-awards.jpg" alt="Награды Abbott Division Vice President Awards, 2019-2023" loading="lazy"/>
   </div>
+  <section class="section-row" id="experience">
+   <h2><span aria-hidden="true">02</span>Что мне знакомо по работе</h2>
+   <div class="copy">
+    <p>Я начинал в автомобильном сервисе. В Subaru отвечал за работу с клиентами в дилерской сети по всей России. Работал с Abbott, BMW и Bosch.</p>
+    <p>В Abbott в Германии я создал проектный офис, который работал в 30 странах. Руководил командами до 300 человек. В такой работе часто приходится договариваться с людьми, у которых свои планы, свои бюджеты и свой начальник.</p>
+    <p>Поэтому, если вы говорите «я отвечаю за результат, но не могу выбрать людей в команду», я спрошу, о чём вы договорились с руководителем и что произошло, когда вы впервые сказали, что в эти сроки не уложиться.</p>
+    <details class="more" id="history">
+     <summary>Где я работал с 2008 по 2025 год</summary>
+     <div class="copy">
+     <p><strong>2020-2025 · Abbott Diabetes Care, Германия.</strong> Руководитель коммерческого проектного офиса в регионе EMEA. В портфеле было больше 150 проектов.</p>
+     <p><strong>2018-2020 · Abbott, Россия и СНГ.</strong> Руководил коммерческими операциями, запускал прямые продажи.</p>
+     <p><strong>2016-2018 · Incadea / Cox Automotive.</strong> Руководил проектным офисом. Вёл 12 проектов в 43 дилерских центрах.</p>
+     <p><strong>2014-2016 · Zeppelin International.</strong> Занимался изменениями в компаниях семи стран Восточной Европы.</p>
+     <p><strong>2012-2013 · AGCO.</strong> Отвечал за послепродажное обслуживание в России и СНГ, запускал учебный центр.</p>
+     <p><strong>2008-2012 · Subaru.</strong> Сервис и работа с клиентами более чем в 55 дилерских центрах.</p>
+     <p><a href="https://www.linkedin.com/in/karasaev/" rel="noopener">Подробный опыт и рекомендации в LinkedIn</a></p>
 
-  <div class="prose">
-    <p>
-      Я понимаю давление, в котором живут руководители. Знаю, каково это - нести ответственность
-      за сотни людей и бюджеты в миллионы. Принимать решения, когда информации не хватает,
-      а цена ошибки высока. Расти в корпорации, конкурировать и иметь дело с политикой.
-      Мне не нужно это объяснять - я это прожил.
-    </p>
-
-    <div class="photo-band">
-      <img src="/images/photo/business-awards.jpg" alt="Награды Abbott Division Vice President Awards 2019-2023" />
-      <div class="photo-caption">Abbott · Division Vice President Awards, 2019-2023</div>
-    </div>
+    </div></details>
+    <p><a href="/about/#path">Мой путь в психологию</a> · <a href="/credentials/">Образование</a></p>
+   </div>
+  </section>
+  <section class="section-row band" id="work">
+   <h2><span aria-hidden="true">03</span>С чем я работаю сейчас</h2>
+   <div class="copy">
+    <ul class="situations">
+    <li><a href="/career/">Смена профессии</a> «Я умею делать то, чем больше не хочу заниматься. А что ещё я могу?»</li>
+    <li><a href="/soprovozhdenie/">Сопровождение в период изменений</a> «Мы переехали. Как мне заново выстроить работу и при этом оставить время на семью?»</li>
+    <li><a href="/leadership/">Отношения с командой и руководством</a> «Я могу обсудить это со всеми, кроме тех, от кого зависит решение».</li>
+    <li><a href="/burnout/">Выгорание</a> «В отпуске я спал по десять часов. В первый же понедельник снова проснулся уставшим».</li>
+    <li><a href="/meaning/">Жизнь после достижения цели</a> «Я получил должность, которую хотел. И впервые не знаю, чего хочу дальше».</li>
+   </ul>
+   </div>
+  </section>
+ </div>
+ <section class="booking" id="start" data-place="booking">
+  <div class="intro-meet">
+   <h2>О чём можно спросить на знакомстве</h2>
+   <p>Например, как будут проходить встречи, если вы пока не решили, уходить или оставаться. Для первого разговора достаточно описать ситуацию в общих чертах. Название компании и имена коллег можно опустить.</p>
+   <div class="actions"><a class="write" href={site.telegramFreeCall}>Познакомиться бесплатно</a></div>
   </div>
-
-  <div class="meta-line"><span class="meta-num">01</span><span class="meta-label">Путь в бизнесе</span></div>
-  <div class="prose">
-    <h3>Abbott Diabetes Care, EMEA · Head of Commercial PMO · Германия · 2020-2025</h3>
-    <p>
-      Создал с нуля и возглавлял коммерческий проектный офис на 30 стран: команды до 300 человек,
-      портфель 150+ проектов, программы до $10 млн. Руководил антикризисными командами - 300+ специалистов
-      в 24 странах, когда на кону было здоровье 680 000 пациентов, а время шло на часы.
-    </p>
-    <h3>Abbott, Россия и СНГ · Head of Commercial Operations · 2018-2020</h3>
-    <p>
-      Запустил модель прямых продаж с нуля за 9 месяцев: рост продаж на 50% за первый год,
-      100 000+ новых клиентов, e-commerce, склады, контакт-центры.
-    </p>
-    <h3>Incadea / Cox Automotive · Head of PMO · 2016-2018</h3>
-    <p>
-      Региональный проектный офис: 100+ внедрений ERP/CRM/BI для BMW, Bosch, Michelin и Haval.
-      Лично вел весь портфель BMW Russia - 12 проектов, 43 дилерских центра.
-    </p>
-    <h3>Zeppelin International (Caterpillar) · Senior Manager, Corporate Development · 2014-2016</h3>
-    <p>Программы трансформации в 7 странах Восточной Европы, работа напрямую с C-level.</p>
-    <h3>AGCO · послепродажное обслуживание, Россия и СНГ · 2012-2013</h3>
-    <p>За год построил и запустил крупнейший тренинговый центр AGCO в Европе: 6 000 м², €2 млн.</p>
-    <h3>Subaru · клиентский сервис, Россия · 2008-2012</h3>
-    <p>С 22 лет руководил сервисными операциями и клиентским опытом по всей России: 55+ дилерских центров.</p>
+  <div>
+   <dl>
+    <div><dt>Знакомство</dt><dd>{site.intro.minutes} минут</dd></div>
+    <div><dt>Терапия</dt><dd>{site.session.durationShort} · {site.session.priceRub} / {site.session.priceEur}</dd></div>
+    <div><dt>Разовый разбор</dt><dd>{site.session.extended[0].duration} · {site.session.extended[0].priceRub} / {site.session.extended[0].priceEur}</dd></div>
+   </dl>
+   <a class="quiet therapy" href="/format/">Как выбрать формат</a>
   </div>
-
-  <div class="meta-line"><span class="meta-num">02</span><span class="meta-label">Суммарный масштаб</span></div>
-  <div class="spec">
-    <div class="spec-row"><span class="spec-key">В международном бизнесе</span><span class="spec-val">17 лет · до 2025</span></div>
-    <div class="spec-row"><span class="spec-key">Компании</span><span class="spec-val">Abbott · BMW · Bosch · Caterpillar · AGCO · Subaru</span></div>
-    <div class="spec-row"><span class="spec-key">Команды</span><span class="spec-val">до 300 человек</span></div>
-    <div class="spec-row"><span class="spec-key">Бюджеты</span><span class="spec-val">до $20 млн</span></div>
-    <div class="spec-row"><span class="spec-key">География</span><span class="spec-val">30+ стран, Россия и EMEA</span></div>
-  </div>
-
-  <div class="meta-line"><span class="meta-num">03</span><span class="meta-label">Что этот опыт дает моим клиентам</span></div>
-  <div class="prose">
-    <p>
-      <strong>Я понимаю систему.</strong> 17 лет внутри крупных организаций: политика, иерархия,
-      конкуренция за ресурсы, давление KPI. Когда клиент рассказывает о своей рабочей реальности,
-      мне не нужно ее представлять.
-    </p>
-    <p>
-      <strong>Я понимаю ответственность.</strong> Я управлял командами, где цена ошибки измерялась
-      не в абстрактных метриках, а в реальных последствиях для людей.
-    </p>
-    <p>
-      <strong>Я понимаю трансформацию.</strong> Десятки организационных изменений - и каждый раз
-      одно и то же: любое изменение системы упирается в людей. В их страхи, привычки, сопротивление.
-    </p>
-    <p>
-      <strong>Я говорю на вашем языке.</strong> Не нужно объяснять, что такое стейкхолдеры, P&L
-      или матричная структура. Самые сложные системы - это не бизнес-процессы. Это люди.
-    </p>
-    <p>
-      Полная версия карьеры с деталями и рекомендациями - в
-      <a href="https://www.linkedin.com/in/karasaev/" rel="noopener">LinkedIn</a>.
-    </p>
-    <p>
-      <strong>И да - я ушел осознанно.</strong> Я реализовал карьерные и финансовые цели, которые
-      ставил. И выбрал посвятить следующий этап тому, что считаю самым важным - помогать людям
-      понимать себя.
-    </p>
-  </div>
-</Page>
+ </section>
+ <RelatedReading slugs={['kak-skazat-sotrudniku','nachalnik-ne-roditel','karera-idet-vverh-a-mne-pochemu-to-huzhe']}/>
+</PracticePage>

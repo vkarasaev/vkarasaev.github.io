@@ -2,6 +2,7 @@
 title: "Одиночество ответственности: что можно разделить, если решение всё равно моё"
 description: "Кому вы можете признаться, что сомневаетесь в решении, которое утром объявили команде?"
 date: 2026-12-22
+seoDescription: "Как просить совета и поддержки, когда последнее слово за вами. Почему коллеги отстраняются, если чувствуют, что им предлагают разделить вину за возможную ошибку."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: odinochestvo-otvetstvennosti-chto-mozhno-razdelit-esli-reshenie-vse
 cover: /images/cover/odinochestvo-otvetstvennosti-chto-mozhno-razdelit-esli-reshenie-vse.webp
 source_channel: original
+seoTitle: "Одиночество руководителя при принятии сложных решений"
 
 ---
 

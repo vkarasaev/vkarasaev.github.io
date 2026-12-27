@@ -10,11 +10,12 @@ import './rhythm.css'
 const {kind,photos,page:x}=Astro.props
 const sofa=x.sofa?await picture(x.sofa):undefined
 const [topic,title,sub]=x.hero
+const byline=x.by ?? shared.by
 const split=title.indexOf(x.splitAt)
 const lines=split>0?[title.slice(0,split).trim(),title.slice(split)]:[title]
 const price=site.session.priceRub+' / '+site.session.priceEur;
-const info=[[site.session.durationShort,'индивидуальная сессия'],[price,'стоимость'],['Онлайн','или очно в Москве'],[site.intro.minutes+' минут','бесплатное знакомство']]
-const service={
+const info=x.facts ?? [[site.session.durationShort,'индивидуальная сессия'],[price,'стоимость'],['Онлайн',x.key==='immigration'?'на русском и английском':'или очно в Москве'],[site.intro.minutes+' минут','бесплатное знакомство']]
+const service=x.schema ?? {
  '@context':'https://schema.org','@type':'Service',
  name:x.service,
  serviceType:topic,description:x.description,url:new URL('/'+x.key+'/',Astro.site).href,
@@ -36,16 +37,16 @@ const service={
      </div>
      <div class="cover-words">
       <div class="heading-copy">
-       <h1 class="d9-display"><span class="topic" set:html={t(topic)}/>{' '}{lines.map(s=><><span set:html={t(s)}/>{' '}</>)}</h1>
+       <h1 class="d9-display">{topic && <><span class="topic" set:html={t(topic)}/>{' '}</>}{lines.map(s=><><span set:html={t(s)}/>{' '}</>)}</h1>
       </div>
       <div class="intro-copy">
        <p class="lede" set:html={t(sub)}/>
-       <a href={site.telegram} class="d9-btn">Написать Валерию</a>
-       <p class="byline">{shared.by.map(s=><span set:html={t(s)}/>)}</p>
+       <a href={x.action?.href ?? site.telegram} class="d9-btn">{x.action?.label ?? "Написать Валерию"}</a>
+       {byline.length > 0 && <p class="byline">{byline.map(s=><span set:html={t(s)}/>)}</p>}
       </div>
      </div>
     </header>
-    <dl class="d9-facts">{info.map(([k,v])=><div><dt set:html={t(k)}/>{' '}<dd set:html={t(v)}/></div>)}</dl>
+    {info.length > 0 && <dl class="d9-facts">{info.map(([k,v])=><div><dt set:html={t(k)}/>{' '}<dd set:html={t(v)}/></div>)}</dl>}
    </div>
   </div>
   <div class:list={['edition','reading-order',kind]}><slot/><Reader/></div>

@@ -2,6 +2,7 @@
 title: "Тревожный и избегающий: как возникает замкнутый круг"
 description: "Пока один решает, как объяснить своё молчание, второй уже жалеет, что вообще написал. Как они оба оказываются в этой ссоре?"
 date: 2026-12-22
+seoDescription: "Один настаивает на разговоре, другой замолкает. На примере одной ссоры видно, как оба пытаются сохранить отношения и принимают действия друг друга за угрозу."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: trevozhnyy-i-izbegayuschiy-kak-voznikaet-zamknutyy-krug
 cover: /images/cover/trevozhnyy-i-izbegayuschiy-kak-voznikaet-zamknutyy-krug.webp
 source_channel: original
+seoTitle: "Тревожный и избегающий партнёры. Почему повторяются ссоры"
 
 ---
 

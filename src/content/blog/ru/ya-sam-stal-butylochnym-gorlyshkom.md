@@ -2,6 +2,7 @@
 title: "Я сам стал бутылочным горлышком"
 description: "На время отпуска вы передали дела. Почему за два дня вам уже позвонили семь раз?"
 date: 2026-12-22
+seoDescription: "Чем чаще начальник сам исправляет ошибки, тем раньше ему приносят черновики. Как передать команде часть решений вместе с правом на ошибку."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: ya-sam-stal-butylochnym-gorlyshkom
 cover: /images/cover/ya-sam-stal-butylochnym-gorlyshkom.webp
 source_channel: original
+seoTitle: "Почему сотрудники всё согласовывают с руководителем"
 
 ---
 

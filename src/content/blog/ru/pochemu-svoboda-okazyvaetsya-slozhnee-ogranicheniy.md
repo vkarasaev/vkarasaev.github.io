@@ -2,6 +2,7 @@
 title: "Почему свобода оказывается сложнее ограничений"
 description: "Ещё вчера вы точно знали, чем займётесь, когда появится свободное время. И вот оно появилось."
 date: 2026-12-22
+seoDescription: "Как привычка отчитываться перед начальником сохраняется при работе на себя. Почему без внешнего расписания бывает трудно ограничить рабочий день."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: pochemu-svoboda-okazyvaetsya-slozhnee-ogranicheniy
 cover: /images/cover/pochemu-svoboda-okazyvaetsya-slozhnee-ogranicheniy.webp
 source_channel: original
+seoTitle: "Почему после ухода из найма трудно разрешить себе отдых"
 
 ---
 

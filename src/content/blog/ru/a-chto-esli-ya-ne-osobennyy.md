@@ -2,6 +2,7 @@
 title: "А что, если я не особенный?!"
 description: "В новой команде все такие же способные, как вы. Как вам теперь среди них?"
 date: 2026-12-22
+seoDescription: "Когда самооценка зависит от места в команде, чужая удача может казаться личным провалом. Как отличить потребность в признании от желания превзойти всех."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: a-chto-esli-ya-ne-osobennyy
 cover: /images/cover/a-chto-esli-ya-ne-osobennyy.webp
 source_channel: original
+seoTitle: "Почему успехи коллег заставляют сомневаться в себе"
 
 ---
 

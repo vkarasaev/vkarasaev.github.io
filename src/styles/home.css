@@ -190,3 +190,13 @@ html:has(.tp-band) { overflow-x: clip; }
  #home-reading .post-card-meta{align-self:end}
  #home-reading .post-title{margin:0}
 }
+
+.for-colleagues { margin-top: 24px; color: #b8b4ac; font-size: 16px; }
+.for-colleagues a { color:var(--gold2); margin:0 6px; text-underline-offset:4px; }
+
+.hx-role { white-space:nowrap }
+.hx-role::before { content:"· " }
+@media (max-width:550px) {
+  .hx-role {display:block}
+  .hx-role::before {content:none}
+}

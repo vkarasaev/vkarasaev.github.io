@@ -9,6 +9,8 @@ import { site } from '../data/site';
 export interface Props {
   title: string;
   description: string;
+  seoTitle?: string;
+  seoDescription?: string;
   lang?: 'ru' | 'en';
   ogImage?: string;
   canonical?: string;
@@ -20,8 +22,10 @@ export interface Props {
 const {
   title,
   description,
+  seoTitle,
+  seoDescription,
   lang = 'ru',
-  ogImage = '/images/og-karasaev.png',
+  ogImage,
   canonical,
   translation,
   article = false,
@@ -32,7 +36,11 @@ const {
 const verify = site.analytics.verification;
 
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
-const ogImageURL = new URL(ogImage, Astro.site).href;
+const forPeers = /^\/(library|supervision)(\/|$)/.test(Astro.url.pathname);
+const role = forPeers ? 'супервизор' : lang === 'en' ? 'Executive Coach' : 'Executive-коуч';
+const shareName = (lang === 'en' ? site.nameEn : 'Валерий Карасаев') + ' · ' + role;
+const fallback = forPeers ? '/images/og-karasaev.png' : '/images/og-coach.png';
+const ogImageURL = new URL(ogImage || fallback, Astro.site).href;
 
 // Шрифты первого экрана загружаются заранее, одновременно со стилями:
 // так текст сразу рисуется нужным шрифтом, без скачка от запасного к основному.
@@ -55,8 +63,8 @@ const preloadFonts =
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{seoTitle ?? title}</title>
+    <meta name="description" content={seoDescription ?? description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalURL} />
     {translation && (
@@ -66,6 +74,7 @@ const preloadFonts =
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:site_name" content={shareName} />
     <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

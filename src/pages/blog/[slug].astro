@@ -20,6 +20,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
 const ru = d.lang !== 'en';
+const byline = ru ? ' · Валерий Карасаев' : ' · Valeriy Karasaev';
 const fmt = (x: Date) => x.toLocaleDateString(ru ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const availableRelated = await getCollection('blog', ({ data }) => !data.draft && data.lang === d.lang);
@@ -90,7 +91,9 @@ const relatedPosts = [...manualRelated, ...seriesSiblings, ...automaticRelated].
 ---
 
 <Page
-  title={d.title + (d.lang === 'en' ? ' · Valeriy Karasaev' : ' · Валерий Карасаев')}
+  title={d.title + byline}
+  seoTitle={d.seoTitle ? d.seoTitle + byline : undefined}
+  seoDescription={d.seoDescription}
   description={d.description}
   lang={d.lang}
   ogImage={d.cover}

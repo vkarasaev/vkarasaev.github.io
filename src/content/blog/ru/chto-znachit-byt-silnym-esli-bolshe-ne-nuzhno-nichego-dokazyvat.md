@@ -1,7 +1,8 @@
 ---
 title: "Что значит быть сильным, если больше не нужно ничего доказывать"
-description: "Что вам до сих пор нравится делать, даже когда никто не видит, как здорово у вас получается?"
+description: "Однажды я подрался, и со мной перестали связываться. Спустя годы меня назвали трусом, а я согласился. Что общего у этих двух поступков?"
 date: 2026-12-22
+seoDescription: "Две истории о том, как мужчина реагирует на угрозу. Что помогает понять, когда нужно защищаться, а когда в драку втягивает желание доказать свою силу."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: chto-znachit-byt-silnym-esli-bolshe-ne-nuzhno-nichego-dokazyvat
 cover: /images/cover/chto-znachit-byt-silnym-esli-bolshe-ne-nuzhno-nichego-dokazyvat.webp
 source_channel: original
+seoTitle: "Мужская сила и страх показаться слабым в конфликте"
 
 ---
 

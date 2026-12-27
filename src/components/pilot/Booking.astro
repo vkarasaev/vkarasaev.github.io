@@ -1,7 +1,14 @@
 ---
 import Meet from './Contact.astro'
+const {topic,terms}=Astro.props
 ---
 <section id="start" data-place="booking" class="booking">
- <div><Meet part="text"/><Meet part="actions"/></div>
- <div><Meet part="terms"/><Meet part="about"/></div>
+ <div>
+  <slot name="intro"><Meet part="text" {topic}/></slot>
+  <slot name="actions"><Meet part="actions"/></slot>
+ </div>
+ <div>
+  <Meet part="terms" {terms}/>
+  <slot name="about"><Meet part="about"/></slot>
+ </div>
 </section>

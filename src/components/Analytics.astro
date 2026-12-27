@@ -217,6 +217,12 @@ const t = ru
         // Переход к услугам не является обращением и не попадает в общую цель contact_.
         var goal = link.hasAttribute('data-reading-link') ? 'reading_to_practice' : goalFor(link.getAttribute('href') || '');
         if (!goal) return;
+        // Явная метка важнее слов в подставленном сообщении Telegram.
+        // Один клик — одно событие, включая общую цель по префиксу contact_.
+        if (goal === 'contact_session' || goal === 'contact_telegram') {
+          if (link.getAttribute('data-contact') === 'review') goal = 'contact_review';
+          if (link.getAttribute('data-contact') === 'support') goal = 'contact_support';
+        }
         window.ym(cfg.id, 'reachGoal', goal, {
           lang: cfg.lang,
           page: location.pathname,

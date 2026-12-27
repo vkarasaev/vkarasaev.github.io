@@ -2,6 +2,7 @@
 title: "Раньше я мог больше: почему это так стыдно"
 description: "Вспомните, как вы работали пять лет назад и сколько потом приходилось отсыпаться."
 date: 2026-12-22
+seoDescription: "Как потеря прежней выносливости превращается в чувство вины. Почему попытки работать с прежней нагрузкой могут усиливать истощение."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: ranshe-ya-mog-bolshe-pochemu-eto-tak-stydno
 cover: /images/cover/ranshe-ya-mog-bolshe-pochemu-eto-tak-stydno.webp
 source_channel: original
+seoTitle: "Почему стыдно за снижение работоспособности"
 
 ---
 

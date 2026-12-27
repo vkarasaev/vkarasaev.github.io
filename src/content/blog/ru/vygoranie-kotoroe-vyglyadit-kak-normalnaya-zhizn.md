@@ -1,7 +1,8 @@
 ---
 title: "Выгорание, которое выглядит как нормальная жизнь"
-description: "Что остаётся за кадром, когда в конце года вас опять благодарят за отличную работу."
+description: "С отчётом и переговорами вы справились. А вечером не загрузился сайт, на котором надо оплатить квитанцию, и это оказалось последней каплей."
 date: 2026-12-22
+seoDescription: "Когда запас сил исчерпан, даже небольшая задержка может сорвать весь день. Как на примере обычной недели оценить, чего вам стоит прежний темп работы."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: vygoranie-kotoroe-vyglyadit-kak-normalnaya-zhizn
 cover: /images/cover/vygoranie-kotoroe-vyglyadit-kak-normalnaya-zhizn.webp
 source_channel: original
+seoTitle: "Как заметить выгорание, если вы справляетесь с работой"
 
 ---
 

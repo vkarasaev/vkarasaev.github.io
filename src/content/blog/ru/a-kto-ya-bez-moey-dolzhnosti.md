@@ -2,6 +2,7 @@
 title: "А кто я без моей должности?"
 description: "Кто из бывших коллег позвонит вам через полгода и о чём вы будете говорить?"
 date: 2026-12-22
+seoDescription: "Вместе со статусом можно потерять привычный круг общения, ритм дня и право принимать решения. Упражнение со старым календарём помогает понять, чего вам не хватает."
 lang: ru
 format: analysis
 tags: [
@@ -10,6 +11,7 @@ tags: [
 slug: a-kto-ya-bez-moey-dolzhnosti
 cover: /images/cover/a-kto-ya-bez-moey-dolzhnosti.webp
 source_channel: original
+seoTitle: "Как меняется жизнь после ухода с руководящей должности"
 
 ---
 

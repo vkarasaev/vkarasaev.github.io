@@ -1,0 +1,21 @@
+.practice[data-theme=soprovozhdenie] #cover .grid h1 {font-size:clamp(44px,4.1vw,60px);text-wrap:wrap}
+ .practice[data-theme=soprovozhdenie] #cover .topic {text-wrap:balance}
+ .practice[data-theme=soprovozhdenie] .narration .formats {margin-top:22px;border-bottom:1px solid var(--line)}
+ .practice[data-theme=soprovozhdenie] .formats li {padding-block:20px;border-top:1px solid var(--line)}
+ .practice[data-theme=soprovozhdenie] .formats h3 a {color:inherit;text-decoration:underline;text-decoration-color:var(--act);text-underline-offset:5px;text-decoration-thickness:1px}
+ .practice[data-theme=soprovozhdenie] .formats h3 a:hover {color:var(--act)}
+ .practice[data-theme=soprovozhdenie] :is(.guide,.story-note) {margin-top:36px}
+ .practice[data-theme=soprovozhdenie] .guide p {font:var(--link);color:var(--quiet);margin-top:8px;max-width:24ch}
+ .practice[data-theme=soprovozhdenie] .edition .block-note {font:var(--link);margin-top:14px}
+ .practice[data-theme=soprovozhdenie] .block-note a {color:var(--act);text-underline-offset:4px;text-decoration:underline}
+ @media(max-width:929px){
+  .practice[data-theme=soprovozhdenie] #cover .grid h1 {font-size:clamp(30px,8.5vw,50px)}
+ }
+ @media(max-width:759px){
+  .practice[data-theme=soprovozhdenie] .formats li {padding-block:16px}
+  .practice[data-theme=soprovozhdenie] .guide {margin-top:28px}
+  .practice[data-theme=soprovozhdenie] .guide p {max-width:none;margin-top:4px}
+  .practice[data-theme=soprovozhdenie] .story-note {margin-top:14px}
+  .practice[data-theme=soprovozhdenie] .direct {order:5}
+ }
+ .practice[data-theme=soprovozhdenie] #ten-meetings {padding-top:0;border-top:0}

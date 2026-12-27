@@ -65,10 +65,12 @@ export const site = {
       maximumAnnualIncrease: '15%',
     },
   },
+  support: { blockSize: 5, blocks: 2 },
   eurRate: 85,
 
   // Группы: дата старта задаётся здесь и подставляется в каталог и на страницу группы
   groups: {
+    seredina: { href: '/groups/seredina-puti/', open: true, priceRub: 3500 },
     vernutsya: { start: 'Февраль 2027', startIn: 'в феврале 2027' },
   },
 
@@ -144,7 +146,12 @@ export const site = {
     verification: {
       yandex: '07f41a12fca6b971', // Яндекс Вебмастер
       google: 'yWjUu4nsrwLZRguLCZaJ-6s0CGg1KVq6SUNqS27xnmM', // Google Search Console
-      bing: '', // Bing Webmaster Tools
+      bing: '7DDE5A44A4EB334AA4BDB3F1B83C1D93', // Bing Webmaster Tools
     },
   },
 };
+
+// Для шапки и краткой карточки на главной учитываем только группы с открытой записью.
+export const openGroups = Object.values(site.groups).filter(
+  (g): g is typeof site.groups.seredina => 'open' in g && g.open
+);

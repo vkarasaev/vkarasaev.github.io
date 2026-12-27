@@ -1,0 +1,76 @@
+/* Русская главная. Первый экран Б. Шапка, факты и следующие разделы остаются на общей сетке. */
+@media (min-width: 960px) {
+  .hx-grid {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+    gap: 48px;
+    min-height: clamp(644px, calc(100svh - 204px), 830px);
+  }
+  .hx-left { padding-block: clamp(28px, calc(12svh - 67px), 64px); }
+  .hx-kicker { font-size:clamp(12px, 1vw, 13px); letter-spacing:clamp(1.5px, .16vw, 2.3px); margin-bottom:clamp(16px,2.1svh,24px); }
+  .hx-title {font-size:clamp(54px,4.55vw,64px);line-height:1.02; letter-spacing:-.02em; margin-bottom:clamp(15px,2.3svh,24px)}
+  .hx-lead {font-size:clamp(22px,1.8vw,25px);line-height:1.4;max-width:23em;text-wrap:pretty;margin-bottom:clamp(20px,3svh,30px)}
+  .hx-photo {
+    width:100%;
+    aspect-ratio: auto;
+    max-height:none;
+    height:clamp(536px, min(52vw,calc(100svh - 278px)), 654px);
+    margin-block:32px;
+  }
+  .hx-photo img {object-position: center 20%}
+  .hx-cta, .hx-service, .hero-socials {width:100%;max-width:474px}
+  .hx-cta .btn {font-size:14px;letter-spacing:1.35px;padding-block:16px}
+  .hx-service {font-size:16px;line-height:1.5;color:#cdc8bf}
+  .hero-socials {margin-top:clamp(17px,2.5svh,26px)}
+  .hero-socials .soc-row {margin-top:0;gap:14px}
+  .factbar-in .fx { padding-inline: 10px; }
+  .factbar-in .fx-l { text-wrap: balance; letter-spacing: .8px; }
+  .factbar-in .fx-n { font-size: 30px; }
+}
+@media (min-width:960px) and (max-height:760px) {
+  .hx-left {padding-block:23px}
+  .hx-lead {font-size:22px;line-height:1.35}
+  .hx-cta .btn {padding-block:14px}
+  .hx-grid {min-height:clamp(600px,calc(100svh - 69px),686px)}
+  .hx-photo {height:clamp(534px,calc(100svh - 158px),590px)}
+}
+
+/* На планшете сохраняем портретный кадр рядом с текстом. */
+@media (min-width: 760px) and (max-width: 959px) {
+  .hx-grid { grid-template-columns: 1.08fr 1fr; gap: 24px; padding-block: 34px; align-items: center; }
+  .hx-left { padding: 0; align-items: start; text-align: left; }
+  .hx-photo { order: 0; height: auto; aspect-ratio: 4 / 5; }
+  .hx-kicker { margin-bottom: 14px; }
+  .hx-role { display: block; }
+  .hx-role::before { content: none; }
+  .hx-title { font-size: 46px; margin-bottom: 14px; }
+  .hx-lead { line-height: 1.4; margin: 0 0 20px; }
+  .hero-socials { width: 100%; }
+  .hero-socials .soc-row { margin-top: 0; }
+  .fmt { padding: 18px 16px; }
+  .fmt-t { font-size: 23px; min-height: 2.4em; line-height: 1.2; }
+  .fx { padding-inline: 8px; }
+  .fx-l { letter-spacing: .65px; text-wrap: balance; }
+}
+@media (max-width: 759px) {
+  .hx-grid { padding-top: 14px; }
+  .hx-photo { width: 100%; max-width: 440px; justify-self: center; height: clamp(228px, 34svh, 344px); }
+  .hx-photo img { object-position: center 13%; }
+  .hx-left { padding-block: 18px 24px; }
+  .hx-kicker { margin-bottom: 11px; }
+  .hx-title { line-height: 1.06; margin-bottom: 12px; }
+  .hx-lead { margin-bottom: 18px; line-height: 1.4; text-wrap: pretty; }
+  .hx-cta { gap: 10px; }
+  .hx-cta .btn { padding: 14px 10px; }
+  .hx-service { margin-top: 12px; }
+  .hero-socials .soc-row { margin-top: 0; }
+}
+@media (max-width: 359px) {
+  .hx-cta .btn, .cta-final .btn { letter-spacing: .6px; padding-inline: 6px; gap: 6px; font-size: 12px; }
+  .hx-cta-final-wrap .cta-final { padding-inline: 14px; }
+  .site-footer-in a { white-space: nowrap; }
+}
+
+/* Оставляем место под две строки названия на небольших ноутбуках. */
+@media (min-width: 960px) and (max-width: 1059px) {
+  .fmt-t { min-height: 2.4em; line-height: 1.2; }
+}
