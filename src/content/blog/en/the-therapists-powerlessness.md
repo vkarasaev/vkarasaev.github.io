@@ -1,6 +1,6 @@
 ---
 title: "On the therapist's powerlessness and the pace of the psyche"
-description: "The psyche changes only at the pace a person can withstand. You cannot book more sessions and get the result faster."
+description: "An extra session can help. What happens when you try to speak up at work or at home for the first time?"
 date: 2026-04-11
 lang: en
 categories: ["therapy"]
@@ -11,27 +11,27 @@ cover: "/images/cover/cover-temp.jpg"
 
 The psyche changes only at the pace a person can withstand. And this is not a technical limitation - it is a structural one. You can fight against it. Be angry at it. But it is there.
 
-You cannot book more sessions and get the result faster. You cannot «want it badly enough» and quickly process a crisis. You cannot «understand» and immediately change your life. Because between awareness and a change in behavior lies time. And it is the time of life, not the time of a session.
+An extra session might help you see something important today. Then Friday comes and a colleague asks you to cover for them over the weekend. This is your first chance to find out what you’ll say. The number of sessions we’ve had tells me very little about when you’ll feel able to say no, or how you’ll feel once you’ve said it.
 
 ***
 
-Psychotherapy does not happen in the session. It happens somewhere in between - in moments and fragments. The session is a meeting, a focus, a conversation, sometimes an insight.
+Some things change right there in the room. You might tell me you’re angry with me and find that I’m still interested in what you have to say.
 
-Change is what happens afterwards: digesting, resisting, rolling back, small trials in reality, the assembly of a new identity. And this cannot be compressed.
+What happens the next time you’re angry with someone you love? You might speak up. Or you might find yourself washing the dishes in silence and only realise on the way to bed what you wanted to say.
 
-Because the psyche protects itself from overload: give it too much, and the person doesn't integrate - they split off. Because feelings have their own pace. Grief, shame, loss do not accelerate without distortion. You can «speed up» - into mania, into devaluation, into avoidance. But then it is not about change, it is about bypassing. I have seen it more than once.
-
-***
-
-And at some point an unpleasant place appears. The client is in pain and badly wants it to go faster. And the therapist also wants to help faster. But there is a limit.
-
-In this place the therapist meets powerlessness. Not because he is bad. But because he works with a living psyche, not a mechanism. It hits both the client and the therapist. But it also - helps to grow up.
+I’d want to hear about that evening, too. When did you first notice you were angry? What did you imagine would happen if you said so? And how did the two of you leave things that night?
 
 ***
 
-Strange, isn't it - to know that the therapist is not omnipotent either. Just a living person next to you.
+This can be a painful place for both of us. You’d like some relief now. I’d like to help you get there sooner.
 
-Change requires not more effort, but more time - the time a person is able to withstand.
+And here I am, tempted to hurry you along. Whose discomfort am I trying to ease at this point?
+
+***
+
+I can ask how the work is going for you. I can tell you where I feel stuck. We can change the way we work.
+
+Sometimes we need another appointment soon. Sometimes we need to see what happens on Friday.
 
 If you are now at a point where you want it faster and it isn't working - that is normal. And you don't have to walk it alone.
 

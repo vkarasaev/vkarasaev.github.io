@@ -1,6 +1,6 @@
 ---
 title: "Afraid to leave, afraid to stay: what stands behind the paralysis of choice"
-description: "To leave or to stay. Now or later. Why analysis doesn't help, what the body knows before the head, and what grief hides behind indecision."
+description: "Leave or stay? What a careful calculation can tell you, what it leaves open and why either choice can involve grief."
 date: 2026-02-20
 lang: en
 categories: ["crises"]
@@ -22,13 +22,15 @@ I stand in the doorway - between the plane and the sky. Deciding whether I am re
 
 Big life decisions are built the same way. Leave or stay. Employment or your own thing. This relationship - or that life you vaguely sense but cannot describe.
 
-We are used to trusting the head: weigh, calculate, find the right answer. But the big forks of life are not a task for the mind.
+You can do the sums and know exactly what it would cost to leave. You can even work out what you stand to lose by staying. Which of those losses are you willing to live with? That question can still be open when the spreadsheet is finished.
 
-## The body knows first
+<span id="the-body-knows-first" aria-hidden="true"></span>
 
-Being stuck has a physics to it. A clenched jaw in the morning. Breathing with the tops of your lungs. Chronic fatigue that neither workload nor lack of sleep explains. And a strange moment every morning - three seconds between waking up and remembering. Three seconds when everything is fine. And then it hits.
+## The first few seconds of the morning
 
-The body already lives inside the decision the head refuses to make. It spends energy not on living - but on holding. Like a submariner saving air: breathing shallow, moving little. Not because he is calm, but because he feels the air running out.
+For three seconds after you wake up, everything is fine. Then you remember. Your jaw tightens. You catch yourself holding your breath.
+
+What did you remember just then? The meeting at nine? The conversation you keep promising to have at home? A tight jaw can’t tell you whether to leave. It might help you notice which part of the day you’re already bracing for.
 
 ## What you are actually afraid of
 
@@ -56,9 +58,9 @@ That is the vertigo of freedom - when what makes you sick is not the height, but
 
 There is a thing many clients say with difficulty. A part of them, secretly, does not want to decide. Not out of laziness. But because while you stand at the fork, you are still the person with both lives ahead. After the decision - only one. And the part that knows this quietly sabotages every step toward clarity. And while that part is at the wheel, the decision cannot come. Because it comes from a different place.
 
-A real decision is not born of analysis. It is born of contact with what you actually feel - when no one is around and there is no one to live up to. The decision comes from the body, from elusive sensations. «This way.» Or: «Not this way.» It's not magic. It is what you already know - you just don't allow yourself to name it.
+You may know exactly what you want and still need to work out whether you can afford it. Or the figures may have been clear for months, and it’s only when someone offers you the job that you realise how much you’d miss the people you work with. Which of those conversations have you yet to have?
 
-The future cannot be calculated. But you can stop waiting for guarantees - and step. Take responsibility and make the choice. And then - deal with the consequences.
+You can find out what the job pays. You can ask who you’ll be working with. How much will you miss your old team on a bad Tuesday afternoon? You may have to decide before you know.
 
 ## What I see in my work
 
