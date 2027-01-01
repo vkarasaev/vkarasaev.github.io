@@ -1,6 +1,6 @@
 ---
 title: "Topdog, underdog. A case about procrastination"
-description: "Perls' topdog and underdog: why procrastination is not laziness, but the only available way to say no to the inner dictator."
+description: "A month to hire a team and build a product. What happens when the part of you setting the deadline gets a chair of its own?"
 date: 2026-06-17
 lang: en
 categories: ["therapy"]
@@ -40,7 +40,7 @@ It doesn't argue openly. It doesn't march out with a sign saying «I object». I
 
 It forgets. Postpones. Turns on a series. Repeats «I don't know». And - looks for somewhere to hide.
 
-On the surface it really does look like procrastination. But if you look closer, it often turns out to be not laziness, but the only available way to say «no» to the inner dictator.
+Sometimes putting things off is the closest you can get to saying no to that voice.
 
 ***
 
@@ -56,9 +56,9 @@ I ask the client to sit on the first one and read out everything he must do. The
 
 The client moves to the other chair. I say: «Here sits the part that resists all of this. What does it say?»
 
-At first there is only stupor. Because the underdog always agrees. It just isn't going to do anything.
+At first he draws a blank. In the first chair he had a whole month’s worth of plans. In this one, not a word.
 
-After a while, fatigue shows through. The fear of «not carrying it». The worry of making things worse. Pain, powerlessness and loneliness.
+After a while, fatigue shows through. The fear that he won’t be able to pull it off. The worry of making things worse. Pain, powerlessness and loneliness.
 
 And at that moment procrastination stops being a dumb discipline problem.
 
@@ -90,10 +90,10 @@ Somewhere between them there is a third place. More adult. And more honest. The 
 
 - What do I actually want?
 - Where am I exhausted, and how do I take care of myself?
-- What pain am I hiding from?
-- And what do I want to do not out of violence, but out of contact with myself?
+- How much of that list can I actually get through in a month?
+- What would I like to try next?
 
-Sometimes procrastination is the last barricade the psyche has built against the inner dictator.
+I still have a question for the guy in the first chair. Where did that deadline come from? If the money runs out in a month, I’d like to hear what he has to say.
 
 ***
 
