@@ -70,7 +70,7 @@ export const site = {
 
   // Группы: дата старта задаётся здесь и подставляется в каталог и на страницу группы
   groups: {
-    seredina: { href: '/groups/seredina-puti/', open: true, priceRub: 3500 },
+    seredina: { href: '/groups/seredina-puti/', open: true, priceRub: 3500, priceEur: 40 },
     vernutsya: { start: 'Февраль 2027', startIn: 'в феврале 2027' },
   },
 

@@ -120,7 +120,7 @@ export const contentDates = {
   "/en/therapy/": "2026-11-19",
   "/format/": "2026-12-27",
   "/groups/": "2026-12-23",
-  "/groups/seredina-puti/": "2026-12-23",
+  "/groups/seredina-puti/": "2027-01-01",
   "/groups/vernutsya-v-kontakt/": "2026-12-08",
   "/immigration/": "2026-12-27",
   "/leadership/": "2026-12-27",
