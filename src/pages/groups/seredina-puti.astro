@@ -306,7 +306,17 @@ const tx = (s: string) => (s.includes('<a ') ? s.replace(/ - /g, ' - ') : t(s))
   .mp-hero .d9-hero-copy { gap: 32px; }
   .mp-hero .d9-hero-cta { gap: 20px; margin-top: 0; }
   @media (min-width: 900px) {
-    .mp-hero .d9-hero-copy { gap: 48px; }
+    /* Высота как у «Терапии» и «Обо мне». Свободное место над текстом
+       сохраняет его исходную позицию, пока он помещается в кадре. */
+    .mp-hero.d9-hero {
+      --original-height: clamp(520px, 100dvh - 180px, 880px);
+      --photo-height: min(var(--original-height), max(520px, 56vw));
+      height: var(--photo-height);
+      min-height: min-content;
+      grid-template-rows: minmax(0, calc(var(--original-height) - var(--photo-height))) 1fr;
+    }
+    .mp-hero .d9-hero-copy { grid-row: 2; gap: 48px; padding-block: 32px; }
+    .mp-hero + .d9-facts { border-bottom: 0; box-shadow: 0 1px var(--rule); }
     .mp-hero .d9-display { max-width: none; }
     /* Солнце кадра стоит посередине: сдвиг затемнения вправо открывает его рядом с текстом, а не под ним. */
     .mp-hero .d9-hero-photo { object-position: 30% 50%; }
