@@ -1,6 +1,6 @@
 ---
 title: "Afraid to leave, afraid to stay: what stands behind the paralysis of choice"
-description: "To leave or to stay. Now or later. Why analysis doesn't help, what the body knows before the head, and what grief hides behind indecision."
+description: "Leave or stay? What a careful calculation can tell you, what it leaves open and why either choice can involve grief."
 date: 2026-02-20
 lang: en
 categories: ["crises"]
@@ -12,7 +12,9 @@ cover: "/images/cover/cover-vybor.jpg"
 
 You have been making this decision for months. Maybe a year. To leave or to stay. Now or later. You make lists, discuss it with people close to you, read articles - and return to the same point. Thoughts move in circles. Nothing shifts. And slowly a feeling grows that the problem is not the situation - it's you.
 
-## Why analysis doesn't help
+<span id="why-analysis-doesnt-help" aria-hidden="true"></span>
+
+## What the numbers can tell you
 
 There is an image I know very well in my body. A D-6 parachute. An An-2 aircraft. I am 25, on the plane, a parachute on my back. We have gained altitude.
 
@@ -22,53 +24,57 @@ I stand in the doorway - between the plane and the sky. Deciding whether I am re
 
 Big life decisions are built the same way. Leave or stay. Employment or your own thing. This relationship - or that life you vaguely sense but cannot describe.
 
-We are used to trusting the head: weigh, calculate, find the right answer. But the big forks of life are not a task for the mind.
+You can do the sums and know exactly what it would cost to leave. You can even work out what you stand to lose by staying. Which of those losses are you willing to live with? That question can still be open when the spreadsheet is finished.
 
-## The body knows first
+<span id="the-body-knows-first" aria-hidden="true"></span>
 
-Being stuck has a physics to it. A clenched jaw in the morning. Breathing with the tops of your lungs. Chronic fatigue that neither workload nor lack of sleep explains. And a strange moment every morning - three seconds between waking up and remembering. Three seconds when everything is fine. And then it hits.
+## The first few seconds of the morning
 
-The body already lives inside the decision the head refuses to make. It spends energy not on living - but on holding. Like a submariner saving air: breathing shallow, moving little. Not because he is calm, but because he feels the air running out.
+For three seconds after you wake up, everything is fine. Then you remember. Your jaw tightens. You catch yourself holding your breath.
 
-## What you are actually afraid of
+What did you remember just then? The meeting at nine? The conversation you keep promising to have at home? A tight jaw can’t tell you whether to leave. It might help you notice which part of the day you’re already bracing for.
 
-Behind «I can't decide» there is almost always something with a name. Not an abstract fear of failure, but something very concrete.
+<span id="what-you-are-actually-afraid-of" aria-hidden="true"></span>
+
+## Which part frightens you?
+
+Try finishing the sentence “If I leave, I’m afraid that…” Then try it again with “If I stay”. Sometimes the answers sound like this.
 
 «If I look honestly at my life, I will see how many years I spent on the wrong thing. And that shame burns unbearably.»
 
 «If I leave, they won't manage without me. And I won't just be guilty. I will be the person who betrayed them - a deserter.»
 
-But there is a deeper fear - not that «it will be bad», but grief. And it can hold you in a death grip until it is named.
+And sometimes the thing I dread is how much I’ll miss a life I’m ready to leave.
 
 ## Grief for the lost alternative
 
-To choose one life means to bury the other. Not to postpone it - to metaphorically kill it. And while you stand still, both lives are still alive. Like on the platform of an old railway station: trains arrive and depart, and you sit on a bench and watch the movement. And while you sit, all directions are still open. All lives are still yours.
+Suppose you turn down the job. There may be other offers. But this particular group of people will be starting this particular project in March, and you won’t be there.
 
-That is the narcotic of non-decision. And that is also its secret relief. Every morning, waking up in the old life, you feel a split-second «thank god, nothing has changed». That relief is the trap: it makes the unbearable bearable. Just enough to stay one more day.
+For a little while, leaving the offer open lets you picture both versions of March. There’s relief in that. Meanwhile, the people who offered you the job are interviewing someone else.
 
-## The freedom that makes you sick
+<span id="the-freedom-that-makes-you-sick" aria-hidden="true"></span>
 
-The inability to decide is not weakness of character. It is a collision with something you cannot hide from: you are free. Truly. No one will choose for you. And what frightens is not the consequences - those can be survived. What frightens is authorship. The damned responsibility. Because to decide means to become the one who did it.
+## Who made the choice?
 
-That is the vertigo of freedom - when what makes you sick is not the height, but the fact that nothing stops you from stepping.
+There’s a difference between “They filled the position” and “I turned it down.” Either way I’ll be at the same desk on Monday. Which version would I rather tell my friends?
+
+And if the pay cut would leave me short on rent, I have a good reason to wait for a better offer.
 
 ## The part that benefits from not knowing
 
-There is a thing many clients say with difficulty. A part of them, secretly, does not want to decide. Not out of laziness. But because while you stand at the fork, you are still the person with both lives ahead. After the decision - only one. And the part that knows this quietly sabotages every step toward clarity. And while that part is at the wheel, the decision cannot come. Because it comes from a different place.
+Here’s a question I’d ask about that wait. If they matched your salary tomorrow, would you be pleased? Or would you miss having such a good reason to say no?
 
-A real decision is not born of analysis. It is born of contact with what you actually feel - when no one is around and there is no one to live up to. The decision comes from the body, from elusive sensations. «This way.» Or: «Not this way.» It's not magic. It is what you already know - you just don't allow yourself to name it.
+You may know exactly what you want and still need to work out whether you can afford it. Or the figures may have been clear for months, and it’s only when someone offers you the job that you realise how much you’d miss the people you work with. Which of those conversations have you yet to have?
 
-The future cannot be calculated. But you can stop waiting for guarantees - and step. Take responsibility and make the choice. And then - deal with the consequences.
+You can find out what the job pays. You can ask who you’ll be working with. How much will you miss your old team on a bad Tuesday afternoon? You may have to decide before you know.
 
 ## What I see in my work
 
 People at the point of choice rarely come with the request «help me decide». They come with «I'm tired», «I'm burned out», «I don't want anything», «I want to untangle».
 
-And only when we manage to slow down does it turn out: this is not the first fork. The person stood at one before - in the previous relationship, at the previous job, in the previous city. Every time they found a way not to choose. And this is not a situation. It is a pattern.
+I sometimes ask about the last time the person faced a similar choice. What did waiting make possible then? What did it cost?
 
-I work not with the decision - but with what stands between a person and their own voice. With the shame for the wasted years. With the guilt toward those who will stay. With the grief for the life that will have to be let go.
-
-Sometimes, when we manage to clear this, the decision comes - from somewhere in the body. Sometimes from despair. Sometimes from a random Tuesday. I don't know how it will come to you. But I know what stops it from coming.
+The two answers can be awkward to put together. Waiting might have paid for the move and cost you the chance to work with someone you admired.
 
 ## One second after the decision
 
@@ -76,4 +82,4 @@ I remember that jump. I stand in the doorway. Total chaos in my head. And then I
 
 And only hours later I understand: the decision happened not when I «made up my mind». It happened when I let go of the doorframe and stepped into the unknown.
 
-What are you holding on to right now?
+What are you holding on to right now? And what would have to be in place before you’d even consider letting go?
